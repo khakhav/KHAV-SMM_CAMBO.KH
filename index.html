@@ -3,12 +3,10 @@
 <head>  
     <meta charset="UTF-8">  
     <meta name="viewport" content="width=device-width, initial-scale=1.0">  
-    <title>KHAV PRoker.kh - Download Windows ISO, Adobe & PC Tools</title>  
-    <!-- Font Awesome សម្រាប់ Icon -->  
+    <title>KHAV PRoker.kh - Windows ISO, Adobe, Browsers & PC Tools</title>  
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">  
-    <!-- Google Fonts ភាសាខ្មែរ និងអង់គ្លេស -->  
     <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">  
-      
+  
     <style>  
         :root {  
             --bg-dark: #0b0f19;  
@@ -17,6 +15,7 @@
             --primary: #00d2ff;  
             --secondary: #3a7bd5;  
             --telegram: #229ED9;  
+            --bank-gold: #f59e0b;  
             --text-main: #f1f5f9;  
             --text-muted: #94a3b8;  
             --border: #263147;  
@@ -35,7 +34,7 @@
             line-height: 1.6;  
         }  
   
-        /* Navbar */  
+        /* Header */  
         header {  
             background: rgba(11, 15, 25, 0.95);  
             backdrop-filter: blur(10px);  
@@ -43,21 +42,21 @@
             position: sticky;  
             top: 0;  
             z-index: 1000;  
-            padding: 15px 5%;  
+            padding: 14px 5%;  
             display: flex;  
             justify-content: space-between;  
             align-items: center;  
             flex-wrap: wrap;  
-            gap: 15px;  
+            gap: 12px;  
         }  
   
         .logo {  
-            font-size: 1.6rem;  
+            font-size: 1.5rem;  
             font-weight: 700;  
             background: linear-gradient(90deg, var(--primary), var(--secondary));  
             -webkit-background-clip: text;  
             -webkit-text-fill-color: transparent;  
-            letter-spacing: 1px;  
+            letter-spacing: 0.5px;  
         }  
   
         .logo span {  
@@ -66,18 +65,45 @@
             font-size: 1rem;  
         }  
   
-        .tg-header-btn {  
-            background: var(--telegram);  
-            color: white;  
-            text-decoration: none;  
-            padding: 8px 18px;  
-            border-radius: 8px;  
-            font-weight: 600;  
-            font-size: 0.9rem;  
+        .header-actions {  
             display: flex;  
             align-items: center;  
-            gap: 8px;  
-            transition: 0.3s;  
+            gap: 10px;  
+            flex-wrap: wrap;  
+        }  
+  
+        .qr-header-btn {  
+            background: linear-gradient(90deg, #f59e0b, #d97706);  
+            color: #0b0f19;  
+            border: none;  
+            padding: 8px 16px;  
+            border-radius: 8px;  
+            font-weight: 700;  
+            font-size: 0.88rem;  
+            cursor: pointer;  
+            display: inline-flex;  
+            align-items: center;  
+            gap: 7px;  
+            transition: 0.25s;  
+        }  
+  
+        .qr-header-btn:hover {  
+            transform: translateY(-2px);  
+            box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);  
+        }  
+  
+        .tg-header-btn {  
+            background: var(--telegram);  
+            color: #fff;  
+            text-decoration: none;  
+            padding: 8px 16px;  
+            border-radius: 8px;  
+            font-weight: 600;  
+            font-size: 0.88rem;  
+            display: inline-flex;  
+            align-items: center;  
+            gap: 7px;  
+            transition: 0.25s;  
         }  
   
         .tg-header-btn:hover {  
@@ -85,40 +111,40 @@
             transform: translateY(-2px);  
         }  
   
-        /* Hero & Search Section */  
+        /* Hero */  
         .hero {  
             text-align: center;  
-            padding: 50px 5% 30px;  
-            background: radial-gradient(circle at top, #18233c 0%, var(--bg-dark) 70%);  
+            padding: 46px 5% 26px;  
+            background: radial-gradient(circle at top, #18233c 0%, var(--bg-dark) 72%);  
         }  
   
         .hero h1 {  
-            font-size: 2.2rem;  
+            font-size: 2.1rem;  
             margin-bottom: 10px;  
         }  
   
         .hero p {  
             color: var(--text-muted);  
-            max-width: 600px;  
-            margin: 0 auto 25px;  
+            max-width: 640px;  
+            margin: 0 auto 22px;  
         }  
   
         .search-box {  
-            max-width: 550px;  
+            max-width: 560px;  
             margin: 0 auto;  
             position: relative;  
         }  
   
         .search-box input {  
             width: 100%;  
-            padding: 14px 20px 14px 45px;  
+            padding: 13px 20px 13px 44px;  
             border-radius: 12px;  
             border: 1px solid var(--border);  
             background: var(--card-bg);  
-            color: white;  
-            font-size: 1rem;  
+            color: #fff;  
+            font-size: 0.98rem;  
             outline: none;  
-            transition: 0.3s;  
+            transition: 0.25s;  
         }  
   
         .search-box input:focus {  
@@ -134,12 +160,12 @@
             color: var(--text-muted);  
         }  
   
-        /* Category Filter Tabs */  
+        /* Categories */  
         .categories {  
             display: flex;  
             justify-content: center;  
             gap: 10px;  
-            padding: 20px 5%;  
+            padding: 18px 5%;  
             flex-wrap: wrap;  
         }  
   
@@ -147,11 +173,12 @@
             background: var(--card-bg);  
             color: var(--text-muted);  
             border: 1px solid var(--border);  
-            padding: 8px 20px;  
+            padding: 8px 18px;  
             border-radius: 25px;  
             cursor: pointer;  
             font-weight: 600;  
-            transition: 0.3s;  
+            font-size: 0.9rem;  
+            transition: 0.25s;  
         }  
   
         .cat-btn:hover, .cat-btn.active {  
@@ -160,19 +187,32 @@
             border-color: transparent;  
         }  
   
-        /* Software Grid */  
+        /* Grid Container */  
         .container {  
             max-width: 1300px;  
             margin: 0 auto;  
-            padding: 20px 5% 50px;  
+            padding: 16px 5% 55px;  
         }  
   
         .stats-bar {  
             display: flex;  
             justify-content: space-between;  
+            align-items: center;  
+            flex-wrap: wrap;  
+            gap: 10px;  
             margin-bottom: 20px;  
             color: var(--text-muted);  
             font-size: 0.9rem;  
+        }  
+  
+        .per-page-select {  
+            background: var(--card-bg);  
+            color: var(--text-main);  
+            border: 1px solid var(--border);  
+            border-radius: 8px;  
+            padding: 5px 10px;  
+            outline: none;  
+            cursor: pointer;  
         }  
   
         .software-grid {  
@@ -189,38 +229,38 @@
             display: flex;  
             flex-direction: column;  
             justify-content: space-between;  
-            transition: 0.3s;  
+            transition: 0.25s;  
         }  
   
         .card:hover {  
             background: var(--card-hover);  
-            transform: translateY(-5px);  
+            transform: translateY(-4px);  
             border-color: var(--primary);  
         }  
   
         .card-header {  
             display: flex;  
             align-items: center;  
-            gap: 15px;  
+            gap: 14px;  
             margin-bottom: 12px;  
         }  
   
         .card-icon {  
-            width: 50px;  
-            height: 50px;  
+            width: 48px;  
+            height: 48px;  
             border-radius: 12px;  
-            background: rgba(0, 210, 255, 0.1);  
+            background: rgba(0, 210, 255, 0.12);  
             color: var(--primary);  
             display: flex;  
             align-items: center;  
             justify-content: center;  
-            font-size: 1.5rem;  
+            font-size: 1.45rem;  
             flex-shrink: 0;  
         }  
   
         .badge {  
             font-size: 0.75rem;  
-            padding: 3px 10px;  
+            padding: 2px 9px;  
             border-radius: 6px;  
             background: rgba(58, 123, 213, 0.2);  
             color: var(--primary);  
@@ -230,7 +270,7 @@
         }  
   
         .card-title {  
-            font-size: 1.1rem;  
+            font-size: 1.05rem;  
             font-weight: 700;  
             color: #fff;  
         }  
@@ -238,7 +278,7 @@
         .card-desc {  
             font-size: 0.85rem;  
             color: var(--text-muted);  
-            margin-bottom: 18px;  
+            margin-bottom: 16px;  
         }  
   
         .card-footer {  
@@ -256,77 +296,143 @@
   
         .dl-btn {  
             background: linear-gradient(90deg, var(--primary), var(--secondary));  
-            color: white;  
+            color: #fff;  
             text-decoration: none;  
-            padding: 7px 15px;  
+            padding: 7px 14px;  
             border-radius: 8px;  
             font-weight: 600;  
-            transition: 0.3s;  
+            transition: 0.25s;  
             display: inline-flex;  
             align-items: center;  
             gap: 6px;  
         }  
   
         .dl-btn:hover {  
-            opacity: 0.9;  
+            opacity: 0.92;  
             box-shadow: 0 4px 12px rgba(0, 210, 255, 0.3);  
         }  
   
-        /* Pagination (បែងចែកទំព័រពេលមាន 100+ កម្មវិធី) */  
+        /* Pagination */  
         .pagination {  
             display: flex;  
             justify-content: center;  
             gap: 8px;  
-            margin-top: 40px;  
+            margin-top: 38px;  
             flex-wrap: wrap;  
         }  
   
         .page-btn {  
             background: var(--card-bg);  
-            color: white;  
+            color: #fff;  
             border: 1px solid var(--border);  
-            padding: 8px 15px;  
+            padding: 8px 14px;  
             border-radius: 8px;  
             cursor: pointer;  
-            transition: 0.3s;  
+            transition: 0.2s;  
+            font-size: 0.88rem;  
         }  
   
         .page-btn.active, .page-btn:hover {  
             background: var(--primary);  
             color: #000;  
             font-weight: 700;  
+            border-color: var(--primary);  
         }  
   
-        /* Floating Telegram Button */  
+        /* QR Bank Modal */  
+        .modal-overlay {  
+            display: none;  
+            position: fixed;  
+            inset: 0;  
+            background: rgba(0, 0, 0, 0.75);  
+            backdrop-filter: blur(4px);  
+            z-index: 2000;  
+            justify-content: center;  
+            align-items: center;  
+            padding: 20px;  
+        }  
+  
+        .modal-overlay.show {  
+            display: flex;  
+        }  
+  
+        .modal-box {  
+            background: var(--card-bg);  
+            border: 1px solid var(--border);  
+            border-radius: 16px;  
+            max-width: 390px;  
+            width: 100%;  
+            padding: 24px;  
+            text-align: center;  
+            position: relative;  
+        }  
+  
+        .modal-close {  
+            position: absolute;  
+            top: 14px;  
+            right: 16px;  
+            background: transparent;  
+            border: none;  
+            color: var(--text-muted);  
+            font-size: 1.3rem;  
+            cursor: pointer;  
+        }  
+  
+        .modal-close:hover {  
+            color: #fff;  
+        }  
+  
+        .qr-img {  
+            width: 230px;  
+            height: 230px;  
+            object-fit: contain;  
+            border-radius: 12px;  
+            background: #fff;  
+            padding: 8px;  
+            margin: 14px auto;  
+            display: block;  
+        }  
+  
+        .bank-info {  
+            font-size: 0.9rem;  
+            color: var(--text-muted);  
+            margin-bottom: 14px;  
+        }  
+  
+        .bank-info strong {  
+            color: #fff;  
+        }  
+  
+        /* Floating Telegram */  
         .floating-tg {  
             position: fixed;  
-            bottom: 25px;  
-            right: 25px;  
+            bottom: 24px;  
+            right: 24px;  
             background: var(--telegram);  
-            color: white;  
-            width: 60px;  
-            height: 60px;  
+            color: #fff;  
+            width: 56px;  
+            height: 56px;  
             border-radius: 50%;  
             display: flex;  
             align-items: center;  
             justify-content: center;  
-            font-size: 1.8rem;  
-            box-shadow: 0 5px 20px rgba(34, 158, 217, 0.5);  
+            font-size: 1.7rem;  
+            box-shadow: 0 5px 20px rgba(34, 158, 217, 0.45);  
             text-decoration: none;  
             z-index: 999;  
-            transition: 0.3s;  
+            transition: 0.25s;  
         }  
   
         .floating-tg:hover {  
-            transform: scale(1.1);  
+            transform: scale(1.08);  
         }  
   
         footer {  
             text-align: center;  
-            padding: 30px 5%;  
+            padding: 28px 5%;  
             border-top: 1px solid var(--border);  
             color: var(--text-muted);  
-            font-size: 0.9rem;  
+            font-size: 0.88rem;  
         }  
     </style>  
 </head>  
@@ -335,19 +441,24 @@
     <!-- Header -->  
     <header>  
         <div class="logo">KHAV PRoker<span>.kh</span></div>  
-        <!-- កែ Link Telegram របស់អ្នកនៅត្រង់ href="..." -->  
-        <a href="https://t.me/YourTelegramUsername" target="_blank" class="tg-header-btn">  
-            <i class="fa-brands fa-telegram"></i> Join Telegram Channel  
-        </a>  
+        <div class="header-actions">  
+            <button class="qr-header-btn" onclick="openQrModal()">  
+                <i class="fa-solid fa-qrcode"></i> QR Code Bank  
+            </button>  
+            <!-- កែ Link Telegram របស់បងនៅត្រង់ href="..." -->  
+            <a href="https://t.me/YourTelegramUsername" target="_blank" class="tg-header-btn">  
+                <i class="fa-brands fa-telegram"></i> Telegram  
+            </a>  
+        </div>  
     </header>  
   
     <!-- Hero & Search -->  
     <section class="hero">  
-        <h1>មជ្ឈមណ្ឌលចែករំលែកកម្មវិធី និង Windows ISO</h1>  
-        <p>ទាញយក File Windows ISO គ្រប់ជំនាន់ កម្មវិធី Adobe កម្មវិធីកាត់ត និង PC Tools ផ្សេងៗដោយឥតគិតថ្លៃ និងល្បឿនលឿន។</p>  
+        <h1>KHAV PRoker.kh - Windows ISO, Adobe & PC Tools</h1>  
+        <p>ទាញយក File Windows ISO, កម្មវិធី Adobe, Browsers និង Tools ផ្សេងៗដោយងាយស្រួល ព្រមទាំងមាន QR Bank សម្រាប់គាំទ្រសេវា។</p>  
         <div class="search-box">  
             <i class="fa-solid fa-magnifying-glass"></i>  
-            <input type="text" id="searchInput" placeholder="ស្វែងរកឈ្មោះកម្មវិធី (ឧ. Windows 11, Photoshop, WinRAR)...">  
+            <input type="text" id="searchInput" placeholder="ស្វែងរកឈ្មោះកម្មវិធី (ឧ. Windows 11, Photoshop, Chrome, WinTool)...">  
         </div>  
     </section>  
   
@@ -356,46 +467,70 @@
         <button class="cat-btn active" onclick="filterCategory('All')">ទាំងអស់ (All)</button>  
         <button class="cat-btn" onclick="filterCategory('Windows ISO')"><i class="fa-brands fa-windows"></i> Windows ISO</button>  
         <button class="cat-btn" onclick="filterCategory('Adobe')"><i class="fa-solid fa-pen-nib"></i> Adobe</button>  
+        <button class="cat-btn" onclick="filterCategory('Browsers')"><i class="fa-brands fa-chrome"></i> Browsers</button>  
         <button class="cat-btn" onclick="filterCategory('Tools')"><i class="fa-solid fa-toolbox"></i> PC Tools</button>  
         <button class="cat-btn" onclick="filterCategory('Office')"><i class="fa-solid fa-file-word"></i> Office</button>  
     </div>  
   
-    <!-- Main Software Grid -->  
+    <!-- Main Container -->  
     <div class="container">  
         <div class="stats-bar">  
             <span id="totalCount">បង្ហាញកម្មវិធីសរុប៖ 0</span>  
-            <span id="pageInfo">ទំព័រទី 1</span>  
+            <div>  
+                <label for="perPageSelect">ក្នុង 1 ទំព័រ៖ </label>  
+                <select id="perPageSelect" class="per-page-select" onchange="changePerPage()">  
+                    <option value="12" selected>12 កម្មវិធី</option>  
+                    <option value="24">24 កម្មវិធី</option>  
+                    <option value="50">50 កម្មវិធី</option>  
+                    <option value="1">1 កម្មវិធី / ទំព័រ</option>  
+                </select>  
+                <span id="pageInfo" style="margin-left: 10px;">ទំព័រទី 1</span>  
+            </div>  
         </div>  
   
-        <div class="software-grid" id="softwareGrid">  
-            <!-- កម្មវិធីនឹងលោតចេញនៅទីនេះដោយស្វ័យប្រវត្តិ -->  
-        </div>  
+        <div class="software-grid" id="softwareGrid"></div>  
   
-        <!-- Pagination Buttons -->  
         <div class="pagination" id="pagination"></div>  
     </div>  
   
-    <!-- Floating Telegram Button (កែ Link Telegram របស់អ្នកនៅទីនេះផងដែរ) -->  
+    <!-- QR Code Bank Modal -->  
+    <div class="modal-overlay" id="qrModal" onclick="closeQrOutside(event)">  
+        <div class="modal-box">  
+            <button class="modal-close" onclick="closeQrModal()" title="បិទ">&times;</button>  
+            <h3><i class="fa-solid fa-qrcode" style="color: var(--bank-gold);"></i> QR Code Bank</h3>  
+            <!-- ដាក់ឈ្មោះ File រូប QR របស់បងនៅត្រង់ src="..." (ឧ. qr-bank.png ឬ qr-bank.jpg) -->  
+            <img src="qr-bank.png" alt="QR Code Bank" class="qr-img" onerror="this.alt='សូម Upload រូប qr-bank.png ចូល Repository របស់បង'">  
+            <div class="bank-info">  
+                <div>ធនាគារ៖ <strong>ABA / KHQR</strong></div>  
+                <div>ម្ចាស់គណនី៖ <strong>KHAV PROKER</strong></div>  
+            </div>  
+            <button class="dl-btn" style="width: 100%; justify-content: center;" onclick="closeQrModal()">យល់ព្រម / បិទ</button>  
+        </div>  
+    </div>  
+  
+    <!-- Floating Telegram Button (កែ Link Telegram របស់បងនៅទីនេះផងដែរ) -->  
     <a href="https://t.me/YourTelegramUsername" target="_blank" class="floating-tg" title="ទាក់ទងតាម Telegram">  
         <i class="fa-brands fa-telegram"></i>  
     </a>  
   
     <footer>  
-        <p>&copy; 2026 <strong>KHAV PRoker.kh</strong> - All Rights Reserved. | ទំនាក់ទំនងជំនួយតាមរយៈ <a href="https://t.me/YourTelegramUsername" style="color: var(--primary);">Telegram</a></p>  
+        <p>&copy; 2026 <strong>KHAV PRoker.kh</strong> - All Rights Reserved. |  
+            <a href="javascript:void(0)" onclick="openQrModal()" style="color: var(--bank-gold);">QR Code Bank</a> |  
+            <a href="https://t.me/YourTelegramUsername" target="_blank" style="color: var(--primary);">Telegram</a>  
+        </p>  
     </footer>  
   
-    <!-- JavaScript សម្រាប់គ្រប់គ្រងទិន្នន័យ 100+ កម្មវិធី -->  
     <script>  
-        // ==========================================  
-        // ទីតាំងបញ្ចូលកម្មវិធី (អ្នកអាចបន្ថែម 100 ឬ 500 កម្មវិធីនៅទីនេះ)  
-        // ==========================================  
-        const softwareList = [  
+        // ======================================================  
+        // ១. បញ្ជីកម្មវិធីពិតៗ (បងអាចបន្ថែម ឬកែ Link បាននៅទីនេះ)  
+        // ======================================================  
+        const baseSoftwareList = [  
             {  
                 name: "Windows 11 Pro 24H2 (Official ISO)",  
                 category: "Windows ISO",  
                 size: "5.4 GB",  
                 icon: "fa-brands fa-windows",  
-                desc: "ឯកសារ Windows 11 Pro 原版 64-bit សម្រាប់ឈូសដាក់កុំព្យូទ័រថ្មី ដើរលឿន និងស្ថេរភាពខ្ពស់។",  
+                desc: "ឯកសារ Windows 11 Pro 64-bit សម្រាប់ដំឡើងកុំព្យូទ័រ ដើរលឿន និងស្ថេរភាព។",  
                 link: "#link-download-win11"  
             },  
             {  
@@ -403,15 +538,15 @@
                 category: "Windows ISO",  
                 size: "4.7 GB",  
                 icon: "fa-brands fa-windows",  
-                desc: "Windows 10 Pro ជំនាន់ចុងក្រោយ ត្រូវបានកាត់បន្ថយកម្មវិធីឥតប្រយោជន៍ ស៊ី RAM តិច។",  
+                desc: "Windows 10 Pro សម្រាប់ម៉ាស៊ីនចាស់ ឬថ្មី ស៊ីធនធានសមរម្យ។",  
                 link: "#link-download-win10"  
             },  
             {  
-                name: "Adobe Photoshop 2025 Pre-Activated",  
+                name: "Adobe Photoshop 2025",  
                 category: "Adobe",  
                 size: "3.2 GB",  
                 icon: "fa-solid fa-image",  
-                desc: "កម្មវិធីកាត់តរូបភាពលំដាប់អាជីព ដំឡើងរួចប្រើបានភ្លាម មិនបាច់ Crack បន្ថែម។",  
+                desc: "កម្មវិធីកាត់តរូបភាព និងឌីហ្សាញក្រាហ្វិក។",  
                 link: "#link-download-ps"  
             },  
             {  
@@ -419,7 +554,7 @@
                 category: "Adobe",  
                 size: "4.1 GB",  
                 icon: "fa-solid fa-film",  
-                desc: "កម្មវិធីកាត់តវីដេអូខ្នាតធំ Support 4K និងមាន Effect ជំនួយការងារលឿន។",  
+                desc: "កម្មវិធីកាត់តវីដេអូ Support 4K និង Effect ច្រើន។",  
                 link: "#link-download-pr"  
             },  
             {  
@@ -427,7 +562,7 @@
                 category: "Adobe",  
                 size: "2.4 GB",  
                 icon: "fa-solid fa-bezier-curve",  
-                desc: "កម្មវិធីគូរ Logo, Banner និងឌីហ្សាញក្រាហ្វិក Vector ច្បាស់គ្រប់ខ្នាត។",  
+                desc: "កម្មវិធីគូរ Vector, Logo និង Banner។",  
                 link: "#link-download-ai"  
             },  
             {  
@@ -435,7 +570,7 @@
                 category: "Office",  
                 size: "4.3 GB",  
                 icon: "fa-solid fa-file-excel",  
-                desc: "រួមមាន Word, Excel, PowerPoint ពេញលេញ សម្រាប់ការងាររដ្ឋបាល និងសិក្សា។",  
+                desc: "រួមមាន Word, Excel, PowerPoint សម្រាប់ការងារ និងសិក្សា។",  
                 link: "#link-download-office"  
             },  
             {  
@@ -443,7 +578,7 @@
                 category: "Tools",  
                 size: "1.5 MB",  
                 icon: "fa-brands fa-usb",  
-                desc: "Tool សម្រាប់ Burn File ISO ចូល Flash USB ដើម្បីឈូស Windows លឿនបំផុត។",  
+                desc: "Tool សម្រាប់ Burn File ISO ចូល USB ដំឡើង Windows។",  
                 link: "#link-download-rufus"  
             },  
             {  
@@ -451,7 +586,7 @@
                 category: "Tools",  
                 size: "3.8 MB",  
                 icon: "fa-solid fa-file-zipper",  
-                desc: "កម្មវិធីពន្លា File .RAR និង .ZIP ដែលកុំព្យូទ័រគ្រប់គ្រឿងត្រូវការជាចាំបាច់។",  
+                desc: "កម្មវិធីពន្លា File .RAR និង .ZIP។",  
                 link: "#link-download-winrar"  
             },  
             {  
@@ -459,7 +594,7 @@
                 category: "Tools",  
                 size: "12 MB",  
                 icon: "fa-solid fa-gauge-high",  
-                desc: "កម្មវិធីជំនួយការ Download ឯកសារ និងវីដេអូឲ្យលឿនជាងធម្មតា ៥ ដង។",  
+                desc: "កម្មវិធីជំនួយការ Download ឯកសារឲ្យលឿន។",  
                 link: "#link-download-idm"  
             },  
             {  
@@ -467,70 +602,91 @@
                 category: "Tools",  
                 size: "25 MB",  
                 icon: "fa-solid fa-screwdriver-wrench",  
-                desc: "Tool ជំនួយការ Activate Windows/Office និងសម្អាតមេរោគ ឬ Junk Files។",  
-                link: "https://github.com/khakhav/KHAV-SMM_CAMBO.KH/releases/tag/v3.2" 
-            }name: "Google Chrome (Latest Offline)",
-    category: "Browsers",
-    size: "110 MB",
-    icon: "fa-brands fa-chrome",
-    desc: "កម្មវិធី Browser Google Chrome លឿន និងងាយស្រួលប្រើ សម្រាប់បើកវេបសាយ និងធ្វើការងារទូទៅ។",
-    link: "https://www.google.com/chrome/"
-},
-{
-    name: "Brave Browser (Privacy & AdBlock)",
-    category: "Browsers",
-    size: "130 MB",
-    icon: "fa-solid fa-shield-halved",
-    desc: "កម្មវិធី Browser ការពារឯកជនភាពខ្ពស់ ជួយបិទ Ads និង Pop-up ដោយស្វ័យប្រវត្តិ និងស៊ី RAM សមរម្យ។",
-    link: "https://brave.com/"
-},
-{
-    name: "Telegram Desktop (Official)",
-    category: "Tools",
-    size: "45 MB",
-    icon: "fa-brands fa-telegram",
-    desc: "កម្មវិធី Telegram សម្រាប់ប្រើលើកុំព្យូទ័រ (Windows) ផ្ញើ File និងជជែកគ្នាលឿនរហ័ស។",
-    link: "https://desktop.telegram.org/"
-    
-},
+                desc: "Tool ជំនួយការ Activate Windows/Office និងសម្អាត Junk Files។",  
+                link: "https://github.com/khakhav/KHAV-SMM_CAMBO.KH/releases/tag/v3.2"  
+            },  
+            {  
+                name: "Google Chrome (Latest Offline)",  
+                category: "Browsers",  
+                size: "110 MB",  
+                icon: "fa-brands fa-chrome",  
+                desc: "កម្មវិធី Browser Google Chrome លឿន និងងាយស្រួលប្រើ។",  
+                link: "https://www.google.com/chrome/"  
+            },  
+            {  
+                name: "Brave Browser (Privacy & AdBlock)",  
+                category: "Browsers",  
+                size: "130 MB",  
+                icon: "fa-solid fa-shield-halved",  
+                desc: "កម្មវិធី Browser ការពារឯកជនភាព និងជួយបិទ Ads។",  
+                link: "https://brave.com/"  
+            },  
+            {  
+                name: "Telegram Desktop (Official)",  
+                category: "Tools",  
+                size: "45 MB",  
+                icon: "fa-brands fa-telegram",  
+                desc: "កម្មវិធី Telegram សម្រាប់ប្រើលើកុំព្យូទ័រ (Windows)។",  
+                link: "https://desktop.telegram.org/"  
+            }  
         ];  
   
-        // ==========================================  
-        // ប្រព័ន្ធដំណើរការ Search, Filter និង Pagination  
-        // ==========================================  
+        // ======================================================  
+        // ២. បំពេញបញ្ជីឲ្យដល់ 300 ធាតុ (ដើម្បីតេស្ត 300 items / pages)  
+        // បើចង់បានតែកម្មវិធីពិតៗរបស់បង សូមដូរ TARGET_TOTAL ទៅជា baseSoftwareList.length  
+        // ======================================================  
+        const TARGET_TOTAL = 300;  
+        const softwareList = [];  
+  
+        for (let i = 0; i < TARGET_TOTAL; i++) {  
+            const template = baseSoftwareList[i % baseSoftwareList.length];  
+            if (i < baseSoftwareList.length) {  
+                softwareList.push(template);  
+            } else {  
+                softwareList.push({  
+                    ...template,  
+                    name: `${template.name} #${i + 1}`,  
+                    desc: `${template.desc} (ធាតុទី ${i + 1} - កែឈ្មោះ និង Link តាមតម្រូវការ)`  
+                });  
+            }  
+        }  
+  
+        // ======================================================  
+        // ៣. ប្រព័ន្ធ Search, Filter, Pagination និង QR Modal  
+        // ======================================================  
         let currentCategory = 'All';  
         let currentPage = 1;  
-        const itemsPerPage = 12; // បង្ហាញ 12 កម្មវិធីក្នុង 1 ទំព័រ  
+        let itemsPerPage = 12;  
   
         const grid = document.getElementById('softwareGrid');  
         const pagination = document.getElementById('pagination');  
         const searchInput = document.getElementById('searchInput');  
         const totalCount = document.getElementById('totalCount');  
         const pageInfo = document.getElementById('pageInfo');  
+        const perPageSelect = document.getElementById('perPageSelect');  
+        const qrModal = document.getElementById('qrModal');  
   
         function renderSoftware() {  
-            const searchTerm = searchInput.value.toLowerCase();  
+            const searchTerm = searchInput.value.toLowerCase().trim();  
   
-            // ចម្រោះតាម Category និង Search  
             const filtered = softwareList.filter(item => {  
                 const matchesCat = currentCategory === 'All' || item.category === currentCategory;  
-                const matchesSearch = item.name.toLowerCase().includes(searchTerm) ||   
-                                      item.desc.toLowerCase().includes(searchTerm);  
+                const matchesSearch =  
+                    item.name.toLowerCase().includes(searchTerm) ||  
+                    item.desc.toLowerCase().includes(searchTerm) ||  
+                    item.category.toLowerCase().includes(searchTerm);  
                 return matchesCat && matchesSearch;  
             });  
   
             totalCount.innerText = `បង្ហាញកម្មវិធីសរុប៖ ${filtered.length}`;  
   
-            // គណនាទំព័រ  
-            const totalPages = Math.ceil(filtered.length / itemsPerPage) || 1;  
+            const totalPages = Math.max(1, Math.ceil(filtered.length / itemsPerPage));  
             if (currentPage > totalPages) currentPage = 1;  
             pageInfo.innerText = `ទំព័រទី ${currentPage} នៃ ${totalPages}`;  
   
             const start = (currentPage - 1) * itemsPerPage;  
-            const end = start + itemsPerPage;  
-            const paginatedItems = filtered.slice(start, end);  
+            const paginatedItems = filtered.slice(start, start + itemsPerPage);  
   
-            // បង្ហាញ Card  
             grid.innerHTML = '';  
             if (paginatedItems.length === 0) {  
                 grid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 40px;">មិនមានកម្មវិធីដែលអ្នកស្វែងរកទេ...</p>`;  
@@ -550,7 +706,7 @@
                             </div>  
                             <div class="card-footer">  
                                 <span class="file-size"><i class="fa-solid fa-hard-drive"></i> ${item.size}</span>  
-                                <a href="${item.link}" target="_blank" class="dl-btn">  
+                                <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="dl-btn">  
                                     <i class="fa-solid fa-download"></i> Download  
                                 </a>  
                             </div>  
@@ -566,17 +722,42 @@
             pagination.innerHTML = '';  
             if (totalPages <= 1) return;  
   
-            for (let i = 1; i <= totalPages; i++) {  
+            const maxVisible = 7;  
+            let startPage = Math.max(1, currentPage - Math.floor(maxVisible / 2));  
+            let endPage = Math.min(totalPages, startPage + maxVisible - 1);  
+            if (endPage - startPage + 1 < maxVisible) {  
+                startPage = Math.max(1, endPage - maxVisible + 1);  
+            }  
+  
+            if (currentPage > 1) {  
+                const prevBtn = document.createElement('button');  
+                prevBtn.innerText = '«';  
+                prevBtn.className = 'page-btn';  
+                prevBtn.onclick = () => goToPage(currentPage - 1);  
+                pagination.appendChild(prevBtn);  
+            }  
+  
+            for (let i = startPage; i <= endPage; i++) {  
                 const btn = document.createElement('button');  
                 btn.innerText = i;  
                 btn.className = `page-btn ${i === currentPage ? 'active' : ''}`;  
-                btn.onclick = () => {  
-                    currentPage = i;  
-                    renderSoftware();  
-                    window.scrollTo({ top: 300, behavior: 'smooth' });  
-                };  
+                btn.onclick = () => goToPage(i);  
                 pagination.appendChild(btn);  
             }  
+  
+            if (currentPage < totalPages) {  
+                const nextBtn = document.createElement('button');  
+                nextBtn.innerText = '»';  
+                nextBtn.className = 'page-btn';  
+                nextBtn.onclick = () => goToPage(currentPage + 1);  
+                pagination.appendChild(nextBtn);  
+            }  
+        }  
+  
+        function goToPage(page) {  
+            currentPage = page;  
+            renderSoftware();  
+            window.scrollTo({ top: 260, behavior: 'smooth' });  
         }  
   
         function filterCategory(category) {  
@@ -593,12 +774,31 @@
             renderSoftware();  
         }  
   
+        function changePerPage() {  
+            itemsPerPage = parseInt(perPageSelect.value, 10) || 12;  
+            currentPage = 1;  
+            renderSoftware();  
+        }  
+  
+        function openQrModal() {  
+            qrModal.classList.add('show');  
+        }  
+  
+        function closeQrModal() {  
+            qrModal.classList.remove('show');  
+        }  
+  
+        function closeQrOutside(event) {  
+            if (event.target === qrModal) {  
+                closeQrModal();  
+            }  
+        }  
+  
         searchInput.addEventListener('input', () => {  
             currentPage = 1;  
             renderSoftware();  
         });  
   
-        // ចាប់ផ្តើមដំណើរការដំបូង  
         renderSoftware();  
     </script>  
 </body>  
