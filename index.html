@@ -339,45 +339,49 @@
   <script>
     "use strict";
 
-    const STORAGE_KEY = "khav_smm_sortware_items_v1";
-    const defaultItems = [
-      {
-  id: "1",
-  name: "KHAV WinToHDD_7.2.0",
-  version: "v3.2",
-  desc: "Latest API patch with faster multi-thread speed and proxy rotation support.",
-  date: "2026-12-15",
-  updated: true,
-  url: "https://github.com/khakhav/KHAV-SMM_CAMBO.KH/releases/tag/v3.2"
-},
-      {
-        id: "2",
-        name: "Facebook SMM Panel Tool",
-        version: "v2.8",
-        desc: "Fixed login session handler and added bulk page reaction scheduler.",
-        date: "2026-12-10",
-        updated: true,
-        url: ""
-      },
-      {
-        id: "3",
-        name: "YouTube SEO & Rank Checker",
-        version: "v1.9",
-        desc: "Track video keyword positions, tags, and competitor engagement metrics.",
-        date: "2026-11-22",
-        updated: false,
-        url: ""
-      },
-      {
-        id: "4",
-        name: "Telegram Member Scraper",
-        version: "v1.4",
-        desc: "Export active group members and filter by last seen status.",
-        date: "2026-10-05",
-        updated: false,
-        url: ""
-      }
-    ];
+const STORAGE_KEY = "khav_smm_software_items_v3";
+const defaultItems = [
+  {
+    id: "1",
+    name: "KHAV WinToHDD_7.2.0",
+    version: "v3.2",
+    image: "./IMG_1555.PNG",
+    desc: "Latest API patch with faster multi-thread speed and proxy rotation support.",
+    date: "2026-12-15",
+    updated: true,
+    url: "https://github.com/khakhav/KHAV-SMM_CAMBO.KH/releases/download/v3.2/KHAVWinToHDD_7.2.rar"
+  },
+  {
+    id: "2",
+    name: "Facebook SMM Panel Tool",
+    version: "v2.8",
+    image: "./IMG_1554.PNG",
+    desc: "Fixed login session handler and added bulk page reaction scheduler.",
+    date: "2026-12-10",
+    updated: true,
+    url: ""
+  },
+  {
+    id: "3",
+    name: "YouTube SEO & Rank Checker",
+    version: "v1.9",
+    image: "",
+    desc: "Track video keyword positions, tags, and competitor engagement metrics.",
+    date: "2026-11-22",
+    updated: false,
+    url: ""
+  },
+  {
+    id: "4",
+    name: "Telegram Member Scraper",
+    version: "v1.4",
+    image: "",
+    desc: "Export active group members and filter by last seen status.",
+    date: "2026-10-05",
+    updated: false,
+    url: ""
+  }
+];
 
     const grid = document.getElementById("grid");
     const searchInput = document.getElementById("searchInput");
