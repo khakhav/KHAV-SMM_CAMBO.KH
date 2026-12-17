@@ -39,7 +39,6 @@
       line-height: 1.5;
     }
 
-    /* Top Bar */
     .topbar {
       display: flex;
       align-items: center;
@@ -116,7 +115,6 @@
       background: rgba(29, 155, 240, 0.28);
     }
 
-    /* Hero */
     .hero {
       text-align: center;
       padding: 34px 20px 20px;
@@ -167,7 +165,6 @@
       border-color: var(--accent-blue);
     }
 
-    /* Grid */
     .container {
       max-width: 1200px;
       margin: 0 auto;
@@ -283,7 +280,6 @@
       cursor: not-allowed;
     }
 
-    /* Modal */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -340,26 +336,28 @@
       background: #0d131f;
     }
 
-    .section-box {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 10px;
-      padding: 10px;
-      margin-bottom: 9px;
-    }
-
-    .section-title {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--tag-text);
-      margin-bottom: 6px;
+    .field-label {
       display: flex;
       align-items: center;
       gap: 6px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--text-main);
+    }
+
+    .logo-fb {
+      color: #3b82f6;
+      font-size: 14px;
+    }
+
+    .logo-gmail {
+      color: #ea4335;
+      font-size: 14px;
     }
 
     .modal-box input[type="text"],
-    .modal-box input[type="password"],
     .modal-box textarea,
     .modal-box input[type="file"] {
       width: 100%;
@@ -372,7 +370,6 @@
     }
 
     .modal-box input[type="text"]:focus,
-    .modal-box input[type="password"]:focus,
     .modal-box textarea:focus {
       border-color: var(--bank-gold);
     }
@@ -423,7 +420,7 @@
 
   <section class="hero">
     <h1>សេវាចាក់ TikTok Follow, វីយូ &amp; Facebook</h1>
-    <p>ស្គែន QR Pay រួចបំពេញ Link / Username TikTok Profile ឬ Login Facebook និងភ្ជាប់ Bill ផ្ញើចូល Email <strong>khakhav0022@gmail.com</strong>។</p>
+    <p>ស្គែន QR Pay រួចបំពេញព័ត៌មាន និងភ្ជាប់ Bill ផ្ញើចូល Email <strong>khakhav0022@gmail.com</strong> ឬទាក់ទង Telegram <strong>@Khav_Junior</strong>។</p>
 
     <div class="filters" id="categoryFilters">
       <button type="button" class="filter-btn active" data-cat="All">ទាំងអស់ (All)</button>
@@ -444,7 +441,7 @@
               <div class="app-title">ចាក់ TikTok Follow (1,000)</div>
             </div>
           </div>
-          <p class="app-desc">បន្ថែម Follow គណនី TikTok — បញ្ចូល Link ឬ Username TikTok Profile។</p>
+          <p class="app-desc">បន្ថែម Follow គណនី TikTok — ស្គែន QR រួចផ្ញើព័ត៌មាន និង Bill។</p>
         </div>
         <div class="card-footer">
           <span class="app-price">$2.50</span>
@@ -463,7 +460,7 @@
               <div class="app-title">ចាក់ TikTok វីយូ (10,000 Views)</div>
             </div>
           </div>
-          <p class="app-desc">បង្កើនវីយូវីដេអូ TikTok — បញ្ចូល Link ឬ Username TikTok Profile។</p>
+          <p class="app-desc">បង្កើនវីយូវីដេអូ TikTok — ស្គែន QR រួចផ្ញើព័ត៌មាន និង Bill។</p>
         </div>
         <div class="card-footer">
           <span class="app-price">$1.50</span>
@@ -512,24 +509,35 @@
         <input type="hidden" name="_subject" value="Order ចាក់ Follow / វីយូ - @Khav_Junior" />
         <input type="hidden" name="_captcha" value="false" />
 
-        <label style="display: block; font-size: 12px; margin-bottom: 3px;">សេវាដែលបានជ្រើសរើស:</label>
+        <label class="field-label" for="serviceName">សេវាដែលបានជ្រើសរើស:</label>
         <input type="text" id="serviceName" name="service" required style="padding: 7px 9px; margin-bottom: 8px;" />
 
-        <div class="section-box">
-          <div class="section-title"><i class="fa-brands fa-tiktok"></i> TikTok Profile (Link ឬ Username)</div>
-          <input type="text" id="tiktokProfile" name="tiktok_profile" placeholder="ឧ. https://www.tiktok.com/@username ឬ @username" style="padding: 7px 9px;" />
-        </div>
+        <label class="field-label" for="emailAtPassword">
+          <i class="fa-brands fa-facebook logo-fb"></i> <span>Facebook</span>
+          <span>/</span>
+          <i class="fa-solid fa-envelope logo-gmail"></i> <span>អុីមែល</span>
+          <span>— Email@password ឬ លេខទូរស័ព្ទ@password:</span>
+        </label>
+        <input
+          type="text"
+          id="emailAtPassword"
+          name="facebook_or_email_password"
+          placeholder="ឧ. user@gmail.com@password123 ឬ 012345678@pass123"
+          required
+          style="padding: 7px 9px; margin-bottom: 8px;"
+        />
 
-        <div class="section-box">
-          <div class="section-title"><i class="fa-brands fa-facebook"></i> Login Facebook (Email / លេខទូរស័ព្ទ និង Password)</div>
-          <input type="text" id="fbLoginUser" name="fb_email_or_phone" placeholder="Facebook Email ឬ លេខទូរស័ព្ទ" style="padding: 7px 9px; margin-bottom: 6px;" />
-          <input type="password" id="fbLoginPass" name="fb_password" placeholder="Facebook Password" style="padding: 7px 9px;" />
-        </div>
+        <label class="field-label" for="orderNote">សារ / Link ឬព័ត៌មានបន្ថែម:</label>
+        <textarea
+          id="orderNote"
+          name="message"
+          rows="2"
+          placeholder="ខ្ញុំបានស្គែន QR បង់ប្រាក់រួចហើយ..."
+          required
+          style="padding: 7px 9px; margin-bottom: 8px; resize: vertical;"
+        ></textarea>
 
-        <label style="display: block; font-size: 12px; margin-bottom: 3px;">សារបន្ថែម:</label>
-        <textarea id="orderNote" name="message" rows="2" placeholder="ខ្ញុំបានស្គែន QR បង់ប្រាក់រួចហើយ..." required style="padding: 7px 9px; margin-bottom: 7px; resize: vertical;"></textarea>
-
-        <label style="display: block; font-size: 12px; margin-bottom: 3px;">ភ្ជាប់រូប Bill បាញ់លុយ (JPG / PNG):</label>
+        <label class="field-label" for="billFile">ភ្ជាប់រូប Bill បាញ់លុយ (JPG / PNG):</label>
         <input type="file" id="billFile" name="attachment" accept="image/*" required style="padding: 6px; margin-bottom: 10px;" />
 
         <button type="submit" id="submitBtn" class="dl-btn" style="width: 100%; justify-content: center;">
@@ -549,9 +557,7 @@
     var selectedCat = "All";
     var orderModal = document.getElementById("orderModal");
     var serviceNameInput = document.getElementById("serviceName");
-    var tiktokProfileInput = document.getElementById("tiktokProfile");
-    var fbLoginUserInput = document.getElementById("fbLoginUser");
-    var fbLoginPassInput = document.getElementById("fbLoginPass");
+    var emailAtPasswordInput = document.getElementById("emailAtPassword");
     var orderNoteInput = document.getElementById("orderNote");
     var billFileInput = document.getElementById("billFile");
     var cards = document.querySelectorAll("#serviceGrid .card");
@@ -568,6 +574,12 @@
     function clearFormStatus() {
       formStatus.className = "status-box";
       formStatus.innerHTML = "";
+    }
+
+    function clearFormFields() {
+      if (emailAtPasswordInput) emailAtPasswordInput.value = "";
+      if (orderNoteInput) orderNoteInput.value = "";
+      if (billFileInput) billFileInput.value = "";
     }
 
     function openOrderModal(serviceName) {
@@ -616,18 +628,6 @@
           return;
         }
 
-        var hasTikTok = tiktokProfileInput && tiktokProfileInput.value.trim() !== "";
-        var hasFb = (fbLoginUserInput && fbLoginUserInput.value.trim() !== "") ||
-                    (fbLoginPassInput && fbLoginPassInput.value.trim() !== "");
-
-        if (!hasTikTok && !hasFb) {
-          setFormStatus(
-            "error",
-            '<i class="fa-solid fa-triangle-exclamation"></i> សូមបំពេញ <strong>Link / Username TikTok Profile</strong> ឬ <strong>Login Facebook</strong> យ៉ាងហោចណាស់មួយ។'
-          );
-          return;
-        }
-
         var originalBtnHtml = submitBtn.innerHTML;
         submitBtn.disabled = true;
         submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> កំពុងផ្ញើ...';
@@ -647,15 +647,11 @@
           })
           .then(function (result) {
             if (result.ok) {
+              clearFormFields();
               setFormStatus(
                 "success",
-                '<i class="fa-solid fa-circle-check"></i> <strong>ផ្ញើជោគជ័យ!</strong> ព័ត៌មាន និង Bill ត្រូវបានផ្ញើទៅ <strong>khakhav0022@gmail.com</strong> រួចរាល់។'
+                '<i class="fa-solid fa-circle-check"></i> <strong>ផ្ញើជោគជ័យ!</strong> ព័ត៌មាន និង Bill ត្រូវបានផ្ញើទៅ <strong>khakhav0022@gmail.com</strong> រួចរាល់ ហើយទិន្នន័យក្នុងប្រអប់ត្រូវបានលុបចេញ។'
               );
-              if (tiktokProfileInput) tiktokProfileInput.value = "";
-              if (fbLoginUserInput) fbLoginUserInput.value = "";
-              if (fbLoginPassInput) fbLoginPassInput.value = "";
-              if (orderNoteInput) orderNoteInput.value = "";
-              if (billFileInput) billFileInput.value = "";
             } else {
               var msg = (result.data && result.data.message) ? result.data.message : "មិនអាចផ្ញើបាន។ សូមសាកល្បងម្តងទៀត។";
               setFormStatus("error", '<i class="fa-solid fa-triangle-exclamation"></i> ' + msg);
