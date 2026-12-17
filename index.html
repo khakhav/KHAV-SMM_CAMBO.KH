@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KHAV PRoker.kh - Windows ISO, Adobe &amp; PC Tools</title>
+  <title>KHAV SMM &amp; Boost - TikTok &amp; Facebook</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <style>
     :root {
@@ -39,7 +39,6 @@
       line-height: 1.5;
     }
 
-    /* Top Bar */
     .topbar {
       display: flex;
       align-items: center;
@@ -89,12 +88,6 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      transition: transform 0.15s ease, filter 0.15s ease;
-    }
-
-    .btn-gold:hover {
-      filter: brightness(1.06);
-      transform: translateY(-1px);
     }
 
     .btn-telegram {
@@ -109,23 +102,17 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      transition: background 0.15s ease;
     }
 
-    .btn-telegram:hover {
-      background: rgba(29, 155, 240, 0.28);
-    }
-
-    /* Hero */
     .hero {
       text-align: center;
-      padding: 36px 20px 24px;
-      max-width: 860px;
+      padding: 34px 20px 20px;
+      max-width: 880px;
       margin: 0 auto;
     }
 
     .hero h1 {
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 800;
       margin-bottom: 8px;
       color: #fff;
@@ -134,39 +121,9 @@
     .hero p {
       color: var(--text-muted);
       font-size: 14px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
-    .search-wrap {
-      max-width: 560px;
-      margin: 0 auto 18px;
-      position: relative;
-    }
-
-    .search-wrap i {
-      position: absolute;
-      left: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-muted);
-    }
-
-    .search-input {
-      width: 100%;
-      padding: 11px 14px 11px 40px;
-      border-radius: 10px;
-      border: 1px solid var(--border-color);
-      background: var(--bg-card);
-      color: var(--text-main);
-      font-size: 14px;
-      outline: none;
-    }
-
-    .search-input:focus {
-      border-color: var(--accent-blue);
-    }
-
-    /* Category Filters */
     .filters {
       display: flex;
       justify-content: center;
@@ -187,17 +144,15 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: all 0.15s ease;
     }
 
-    .filter-btn:hover,
-    .filter-btn.active {
+    .filter-btn.active,
+    .filter-btn:hover {
       background: var(--accent-blue);
       color: #fff;
       border-color: var(--accent-blue);
     }
 
-    /* Software Grid */
     .container {
       max-width: 1200px;
       margin: 0 auto;
@@ -218,17 +173,10 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
     }
 
     .card.hidden {
       display: none;
-    }
-
-    .card:hover {
-      background: var(--bg-card-hover);
-      border-color: rgba(29, 155, 240, 0.35);
-      transform: translateY(-2px);
     }
 
     .card-top {
@@ -283,10 +231,10 @@
       padding-top: 12px;
     }
 
-    .app-size {
-      font-size: 12px;
-      color: var(--text-muted);
-      font-weight: 600;
+    .app-price {
+      font-size: 13px;
+      color: var(--bank-gold);
+      font-weight: 700;
     }
 
     .dl-btn {
@@ -301,7 +249,6 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: background 0.15s ease, opacity 0.15s ease;
     }
 
     .dl-btn:hover:not(:disabled) {
@@ -313,7 +260,6 @@
       cursor: not-allowed;
     }
 
-    /* Modal */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -335,7 +281,7 @@
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 14px;
       width: 100%;
-      max-width: 440px;
+      max-width: 450px;
       padding: 20px;
       text-align: center;
       position: relative;
@@ -355,12 +301,8 @@
       line-height: 1;
     }
 
-    .modal-close:hover {
-      color: #fff;
-    }
-
     .qr-img {
-      width: 210px;
+      width: 200px;
       max-width: 100%;
       height: auto;
       border-radius: 10px;
@@ -380,11 +322,6 @@
       color: #fff;
       font-size: 13px;
       outline: none;
-    }
-
-    .modal-box input[type="text"]:focus,
-    .modal-box textarea:focus {
-      border-color: var(--bank-gold);
     }
 
     .status-box {
@@ -412,236 +349,127 @@
       color: var(--error-text);
       border: 1px solid rgba(248, 113, 113, 0.35);
     }
-
-    .empty-state {
-      text-align: center;
-      color: var(--text-muted);
-      padding: 40px 16px;
-      grid-column: 1 / -1;
-    }
   </style>
 </head>
 <body>
 
   <header class="topbar">
     <a href="#" class="brand">
-      <i class="fa-solid fa-layer-group"></i>
-      <span>KHAV PRoker.kh</span>
+      <i class="fa-solid fa-bolt"></i>
+      <span>KHAV SMM (@Khav_Junior)</span>
     </a>
     <div class="top-actions">
-      <button type="button" class="btn-gold" onclick="openQrModal('QR Code Bank')">
-        <i class="fa-solid fa-qrcode"></i> QR Code Bank
+      <button type="button" class="btn-gold" onclick="openOrderModal('QR Pay - សេវាចាក់ Follow / View')">
+        <i class="fa-solid fa-qrcode"></i> QR Pay
       </button>
-      <a href="https://t.me/khakhav" target="_blank" rel="noopener" class="btn-telegram">
-        <i class="fa-brands fa-telegram"></i> Telegram
+      <a href="https://t.me/Khav_Junior" target="_blank" rel="noopener" class="btn-telegram">
+        <i class="fa-brands fa-telegram"></i> @Khav_Junior
       </a>
     </div>
   </header>
 
   <section class="hero">
-    <h1>KHAV PRoker.kh - Windows ISO, Adobe &amp; PC Tools</h1>
-    <p>ទាញយក File Windows ISO, កម្មវិធី Adobe, Browsers និង Tools ផ្សេងៗដោយងាយស្រួល ស្គែន QR បង់ប្រាក់ រួចផ្ញើ Bill មក Email ផ្ទាល់។</p>
-
-    <div class="search-wrap">
-      <i class="fa-solid fa-magnifying-glass"></i>
-      <input type="text" id="searchInput" class="search-input" placeholder="ស្វែងរកឈ្មោះកម្មវិធី (ឧ. Windows 11, Photoshop, Chrome, WinTool)..." />
-    </div>
+    <h1>សេវាចាក់ TikTok Follow, វីយូ &amp; Facebook</h1>
+    <p>ស្គែន QR Pay រួចបំពេញព័ត៌មាន និងភ្ជាប់ Bill ផ្ញើចូល Email ផ្ទាល់ ឬទាក់ទង Telegram <strong>@Khav_Junior</strong>។</p>
 
     <div class="filters" id="categoryFilters">
-      <button type="button" class="filter-btn active" data-cat="All"><i class="fa-solid fa-border-all"></i> ទាំងអស់ (All)</button>
-      <button type="button" class="filter-btn" data-cat="Windows ISO"><i class="fa-brands fa-windows"></i> Windows ISO</button>
-      <button type="button" class="filter-btn" data-cat="Adobe"><i class="fa-solid fa-wand-magic-sparkles"></i> Adobe</button>
-      <button type="button" class="filter-btn" data-cat="Browsers"><i class="fa-solid fa-globe"></i> Browsers</button>
-      <button type="button" class="filter-btn" data-cat="PC Tools"><i class="fa-solid fa-screwdriver-wrench"></i> PC Tools</button>
-      <button type="button" class="filter-btn" data-cat="Office"><i class="fa-solid fa-file-word"></i> Office</button>
+      <button type="button" class="filter-btn active" data-cat="All">ទាំងអស់ (All)</button>
+      <button type="button" class="filter-btn" data-cat="TikTok">TikTok Follow &amp; វីយូ</button>
+      <button type="button" class="filter-btn" data-cat="Facebook">Facebook</button>
     </div>
   </section>
 
   <main class="container">
-    <div class="grid" id="softwareGrid">
+    <div class="grid" id="serviceGrid">
 
-      <div class="card" data-cat="Windows ISO" data-name="windows 10 server pro 24h2 official iso">
+      <div class="card" data-cat="TikTok">
         <div>
           <div class="card-top">
-            <div class="app-icon"><i class="fa-brands fa-windows"></i></div>
+            <div class="app-icon"><i class="fa-brands fa-tiktok"></i></div>
             <div>
-              <span class="cat-badge">Windows ISO</span>
-              <div class="app-title">Windows 10 Server Pro 24H2 (Official ISO)</div>
+              <span class="cat-badge">TikTok</span>
+              <div class="app-title">ចាក់ TikTok Follow (1,000)</div>
             </div>
           </div>
-          <p class="app-desc">File ISO ស្តង់ដារសម្រាប់តម្លើង Windows លើ PC និង Server ងាយស្រួល។</p>
+          <p class="app-desc">បន្ថែម Follow គណនី TikTok — ស្គែន QR រួចផ្ញើព័ត៌មាន និង Bill។</p>
         </div>
         <div class="card-footer">
-          <span class="app-size"><i class="fa-solid fa-hard-drive"></i> 5.4 GB</span>
-          <button type="button" class="dl-btn" onclick="openQrModal('Windows 10 Server Pro 24H2 (Official ISO)')">
-            <i class="fa-solid fa-download"></i> Download
+          <span class="app-price">$2.50</span>
+          <button type="button" class="dl-btn" onclick="openOrderModal('ចាក់ TikTok Follow (1,000)')">
+            <i class="fa-solid fa-cart-shopping"></i> កុម្ម៉ង់
           </button>
         </div>
       </div>
 
-      <div class="card" data-cat="Windows ISO" data-name="windows 10 server 22h2 tpm">
+      <div class="card" data-cat="TikTok">
         <div>
           <div class="card-top">
-            <div class="app-icon"><i class="fa-brands fa-windows"></i></div>
+            <div class="app-icon"><i class="fa-solid fa-play"></i></div>
             <div>
-              <span class="cat-badge">Windows ISO</span>
-              <div class="app-title">Windows 10 Server 22H2 (TPM)</div>
+              <span class="cat-badge">TikTok</span>
+              <div class="app-title">ចាក់ TikTok វីយូ (10,000 Views)</div>
             </div>
           </div>
-          <p class="app-desc">កំណែ Windows ស្ថេរភាពល្អ សម្រាប់ការងារប្រចាំថ្ងៃ និង Server។</p>
+          <p class="app-desc">បង្កើនវីយូវីដេអូ TikTok — ស្គែន QR រួចផ្ញើព័ត៌មាន និង Bill។</p>
         </div>
         <div class="card-footer">
-          <span class="app-size"><i class="fa-solid fa-hard-drive"></i> 4.7 GB</span>
-          <button type="button" class="dl-btn" onclick="openQrModal('Windows 10 Server 22H2 (TPM)')">
-            <i class="fa-solid fa-download"></i> Download
+          <span class="app-price">$1.50</span>
+          <button type="button" class="dl-btn" onclick="openOrderModal('ចាក់ TikTok វីយូ (10,000 Views)')">
+            <i class="fa-solid fa-cart-shopping"></i> កុម្ម៉ង់
           </button>
         </div>
       </div>
 
-      <div class="card" data-cat="Adobe" data-name="adobe photoshop 2025">
+      <div class="card" data-cat="Facebook">
         <div>
           <div class="card-top">
-            <div class="app-icon"><i class="fa-solid fa-image"></i></div>
+            <div class="app-icon"><i class="fa-brands fa-facebook"></i></div>
             <div>
-              <span class="cat-badge">Adobe</span>
-              <div class="app-title">Adobe Photoshop 2025</div>
+              <span class="cat-badge">Facebook</span>
+              <div class="app-title">ចាក់ Facebook Follow / Like (1,000)</div>
             </div>
           </div>
-          <p class="app-desc">កែរូបភាព រចនា Banner និងជំនួយ AI សម្រាប់អ្នកឌីហ្សាញ។</p>
+          <p class="app-desc">បន្ថែម Follow / Like សម្រាប់ Page ឬ Profile Facebook។</p>
         </div>
         <div class="card-footer">
-          <span class="app-size"><i class="fa-solid fa-hard-drive"></i> 3.2 GB</span>
-          <button type="button" class="dl-btn" onclick="openQrModal('Adobe Photoshop 2025')">
-            <i class="fa-solid fa-download"></i> Download
+          <span class="app-price">$3.00</span>
+          <button type="button" class="dl-btn" onclick="openOrderModal('ចាក់ Facebook Follow / Like (1,000)')">
+            <i class="fa-solid fa-cart-shopping"></i> កុម្ម៉ង់
           </button>
         </div>
       </div>
-
-      <div class="card" data-cat="Adobe" data-name="adobe premiere pro 2025">
-        <div>
-          <div class="card-top">
-            <div class="app-icon"><i class="fa-solid fa-film"></i></div>
-            <div>
-              <span class="cat-badge">Adobe</span>
-              <div class="app-title">Adobe Premiere Pro 2025</div>
-            </div>
-          </div>
-          <p class="app-desc">កាត់តវីដេអូ ដាក់ Effect និង Color Grading រហ័ស។</p>
-        </div>
-        <div class="card-footer">
-          <span class="app-size"><i class="fa-solid fa-hard-drive"></i> 4.1 GB</span>
-          <button type="button" class="dl-btn" onclick="openQrModal('Adobe Premiere Pro 2025')">
-            <i class="fa-solid fa-download"></i> Download
-          </button>
-        </div>
-      </div>
-
-      <div class="card" data-cat="Adobe" data-name="adobe illustrator 2025">
-        <div>
-          <div class="card-top">
-            <div class="app-icon"><i class="fa-solid fa-pen-nib"></i></div>
-            <div>
-              <span class="cat-badge">Adobe</span>
-              <div class="app-title">Adobe Illustrator 2025</div>
-            </div>
-          </div>
-          <p class="app-desc">រចនា Vector, Logo និង Graphic គ្រប់ទំហំ។</p>
-        </div>
-        <div class="card-footer">
-          <span class="app-size"><i class="fa-solid fa-hard-drive"></i> 2.4 GB</span>
-          <button type="button" class="dl-btn" onclick="openQrModal('Adobe Illustrator 2025')">
-            <i class="fa-solid fa-download"></i> Download
-          </button>
-        </div>
-      </div>
-
-      <div class="card" data-cat="Office" data-name="microsoft office 2021 pro plus">
-        <div>
-          <div class="card-top">
-            <div class="app-icon"><i class="fa-solid fa-file-word"></i></div>
-            <div>
-              <span class="cat-badge">Office</span>
-              <div class="app-title">Microsoft Office 2021 Pro Plus</div>
-            </div>
-          </div>
-          <p class="app-desc">រួមមាន Word, Excel, PowerPoint សម្រាប់ការិយាល័យ និងសិក្សា។</p>
-        </div>
-        <div class="card-footer">
-          <span class="app-size"><i class="fa-solid fa-hard-drive"></i> 4.3 GB</span>
-          <button type="button" class="dl-btn" onclick="openQrModal('Microsoft Office 2021 Pro Plus')">
-            <i class="fa-solid fa-download"></i> Download
-          </button>
-        </div>
-      </div>
-
-      <div class="card" data-cat="Browsers" data-name="google chrome brave browser">
-        <div>
-          <div class="card-top">
-            <div class="app-icon"><i class="fa-solid fa-globe"></i></div>
-            <div>
-              <span class="cat-badge">Browsers</span>
-              <div class="app-title">Google Chrome &amp; Brave Browser</div>
-            </div>
-          </div>
-          <p class="app-desc">កម្មវិធីរុករកអ៊ីនធឺណិតល្បឿនលឿន និងសុវត្ថិភាព។</p>
-        </div>
-        <div class="card-footer">
-          <span class="app-size"><i class="fa-solid fa-hard-drive"></i> 180 MB</span>
-          <button type="button" class="dl-btn" onclick="openQrModal('Google Chrome & Brave Browser')">
-            <i class="fa-solid fa-download"></i> Download
-          </button>
-        </div>
-      </div>
-
-      <div class="card" data-cat="PC Tools" data-name="wintool pc optimizer">
-        <div>
-          <div class="card-top">
-            <div class="app-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
-            <div>
-              <span class="cat-badge">PC Tools</span>
-              <div class="app-title">WinTool PC Optimizer</div>
-            </div>
-          </div>
-          <p class="app-desc">ជួយសម្អាត ត្រួតពិនិត្យ និងបង្កើនល្បឿនម៉ាស៊ីន Windows។</p>
-        </div>
-        <div class="card-footer">
-          <span class="app-size"><i class="fa-solid fa-hard-drive"></i> 65 MB</span>
-          <button type="button" class="dl-btn" onclick="openQrModal('WinTool PC Optimizer')">
-            <i class="fa-solid fa-download"></i> Download
-          </button>
-        </div>
-      </div>
-
-      <div class="empty-state" id="emptyState" style="display: none;">រកមិនឃើញកម្មវិធីដែលបងស្វែងរកទេ។</div>
 
     </div>
   </main>
 
-  <!-- QR Payment & Email Form Modal -->
-  <div class="modal-overlay" id="qrModal" onclick="closeQrOutside(event)">
+  <!-- QR Pay & Email Order Modal -->
+  <div class="modal-overlay" id="orderModal" onclick="closeModalOutside(event)">
     <div class="modal-box">
-      <button type="button" class="modal-close" onclick="closeQrModal()" title="បិទ">&times;</button>
-      <h3 style="margin-top: 0;"><i class="fa-solid fa-qrcode" style="color: var(--bank-gold);"></i> ស្គែន QR Code បង់ប្រាក់</h3>
-      <p style="font-size: 12.5px; color: var(--text-muted); margin-top: 4px;">ស្គែន QR ដើម្បីបង់ប្រាក់ រួចបំពេញព័ត៌មាន និងភ្ជាប់ Bill ផ្ញើទៅ Email</p>
+      <button type="button" class="modal-close" onclick="closeOrderModal()" title="បិទ">&times;</button>
+      <h3><i class="fa-solid fa-qrcode" style="color: var(--bank-gold);"></i> QR Pay — @Khav_Junior</h3>
+      <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">ស្គែន QR បង់ប្រាក់ រួចផ្ញើព័ត៌មាន + Bill ទៅ Email <strong>khakhav0022@gmail.com</strong></p>
 
-      <img src="./QR.jpg" alt="QR.jpg" class="qr-img" onerror="this.alt='សូម Upload រូប QR.jpg ចូល Repository របស់បង'" />
+      <img src="./QR.jpg" alt="QR.jpg" class="qr-img" onerror="this.alt='សូម Upload រូប QR.jpg ចូល Repository'" />
 
       <a href="./QR.jpg" download="QR.jpg" class="dl-btn" style="width: 100%; justify-content: center; text-decoration: none; margin-bottom: 10px;">
         <i class="fa-solid fa-download"></i> ដោនឡូត QR Code
       </a>
 
       <form id="orderForm" action="https://formsubmit.co/ajax/khakhav0022@gmail.com" method="POST" enctype="multipart/form-data" style="text-align: left;">
-        <input type="hidden" name="_subject" value="ការបង់ប្រាក់កម្មវិធីថ្មី - KHAV" />
+        <input type="hidden" name="_subject" value="Order ចាក់ Follow / វីយូ - @Khav_Junior" />
         <input type="hidden" name="_captcha" value="false" />
 
-        <label style="display: block; font-size: 12px; margin-bottom: 3px;">កម្មវិធីដែលបានទិញ / ដោនឡូត:</label>
-        <input type="text" id="qrAppName" name="app_name" placeholder="ឧ. Windows 10 Server Pro / Adobe Premiere Pro 2025" required style="padding: 7px 9px; margin-bottom: 7px;" />
+        <label style="display: block; font-size: 12px; margin-bottom: 3px;">សេវាដែលបានជ្រើសរើស:</label>
+        <input type="text" id="serviceName" name="service" required style="padding: 7px 9px; margin-bottom: 7px;" />
 
-        <label style="display: block; font-size: 12px; margin-bottom: 3px;">សារ / ព័ត៌មានបន្ថែម:</label>
-        <textarea id="qrMessage" name="message" rows="2" placeholder="ខ្ញុំបានស្គែន QR បាញ់លុយរួចហើយ សូមផ្ញើសោ / link ដោនឡូត..." required style="padding: 7px 9px; margin-bottom: 7px; resize: vertical;"></textarea>
+        <label style="display: block; font-size: 12px; margin-bottom: 3px;">Email@password ឬ លេខទូរស័ព្ទ@password:</label>
+        <input type="text" id="emailAtPassword" name="email_at_password" placeholder="ឧ. user@gmail.com@password123 ឬ 012345678@pass123" required style="padding: 7px 9px; margin-bottom: 7px;" />
+
+        <label style="display: block; font-size: 12px; margin-bottom: 3px;">សារ / Link ឬព័ត៌មានបន្ថែម:</label>
+        <textarea id="orderNote" name="message" rows="2" placeholder="ខ្ញុំបានស្គែន QR បង់ប្រាក់រួចហើយ..." required style="padding: 7px 9px; margin-bottom: 7px; resize: vertical;"></textarea>
 
         <label style="display: block; font-size: 12px; margin-bottom: 3px;">ភ្ជាប់រូប Bill បាញ់លុយ (JPG / PNG):</label>
-        <input type="file" id="qrAttachment" name="attachment" accept="image/*" required style="padding: 6px; margin-bottom: 10px;" />
+        <input type="file" id="billFile" name="attachment" accept="image/*" required style="padding: 6px; margin-bottom: 10px;" />
 
         <button type="submit" id="submitBtn" class="dl-btn" style="width: 100%; justify-content: center;">
           <i class="fa-solid fa-paper-plane"></i> ផ្ញើ Bill &amp; សារទៅ Email
@@ -650,89 +478,69 @@
         <div id="formStatus" class="status-box" role="status" aria-live="polite"></div>
       </form>
 
-      <button type="button" class="dl-btn" style="width: 100%; justify-content: center; margin-top: 8px; background: #263248;" onclick="closeQrModal()">
-        យល់ព្រម / បិទ
-      </button>
+      <a href="https://t.me/Khav_Junior" target="_blank" rel="noopener" class="btn-telegram" style="width: 100%; justify-content: center; margin-top: 8px;">
+        <i class="fa-brands fa-telegram"></i> ទាក់ទង Telegram @Khav_Junior
+      </a>
     </div>
   </div>
 
   <script>
     var selectedCat = "All";
-    var qrModal = document.getElementById("qrModal");
-    var qrAppNameInput = document.getElementById("qrAppName");
-    var qrMessageInput = document.getElementById("qrMessage");
-    var qrAttachmentInput = document.getElementById("qrAttachment");
-    var searchInput = document.getElementById("searchInput");
-    var cards = document.querySelectorAll("#softwareGrid .card");
-    var emptyState = document.getElementById("emptyState");
+    var orderModal = document.getElementById("orderModal");
+    var serviceNameInput = document.getElementById("serviceName");
+    var emailAtPasswordInput = document.getElementById("emailAtPassword");
+    var orderNoteInput = document.getElementById("orderNote");
+    var billFileInput = document.getElementById("billFile");
+    var cards = document.querySelectorAll("#serviceGrid .card");
     var filterBtns = document.querySelectorAll("#categoryFilters .filter-btn");
     var orderForm = document.getElementById("orderForm");
     var submitBtn = document.getElementById("submitBtn");
     var formStatus = document.getElementById("formStatus");
 
     function setFormStatus(type, htmlText) {
-      if (!formStatus) return;
       formStatus.className = "status-box show " + type;
       formStatus.innerHTML = htmlText;
     }
 
     function clearFormStatus() {
-      if (!formStatus) return;
       formStatus.className = "status-box";
       formStatus.innerHTML = "";
     }
 
-    function openQrModal(appName) {
+    function openOrderModal(serviceName) {
       clearFormStatus();
-      if (qrAppNameInput && appName) {
-        qrAppNameInput.value = appName;
+      if (serviceNameInput && serviceName) {
+        serviceNameInput.value = serviceName;
       }
-      qrModal.classList.add("show");
+      orderModal.classList.add("show");
     }
 
-    function closeQrModal() {
-      qrModal.classList.remove("show");
+    function closeOrderModal() {
+      orderModal.classList.remove("show");
     }
 
-    function closeQrOutside(event) {
-      if (event.target === qrModal) {
-        closeQrModal();
-      }
-    }
-
-    function applyFilter() {
-      var q = (searchInput.value || "").trim().toLowerCase();
-      var visibleCount = 0;
-      for (var i = 0; i < cards.length; i++) {
-        var cat = cards[i].getAttribute("data-cat") || "";
-        var nm = cards[i].getAttribute("data-name") || "";
-        var okCat = (selectedCat === "All" || cat === selectedCat);
-        var okSearch = (!q || nm.indexOf(q) !== -1 || cat.toLowerCase().indexOf(q) !== -1);
-        if (okCat && okSearch) {
-          cards[i].classList.remove("hidden");
-          visibleCount++;
-        } else {
-          cards[i].classList.add("hidden");
-        }
-      }
-      if (emptyState) {
-        emptyState.style.display = visibleCount === 0 ? "block" : "none";
+    function closeModalOutside(event) {
+      if (event.target === orderModal) {
+        closeOrderModal();
       }
     }
 
-    for (var j = 0; j < filterBtns.length; j++) {
-      filterBtns[j].addEventListener("click", function () {
-        for (var k = 0; k < filterBtns.length; k++) {
-          filterBtns[k].classList.remove("active");
+    for (var i = 0; i < filterBtns.length; i++) {
+      filterBtns[i].addEventListener("click", function () {
+        for (var j = 0; j < filterBtns.length; j++) {
+          filterBtns[j].classList.remove("active");
         }
         this.classList.add("active");
         selectedCat = this.getAttribute("data-cat") || "All";
-        applyFilter();
+        for (var k = 0; k < cards.length; k++) {
+          var cat = cards[k].getAttribute("data-cat") || "";
+          if (selectedCat === "All" || cat === selectedCat) {
+            cards[k].classList.remove("hidden");
+          } else {
+            cards[k].classList.add("hidden");
+          }
+        }
       });
-    }
-
-    if (searchInput) {
-      searchInput.addEventListener("input", applyFilter);
     }
 
     if (orderForm && submitBtn) {
@@ -747,7 +555,7 @@
 
         var originalBtnHtml = submitBtn.innerHTML;
         submitBtn.disabled = true;
-        submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> កំពុងផ្ញើ Bill &amp; សារ...';
+        submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> កំពុងផ្ញើ...';
 
         var formData = new FormData(orderForm);
         var endpoint = orderForm.getAttribute("action") || "https://formsubmit.co/ajax/khakhav0022@gmail.com";
@@ -755,14 +563,10 @@
         fetch(endpoint, {
           method: "POST",
           body: formData,
-          headers: {
-            "Accept": "application/json"
-          }
+          headers: { "Accept": "application/json" }
         })
           .then(function (response) {
-            return response.json().catch(function () {
-              return {};
-            }).then(function (data) {
+            return response.json().catch(function () { return {}; }).then(function (data) {
               return { ok: response.ok, data: data };
             });
           })
@@ -770,25 +574,18 @@
             if (result.ok) {
               setFormStatus(
                 "success",
-                '<i class="fa-solid fa-circle-check"></i> <strong>ផ្ញើជោគជ័យ!</strong> Bill និងសាររបស់បងត្រូវបានផ្ញើទៅកាន់ Email រួចរាល់។ សូមរង់ចាំការផ្ញើ link / key ត្រឡប់មកវិញ។'
+                '<i class="fa-solid fa-circle-check"></i> <strong>ផ្ញើជោគជ័យ!</strong> សារ និង Bill ត្រូវបានផ្ញើទៅ <strong>khakhav0022@gmail.com</strong> រួចរាល់។'
               );
-              if (qrMessageInput) qrMessageInput.value = "";
-              if (qrAttachmentInput) qrAttachmentInput.value = "";
+              if (emailAtPasswordInput) emailAtPasswordInput.value = "";
+              if (orderNoteInput) orderNoteInput.value = "";
+              if (billFileInput) billFileInput.value = "";
             } else {
-              var errMsg = (result.data && result.data.message)
-                ? result.data.message
-                : "មិនអាចផ្ញើបាន។ សូមពិនិត្យបណ្តាញអ៊ីនធឺណិត ឬសាកល្បងម្តងទៀត។";
-              setFormStatus(
-                "error",
-                '<i class="fa-solid fa-triangle-exclamation"></i> ' + errMsg
-              );
+              var msg = (result.data && result.data.message) ? result.data.message : "មិនអាចផ្ញើបាន។ សូមសាកល្បងម្តងទៀត។";
+              setFormStatus("error", '<i class="fa-solid fa-triangle-exclamation"></i> ' + msg);
             }
           })
           .catch(function () {
-            setFormStatus(
-              "error",
-              '<i class="fa-solid fa-triangle-exclamation"></i> បញ្ហាបណ្តាញ ឬ browser បានរារាំងការផ្ញើ។ សូមពិនិត្យអ៊ីនធឺណិត ឬសាកល្បងម្តងទៀត។'
-            );
+            setFormStatus("error", '<i class="fa-solid fa-triangle-exclamation"></i> បញ្ហាបណ្តាញ ឬ browser បានរារាំងការផ្ញើ។');
           })
           .finally(function () {
             submitBtn.disabled = false;
