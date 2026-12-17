@@ -168,7 +168,7 @@
     .container {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 12px 20px 50px;
+      padding: 12px 20px 90px;
     }
 
     .grid {
@@ -280,6 +280,7 @@
       cursor: not-allowed;
     }
 
+    /* Modal */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -398,6 +399,130 @@
       background: var(--error-bg);
       color: var(--error-text);
       border: 1px solid rgba(248, 113, 113, 0.35);
+    }
+
+    /* Support AI Widget */
+    .ai-fab {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 90;
+      background: linear-gradient(135deg, var(--accent-blue), #0e74c7);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .ai-panel {
+      position: fixed;
+      right: 18px;
+      bottom: 70px;
+      width: 340px;
+      max-width: calc(100vw - 36px);
+      background: #141c2b;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
+      z-index: 95;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .ai-panel.show {
+      display: flex;
+    }
+
+    .ai-header {
+      padding: 12px 14px;
+      background: #0f1622;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .ai-close {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .ai-messages {
+      padding: 12px;
+      max-height: 250px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+
+    .ai-msg {
+      padding: 8px 10px;
+      border-radius: 10px;
+      line-height: 1.45;
+      max-width: 90%;
+    }
+
+    .ai-msg.bot {
+      background: rgba(29, 155, 240, 0.15);
+      color: #e6f3ff;
+      align-self: flex-start;
+    }
+
+    .ai-msg.user {
+      background: #24324a;
+      color: #fff;
+      align-self: flex-end;
+    }
+
+    .ai-quick {
+      padding: 0 12px 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ai-chip {
+      background: #0c111b;
+      color: var(--tag-text);
+      border: 1px solid rgba(29, 155, 240, 0.3);
+      border-radius: 14px;
+      padding: 4px 9px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .ai-input-row {
+      display: flex;
+      gap: 6px;
+      padding: 10px 12px;
+      border-top: 1px solid var(--border-color);
+      background: #0f1622;
+    }
+
+    .ai-input-row input {
+      flex: 1;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #0c111b;
+      color: #fff;
+      font-size: 12.5px;
+      outline: none;
     }
   </style>
 </head>
@@ -553,6 +678,31 @@
     </div>
   </div>
 
+  <!-- Support AI Floating Button & Panel -->
+  <button type="button" class="ai-fab" id="aiFab" onclick="toggleAiPanel()">
+    <i class="fa-solid fa-robot"></i>
+    <span>Support AI</span>
+  </button>
+
+  <div class="ai-panel" id="aiPanel" role="dialog" aria-label="Support AI">
+    <div class="ai-header">
+      <span><i class="fa-solid fa-robot" style="color: var(--tag-text);"></i> Support AI (@Khav_Junior)</span>
+      <button type="button" class="ai-close" onclick="toggleAiPanel()" title="បិទ">&times;</button>
+    </div>
+    <div class="ai-messages" id="aiMessages">
+      <div class="ai-msg bot">សួស្តីបង! ខ្ញុំជា Support AI ជួយឆ្លើយសំណួរអំពីសេវាចាក់ TikTok Follow/វីយូ, Facebook, ការបង់ប្រាក់ QR និងការផ្ញើ Bill។</div>
+    </div>
+    <div class="ai-quick">
+      <button type="button" class="ai-chip" onclick="askAi('តម្លៃសេវា')">តម្លៃសេវា</button>
+      <button type="button" class="ai-chip" onclick="askAi('របៀបបង់ប្រាក់ QR និងផ្ញើ Bill')">របៀបផ្ញើ Bill</button>
+      <button type="button" class="ai-chip" onclick="askAi('ទាក់ទង Telegram')">Telegram</button>
+    </div>
+    <div class="ai-input-row">
+      <input type="text" id="aiInput" placeholder="សួរសំណួរទៅ Support AI..." onkeydown="handleAiKey(event)" />
+      <button type="button" class="dl-btn" onclick="sendAiInput()"><i class="fa-solid fa-paper-plane"></i></button>
+    </div>
+  </div>
+
   <script>
     var selectedCat = "All";
     var orderModal = document.getElementById("orderModal");
@@ -565,6 +715,9 @@
     var orderForm = document.getElementById("orderForm");
     var submitBtn = document.getElementById("submitBtn");
     var formStatus = document.getElementById("formStatus");
+    var aiPanel = document.getElementById("aiPanel");
+    var aiMessages = document.getElementById("aiMessages");
+    var aiInput = document.getElementById("aiInput");
 
     function setFormStatus(type, htmlText) {
       formStatus.className = "status-box show " + type;
@@ -597,6 +750,57 @@
     function closeModalOutside(event) {
       if (event.target === orderModal) {
         closeOrderModal();
+      }
+    }
+
+    function toggleAiPanel() {
+      if (!aiPanel) return;
+      aiPanel.classList.toggle("show");
+    }
+
+    function appendAiMessage(sender, text) {
+      if (!aiMessages) return;
+      var div = document.createElement("div");
+      div.className = "ai-msg " + sender;
+      div.textContent = text;
+      aiMessages.appendChild(div);
+      aiMessages.scrollTop = aiMessages.scrollHeight;
+    }
+
+    function getAiReply(q) {
+      var text = (q || "").toLowerCase();
+      if (text.indexOf("តម្លៃ") !== -1 || text.indexOf("price") !== -1 || text.indexOf("follow") !== -1 || text.indexOf("វីយូ") !== -1 || text.indexOf("view") !== -1) {
+        return "កញ្ចប់បច្ចុប្បន្ន៖ TikTok Follow (1,000) $2.50, TikTok វីយូ (10,000) $1.50, និង Facebook Follow/Like (1,000) $3.00។ ចុច «កុម្ម៉ង់» ដើម្បីស្គែន QR និងផ្ញើព័ត៌មាន។";
+      }
+      if (text.indexOf("bill") !== -1 || text.indexOf("qr") !== -1 || text.indexOf("បង់") !== -1 || text.indexOf("ផ្ញើ") !== -1) {
+        return "ចុច «QR Pay» ឬ «កុម្ម៉ង់» ស្គែនរូប QR បង់ប្រាក់ រួចបំពេញ Email@password ឬ លេខទូរស័ព្ទ@password និងភ្ជាប់រូប Bill ដើម្បីផ្ញើទៅ Email។";
+      }
+      if (text.indexOf("telegram") !== -1 || text.indexOf("admin") !== -1 || text.indexOf("ទាក់ទង") !== -1) {
+        return "បងអាចទាក់ទង Telegram ផ្ទាល់តាម @Khav_Junior (https://t.me/Khav_Junior) ដើម្បីសួរព័ត៌មានបន្ថែមបាន។";
+      }
+      return "សូមចុចប៊ូតុង «កុម្ម៉ង់» លើកញ្ចប់ដែលចង់បាន ដើម្បីស្គែន QR និងផ្ញើ Bill + ព័ត៌មាន ឬទាក់ទង Telegram @Khav_Junior។";
+    }
+
+    function askAi(question) {
+      appendAiMessage("user", question);
+      var reply = getAiReply(question);
+      setTimeout(function () {
+        appendAiMessage("bot", reply);
+      }, 200);
+    }
+
+    function sendAiInput() {
+      if (!aiInput) return;
+      var q = aiInput.value.trim();
+      if (!q) return;
+      aiInput.value = "";
+      askAi(q);
+    }
+
+    function handleAiKey(event) {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        sendAiInput();
       }
     }
 
