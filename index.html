@@ -503,20 +503,36 @@
         <div class="pagination" id="pagination"></div>  
     </div>  
   
-    <!-- QR Code Bank Modal -->
-<div class="modal-overlay" id="qrModal" onclick="closeQrOutside(event)">
-  <div class="modal-box">
-    <button class="modal-close" onclick="closeQrModal()" title="បិទ">&times;</button>
-    <h3><i class="fa-solid fa-qrcode" style="color: var(--bank-gold);"></i> QR Code Bank</h3>
-    <!-- ដាក់ឈ្មោះ File រូប QR របស់បងនៅត្រង់ src="QR.jpg" (ឧ. qr-bank.png ឬ qr-bank.jpg) -->
     <img src="./QR.jpg" alt="QR.jpg" class="qr-img" onerror="this.alt='សូម Upload រូប QR.jpg ចូល Repository របស់បង'">
-    <div class="bank-info">
-      <div>ធនាគារ៖ <strong>ABA ACLEDA/ KHQR</strong></div>
-      <div>ម្ចាស់គណនី៖ <strong>KHA KHAV</strong></div>
-    </div>
-    <button class="dl-btn" style="width: 100%; justify-content: center;" onclick="closeQrModal()">យល់ព្រម / បិទ</button>
-  </div>
+
+<a href="./QR.jpg" download="QR.jpg" class="dl-btn" style="width: 100%; justify-content: center; text-decoration: none; margin-bottom: 12px;">
+  ដោនឡូត QR Code
+</a>
+
+<div class="bank-info">
+  <div>ធនាគារ៖ <strong>ABA ACLEDA/ KHQR</strong></div>
+  <div>ម្ចាស់គណនី៖ <strong>KHA KHAV</strong></div>
 </div>
+
+<form action="https://formsubmit.co/khakhav0022@gmail.com" method="POST" enctype="multipart/form-data" style="text-align: left; margin-top: 10px;">
+  <input type="hidden" name="_subject" value="ការបង់ប្រាក់កម្មវិធីថ្មី - KHAV">
+  <input type="hidden" name="_captcha" value="false">
+
+  <label style="display: block; font-size: 13px; margin-bottom: 4px;">កម្មវិធីដែលបានទិញ / ដោនឡូត:</label>
+  <input type="text" id="qrAppName" name="app_name" placeholder="ឧ. Windows 11 Pro / Adobe Photoshop 2025" required style="width: 100%; padding: 8px; margin-bottom: 8px; border-radius: 6px; border: 1px solid #444;">
+
+  <label style="display: block; font-size: 13px; margin-bottom: 4px;">សារ / ព័ត៌មានបន្ថែម:</label>
+  <textarea name="message" rows="2" placeholder="ខ្ញុំបានបាញ់លុយរួចហើយ សូមផ្ញើសោ / link ដោនឡូត..." required style="width: 100%; padding: 8px; margin-bottom: 8px; border-radius: 6px; border: 1px solid #444;"></textarea>
+
+  <label style="display: block; font-size: 13px; margin-bottom: 4px;">ភ្ជាប់រូប Bill បាញ់លុយ (JPG / PNG):</label>
+  <input type="file" name="attachment" accept="image/*" required style="width: 100%; margin-bottom: 10px;">
+
+  <button type="submit" class="dl-btn" style="width: 100%; justify-content: center;">
+    ផ្ញើ Bill & សារទៅ Email
+  </button>
+</form>
+
+<button class="dl-btn" style="width: 100%; justify-content: center; margin-top: 8px;" onclick="closeQrModal()">យល់ព្រម / បិទ</button>
   
     <!-- Floating Telegram Button (កែ Link Telegramr របស់បងនៅទីនេះផងដែរ) -->  
     <a href="https://t.me/khavproker/@Khav_Junior" target="_blank" class="floating-tg" title="ទាក់ទងតាម Telegram">  
