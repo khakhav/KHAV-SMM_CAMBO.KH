@@ -3,25 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KHAV SMM - TikTok &amp; Facebook (@Khav_Junior)</title>
+  <title>KHAV SMM - Cool Mobile Boost (@Khav_Junior)</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <style>
     :root {
-      --bg-dark: #0b0f17;
-      --bg-card: #131a26;
-      --bg-card-hover: #192232;
-      --border-color: rgba(255, 255, 255, 0.08);
-      --text-main: #f3f6fc;
-      --text-muted: #9aa7bd;
-      --accent-blue: #1d9bf0;
-      --accent-blue-hover: #1385d2;
-      --bank-gold: #f5b942;
-      --bank-gold-dark: #d99b1e;
-      --tag-bg: rgba(29, 155, 240, 0.14);
-      --tag-text: #6ec2ff;
-      --success-bg: rgba(34, 197, 94, 0.14);
+      --bg-dark: #070b14;
+      --bg-card: rgba(17, 25, 43, 0.88);
+      --bg-card-hover: rgba(25, 37, 64, 0.96);
+      --border-color: rgba(56, 189, 248, 0.16);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-cyan: #06b6d4;
+      --accent-blue: #3b82f6;
+      --accent-purple: #8b5cf6;
+      --bank-gold: #fbbf24;
+      --bank-gold-dark: #d97706;
+      --tag-bg: rgba(56, 189, 248, 0.14);
+      --tag-text: #7dd3fc;
+      --success-bg: rgba(34, 197, 94, 0.16);
       --success-text: #4ade80;
-      --error-bg: rgba(239, 68, 68, 0.14);
+      --error-bg: rgba(239, 68, 68, 0.16);
       --error-text: #f87171;
     }
 
@@ -33,106 +34,116 @@
     }
 
     body {
-      background-color: var(--bg-dark);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(59, 130, 246, 0.18), transparent 40%),
+        radial-gradient(circle at 85% 15%, rgba(139, 92, 246, 0.16), transparent 42%),
+        var(--bg-dark);
       color: var(--text-main);
       min-height: 100vh;
       line-height: 1.5;
     }
 
+    /* Top Bar */
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
-      padding: 14px 24px;
-      background: rgba(12, 17, 27, 0.92);
+      gap: 10px;
+      padding: 12px 16px;
+      background: rgba(7, 11, 20, 0.88);
       border-bottom: 1px solid var(--border-color);
       position: sticky;
       top: 0;
       z-index: 50;
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(14px);
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 18px;
+      gap: 9px;
+      font-weight: 800;
+      font-size: 16px;
       color: #fff;
       text-decoration: none;
     }
 
     .brand i {
-      color: var(--accent-blue);
-      font-size: 22px;
+      color: var(--tag-text);
+      font-size: 20px;
     }
 
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
     .btn-gold {
       background: linear-gradient(135deg, var(--bank-gold), var(--bank-gold-dark));
-      color: #111;
+      color: #0b0f17;
       border: none;
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 13px;
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-weight: 800;
+      font-size: 12.5px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      transition: transform 0.15s ease, filter 0.15s ease;
-    }
-
-    .btn-gold:hover {
-      filter: brightness(1.06);
-      transform: translateY(-1px);
+      gap: 6px;
     }
 
     .btn-telegram {
-      background: rgba(29, 155, 240, 0.16);
-      color: #6ec2ff;
-      border: 1px solid rgba(29, 155, 240, 0.35);
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 13px;
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.24), rgba(6, 182, 212, 0.2));
+      color: #bae6fd;
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 12.5px;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      transition: background 0.15s ease;
+      gap: 6px;
     }
 
-    .btn-telegram:hover {
-      background: rgba(29, 155, 240, 0.28);
-    }
-
+    /* Hero */
     .hero {
       text-align: center;
-      padding: 34px 20px 20px;
-      max-width: 880px;
+      padding: 26px 16px 16px;
+      max-width: 900px;
       margin: 0 auto;
     }
 
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(139, 92, 246, 0.16);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      color: #ddd6fe;
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
     .hero h1 {
-      font-size: 26px;
-      font-weight: 800;
+      font-size: 24px;
+      font-weight: 900;
       margin-bottom: 8px;
-      color: #fff;
+      background: linear-gradient(90deg, #ffffff, #7dd3fc, #c4b5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .hero p {
       color: var(--text-muted);
-      font-size: 14px;
-      margin-bottom: 18px;
+      font-size: 13.5px;
+      margin-bottom: 16px;
     }
 
     .filters {
@@ -140,17 +151,17 @@
       justify-content: center;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .filter-btn {
       background: var(--bg-card);
       color: var(--text-muted);
       border: 1px solid var(--border-color);
-      padding: 7px 14px;
-      border-radius: 20px;
-      font-size: 13px;
-      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -160,32 +171,34 @@
 
     .filter-btn.active,
     .filter-btn:hover {
-      background: var(--accent-blue);
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
       color: #fff;
-      border-color: var(--accent-blue);
+      border-color: transparent;
     }
 
+    /* Grid */
     .container {
-      max-width: 1200px;
+      max-width: 1160px;
       margin: 0 auto;
-      padding: 12px 20px 90px;
+      padding: 10px 16px 96px;
     }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 14px;
     }
 
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 16px;
+      border-radius: 16px;
+      padding: 15px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
     }
 
     .card.hidden {
@@ -194,27 +207,28 @@
 
     .card:hover {
       background: var(--bg-card-hover);
-      border-color: rgba(29, 155, 240, 0.35);
+      border-color: rgba(125, 211, 252, 0.42);
       transform: translateY(-2px);
     }
 
     .card-top {
       display: flex;
       align-items: flex-start;
-      gap: 12px;
+      gap: 11px;
       margin-bottom: 10px;
     }
 
     .app-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
-      background: rgba(29, 155, 240, 0.15);
-      color: #6ec2ff;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.22), rgba(139, 92, 246, 0.22));
+      border: 1px solid rgba(125, 211, 252, 0.25);
+      color: var(--tag-text);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
+      font-size: 18px;
       flex-shrink: 0;
     }
 
@@ -222,57 +236,56 @@
       display: inline-block;
       background: var(--tag-bg);
       color: var(--tag-text);
-      font-size: 11px;
-      font-weight: 700;
+      font-size: 10.5px;
+      font-weight: 800;
       padding: 2px 8px;
-      border-radius: 6px;
+      border-radius: 999px;
       margin-bottom: 4px;
     }
 
     .app-title {
-      font-size: 15px;
-      font-weight: 700;
+      font-size: 14.5px;
+      font-weight: 800;
       color: #fff;
     }
 
     .app-desc {
       font-size: 12.5px;
       color: var(--text-muted);
-      margin-bottom: 14px;
+      margin-bottom: 13px;
     }
 
     .card-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      border-top: 1px solid var(--border-color);
-      padding-top: 12px;
+      gap: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      padding-top: 11px;
     }
 
     .app-price {
       font-size: 13px;
       color: var(--bank-gold);
-      font-weight: 700;
+      font-weight: 800;
     }
 
     .dl-btn {
-      background: var(--accent-blue);
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
       color: #fff;
       border: none;
-      padding: 7px 12px;
-      border-radius: 8px;
+      padding: 8px 12px;
+      border-radius: 10px;
       font-size: 12.5px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: background 0.15s ease, opacity 0.15s ease;
     }
 
     .dl-btn:hover:not(:disabled) {
-      background: var(--accent-blue-hover);
+      filter: brightness(1.08);
     }
 
     .dl-btn:disabled {
@@ -284,13 +297,14 @@
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.78);
+      background: rgba(2, 6, 15, 0.82);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 12px;
       z-index: 100;
       overflow-y: auto;
+      backdrop-filter: blur(6px);
     }
 
     .modal-overlay.show {
@@ -298,12 +312,12 @@
     }
 
     .modal-box {
-      background: #141c2b;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 14px;
+      background: #101829;
+      border: 1px solid rgba(125, 211, 252, 0.25);
+      border-radius: 18px;
       width: 100%;
-      max-width: 460px;
-      padding: 20px;
+      max-width: 440px;
+      padding: 18px;
       text-align: center;
       position: relative;
       max-height: 92vh;
@@ -312,29 +326,24 @@
 
     .modal-close {
       position: absolute;
-      top: 12px;
+      top: 10px;
       right: 14px;
       background: transparent;
       border: none;
       color: var(--text-muted);
       font-size: 24px;
       cursor: pointer;
-      line-height: 1;
-    }
-
-    .modal-close:hover {
-      color: #fff;
     }
 
     .qr-img {
-      width: 200px;
+      width: 190px;
       max-width: 100%;
       height: auto;
-      border-radius: 10px;
-      border: 2px solid rgba(245, 185, 66, 0.45);
+      border-radius: 12px;
+      border: 2px solid rgba(251, 191, 36, 0.55);
       margin: 10px auto 12px;
       display: block;
-      background: #0d131f;
+      background: #0b111e;
     }
 
     .field-label {
@@ -343,7 +352,7 @@
       gap: 6px;
       flex-wrap: wrap;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       margin-bottom: 4px;
       color: var(--text-main);
     }
@@ -354,7 +363,7 @@
     }
 
     .logo-gmail {
-      color: #ea4335;
+      color: #ef4444;
       font-size: 14px;
     }
 
@@ -362,24 +371,19 @@
     .modal-box textarea,
     .modal-box input[type="file"] {
       width: 100%;
-      border-radius: 8px;
+      border-radius: 10px;
       border: 1px solid rgba(255, 255, 255, 0.14);
-      background: #0c111b;
+      background: #090e1a;
       color: #fff;
       font-size: 13px;
       outline: none;
-    }
-
-    .modal-box input[type="text"]:focus,
-    .modal-box textarea:focus {
-      border-color: var(--bank-gold);
     }
 
     .status-box {
       display: none;
       margin-top: 10px;
       padding: 10px 12px;
-      border-radius: 8px;
+      border-radius: 10px;
       font-size: 12.5px;
       text-align: left;
       line-height: 1.45;
@@ -404,33 +408,33 @@
     /* Support AI Widget */
     .ai-fab {
       position: fixed;
-      right: 18px;
-      bottom: 18px;
+      right: 14px;
+      bottom: 14px;
       z-index: 90;
-      background: linear-gradient(135deg, var(--accent-blue), #0e74c7);
+      background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
       color: #fff;
       border: none;
       border-radius: 999px;
-      padding: 11px 16px;
-      font-size: 13px;
-      font-weight: 700;
+      padding: 11px 15px;
+      font-size: 12.5px;
+      font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      gap: 7px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
     }
 
     .ai-panel {
       position: fixed;
-      right: 18px;
-      bottom: 70px;
-      width: 340px;
-      max-width: calc(100vw - 36px);
-      background: #141c2b;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 14px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
+      right: 14px;
+      bottom: 66px;
+      width: 330px;
+      max-width: calc(100vw - 28px);
+      background: #101829;
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      border-radius: 16px;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.65);
       z-index: 95;
       display: none;
       flex-direction: column;
@@ -442,14 +446,14 @@
     }
 
     .ai-header {
-      padding: 12px 14px;
-      background: #0f1622;
+      padding: 11px 13px;
+      background: #0a101d;
       border-bottom: 1px solid var(--border-color);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 13.5px;
-      font-weight: 700;
+      font-size: 13px;
+      font-weight: 800;
     }
 
     .ai-close {
@@ -461,8 +465,8 @@
     }
 
     .ai-messages {
-      padding: 12px;
-      max-height: 250px;
+      padding: 11px;
+      max-height: 230px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -472,54 +476,55 @@
 
     .ai-msg {
       padding: 8px 10px;
-      border-radius: 10px;
+      border-radius: 12px;
       line-height: 1.45;
       max-width: 90%;
     }
 
     .ai-msg.bot {
-      background: rgba(29, 155, 240, 0.15);
-      color: #e6f3ff;
+      background: rgba(59, 130, 246, 0.16);
+      color: #e0f2fe;
       align-self: flex-start;
     }
 
     .ai-msg.user {
-      background: #24324a;
+      background: #263554;
       color: #fff;
       align-self: flex-end;
     }
 
     .ai-quick {
-      padding: 0 12px 8px;
+      padding: 0 11px 8px;
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
     }
 
     .ai-chip {
-      background: #0c111b;
+      background: #090e1a;
       color: var(--tag-text);
-      border: 1px solid rgba(29, 155, 240, 0.3);
-      border-radius: 14px;
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      border-radius: 999px;
       padding: 4px 9px;
       font-size: 11px;
+      font-weight: 700;
       cursor: pointer;
     }
 
     .ai-input-row {
       display: flex;
       gap: 6px;
-      padding: 10px 12px;
+      padding: 9px 11px;
       border-top: 1px solid var(--border-color);
-      background: #0f1622;
+      background: #0a101d;
     }
 
     .ai-input-row input {
       flex: 1;
       padding: 7px 10px;
-      border-radius: 8px;
+      border-radius: 9px;
       border: 1px solid rgba(255, 255, 255, 0.14);
-      background: #0c111b;
+      background: #090e1a;
       color: #fff;
       font-size: 12.5px;
       outline: none;
@@ -534,7 +539,7 @@
       <span>KHAV SMM (@Khav_Junior)</span>
     </a>
     <div class="top-actions">
-      <button type="button" class="btn-gold" onclick="openOrderModal('QR Pay - សេវាចាក់ Follow / វីយូ')">
+      <button type="button" class="btn-gold" onclick="openOrderModal('QR Pay - សេវាទាំងអស់')">
         <i class="fa-solid fa-qrcode"></i> QR Pay
       </button>
       <a href="https://t.me/Khav_Junior" target="_blank" rel="noopener" class="btn-telegram">
@@ -544,18 +549,76 @@
   </header>
 
   <section class="hero">
-    <h1>សេវាចាក់ TikTok Follow, វីយូ &amp; Facebook</h1>
-    <p>ស្គែន QR Pay រួចបំពេញព័ត៌មាន និងភ្ជាប់ Bill ផ្ញើចូល Email <strong>khakhav0022@gmail.com</strong> ឬទាក់ទង Telegram <strong>@Khav_Junior</strong>។</p>
+    <div class="hero-pill"><i class="fa-solid fa-mobile-screen-button"></i> Mobile Friendly • Cool UI • Support AI</div>
+    <h1>សេវាចាក់ Like, Share, Follow &amp; វីយូ</h1>
+    <p>ជ្រើសរើសសេវា TikTok និង Facebook ស្គែន QR Pay រួចផ្ញើព័ត៌មាន + Bill ទៅ Email <strong>khakhav0022@gmail.com</strong> ឬទាក់ទង Telegram <strong>@Khav_Junior</strong>។</p>
 
     <div class="filters" id="categoryFilters">
-      <button type="button" class="filter-btn active" data-cat="All">ទាំងអស់ (All)</button>
-      <button type="button" class="filter-btn" data-cat="TikTok">TikTok Follow &amp; វីយូ</button>
+      <button type="button" class="filter-btn active" data-cat="All">ទាំងអស់</button>
+      <button type="button" class="filter-btn" data-cat="TikTok">TikTok</button>
       <button type="button" class="filter-btn" data-cat="Facebook">Facebook</button>
     </div>
   </section>
 
   <main class="container">
     <div class="grid" id="serviceGrid">
+
+      <div class="card" data-cat="Facebook">
+        <div>
+          <div class="card-top">
+            <div class="app-icon"><i class="fa-solid fa-thumbs-up"></i></div>
+            <div>
+              <span class="cat-badge">Facebook</span>
+              <div class="app-title">ចាក់ Facebook Like (1,000)</div>
+            </div>
+          </div>
+          <p class="app-desc">បន្ថែម Like លើ Post ឬ Page Facebook រហ័ស និងងាយស្រួល។</p>
+        </div>
+        <div class="card-footer">
+          <span class="app-price">$1.50</span>
+          <button type="button" class="dl-btn" onclick="openOrderModal('ចាក់ Facebook Like (1,000)')">
+            <i class="fa-solid fa-cart-shopping"></i> កុម្ម៉ង់
+          </button>
+        </div>
+      </div>
+
+      <div class="card" data-cat="Facebook">
+        <div>
+          <div class="card-top">
+            <div class="app-icon"><i class="fa-solid fa-share-nodes"></i></div>
+            <div>
+              <span class="cat-badge">Facebook</span>
+              <div class="app-title">ចាក់ Facebook Share (500)</div>
+            </div>
+          </div>
+          <p class="app-desc">ជួយជំរុញការ Share វីដេអូ ឬ Post Facebook ឱ្យកើនឡើង។</p>
+        </div>
+        <div class="card-footer">
+          <span class="app-price">$2.00</span>
+          <button type="button" class="dl-btn" onclick="openOrderModal('ចាក់ Facebook Share (500)')">
+            <i class="fa-solid fa-cart-shopping"></i> កុម្ម៉ង់
+          </button>
+        </div>
+      </div>
+
+      <div class="card" data-cat="Facebook">
+        <div>
+          <div class="card-top">
+            <div class="app-icon"><i class="fa-brands fa-facebook"></i></div>
+            <div>
+              <span class="cat-badge">Facebook</span>
+              <div class="app-title">ចាក់ Facebook Follow (1,000)</div>
+            </div>
+          </div>
+          <p class="app-desc">បន្ថែម Follow សម្រាប់ Profile ឬ Page Facebook។</p>
+        </div>
+        <div class="card-footer">
+          <span class="app-price">$3.00</span>
+          <button type="button" class="dl-btn" onclick="openOrderModal('ចាក់ Facebook Follow (1,000)')">
+            <i class="fa-solid fa-cart-shopping"></i> កុម្ម៉ង់
+          </button>
+        </div>
+      </div>
 
       <div class="card" data-cat="TikTok">
         <div>
@@ -566,7 +629,7 @@
               <div class="app-title">ចាក់ TikTok Follow (1,000)</div>
             </div>
           </div>
-          <p class="app-desc">បន្ថែម Follow គណនី TikTok — ស្គែន QR រួចផ្ញើព័ត៌មាន និង Bill។</p>
+          <p class="app-desc">បន្ថែម Follow គណនី TikTok សម្រាប់បង្កើនទំនុកចិត្ត។</p>
         </div>
         <div class="card-footer">
           <span class="app-price">$2.50</span>
@@ -585,7 +648,7 @@
               <div class="app-title">ចាក់ TikTok វីយូ (10,000 Views)</div>
             </div>
           </div>
-          <p class="app-desc">បង្កើនវីយូវីដេអូ TikTok — ស្គែន QR រួចផ្ញើព័ត៌មាន និង Bill។</p>
+          <p class="app-desc">បង្កើនវីយូវីដេអូ TikTok ឱ្យឡើងរហ័ស។</p>
         </div>
         <div class="card-footer">
           <span class="app-price">$1.50</span>
@@ -595,20 +658,20 @@
         </div>
       </div>
 
-      <div class="card" data-cat="Facebook">
+      <div class="card" data-cat="TikTok">
         <div>
           <div class="card-top">
-            <div class="app-icon"><i class="fa-brands fa-facebook"></i></div>
+            <div class="app-icon"><i class="fa-solid fa-heart"></i></div>
             <div>
-              <span class="cat-badge">Facebook</span>
-              <div class="app-title">ចាក់ Facebook Follow / Like (1,000)</div>
+              <span class="cat-badge">TikTok</span>
+              <div class="app-title">ចាក់ TikTok Like &amp; Share Combo</div>
             </div>
           </div>
-          <p class="app-desc">បន្ថែម Follow / Like សម្រាប់ Page ឬ Profile Facebook។</p>
+          <p class="app-desc">កញ្ចប់ផ្សំ Like និង Share វីដេអូ TikTok ងាយស្រួលកុម្ម៉ង់។</p>
         </div>
         <div class="card-footer">
-          <span class="app-price">$3.00</span>
-          <button type="button" class="dl-btn" onclick="openOrderModal('ចាក់ Facebook Follow / Like (1,000)')">
+          <span class="app-price">$2.00</span>
+          <button type="button" class="dl-btn" onclick="openOrderModal('ចាក់ TikTok Like & Share Combo')">
             <i class="fa-solid fa-cart-shopping"></i> កុម្ម៉ង់
           </button>
         </div>
@@ -631,7 +694,7 @@
       </a>
 
       <form id="orderForm" action="https://formsubmit.co/ajax/khakhav0022@gmail.com" method="POST" enctype="multipart/form-data" style="text-align: left;">
-        <input type="hidden" name="_subject" value="Order ចាក់ Follow / វីយូ - @Khav_Junior" />
+        <input type="hidden" name="_subject" value="Order សេវា Like / Share / Follow / វីយូ - @Khav_Junior" />
         <input type="hidden" name="_captcha" value="false" />
 
         <label class="field-label" for="serviceName">សេវាដែលបានជ្រើសរើស:</label>
@@ -690,15 +753,15 @@
       <button type="button" class="ai-close" onclick="toggleAiPanel()" title="បិទ">&times;</button>
     </div>
     <div class="ai-messages" id="aiMessages">
-      <div class="ai-msg bot">សួស្តីបង! ខ្ញុំជា Support AI ជួយឆ្លើយសំណួរអំពីសេវាចាក់ TikTok Follow/វីយូ, Facebook, ការបង់ប្រាក់ QR និងការផ្ញើ Bill។</div>
+      <div class="ai-msg bot">សួស្តីបង! ខ្ញុំជា Support AI ជួយឆ្លើយសំណួរអំពី Like, Share, Follow, វីយូ, QR Pay និងការផ្ញើ Bill ទៅ Email។</div>
     </div>
     <div class="ai-quick">
-      <button type="button" class="ai-chip" onclick="askAi('តម្លៃសេវា')">តម្លៃសេវា</button>
-      <button type="button" class="ai-chip" onclick="askAi('របៀបបង់ប្រាក់ QR និងផ្ញើ Bill')">របៀបផ្ញើ Bill</button>
-      <button type="button" class="ai-chip" onclick="askAi('ទាក់ទង Telegram')">Telegram</button>
+      <button type="button" class="ai-chip" onclick="askAi('Like & Share')">Like &amp; Share</button>
+      <button type="button" class="ai-chip" onclick="askAi('QR Pay & Bill')">QR &amp; Bill</button>
+      <button type="button" class="ai-chip" onclick="askAi('Telegram @Khav_Junior')">Telegram</button>
     </div>
     <div class="ai-input-row">
-      <input type="text" id="aiInput" placeholder="សួរសំណួរទៅ Support AI..." onkeydown="handleAiKey(event)" />
+      <input type="text" id="aiInput" placeholder="សួរ Support AI..." onkeydown="handleAiKey(event)" />
       <button type="button" class="dl-btn" onclick="sendAiInput()"><i class="fa-solid fa-paper-plane"></i></button>
     </div>
   </div>
@@ -769,16 +832,19 @@
 
     function getAiReply(q) {
       var text = (q || "").toLowerCase();
-      if (text.indexOf("តម្លៃ") !== -1 || text.indexOf("price") !== -1 || text.indexOf("follow") !== -1 || text.indexOf("វីយូ") !== -1 || text.indexOf("view") !== -1) {
-        return "កញ្ចប់បច្ចុប្បន្ន៖ TikTok Follow (1,000) $2.50, TikTok វីយូ (10,000) $1.50, និង Facebook Follow/Like (1,000) $3.00។ ចុច «កុម្ម៉ង់» ដើម្បីស្គែន QR និងផ្ញើព័ត៌មាន។";
+      if (text.indexOf("like") !== -1 || text.indexOf("share") !== -1 || text.indexOf("sh") !== -1) {
+        return "មានសេវា Facebook Like (1,000) $1.50, Facebook Share (500) $2.00 និង TikTok Like & Share Combo $2.00។ ចុច «កុម្ម៉ង់» ដើម្បីបំពេញព័ត៌មាន និងផ្ញើ Bill។";
       }
-      if (text.indexOf("bill") !== -1 || text.indexOf("qr") !== -1 || text.indexOf("បង់") !== -1 || text.indexOf("ផ្ញើ") !== -1) {
-        return "ចុច «QR Pay» ឬ «កុម្ម៉ង់» ស្គែនរូប QR បង់ប្រាក់ រួចបំពេញ Email@password ឬ លេខទូរស័ព្ទ@password និងភ្ជាប់រូប Bill ដើម្បីផ្ញើទៅ Email។";
+      if (text.indexOf("follow") !== -1 || text.indexOf("វីយូ") !== -1 || text.indexOf("view") !== -1 || text.indexOf("តម្លៃ") !== -1) {
+        return "មានសេវា TikTok Follow (1,000) $2.50, TikTok វីយូ (10,000) $1.50 និង Facebook Follow (1,000) $3.00។ បងអាចចុច «កុម្ម៉ង់» លើកញ្ចប់ណាមួយបាន។";
       }
-      if (text.indexOf("telegram") !== -1 || text.indexOf("admin") !== -1 || text.indexOf("ទាក់ទង") !== -1) {
-        return "បងអាចទាក់ទង Telegram ផ្ទាល់តាម @Khav_Junior (https://t.me/Khav_Junior) ដើម្បីសួរព័ត៌មានបន្ថែមបាន។";
+      if (text.indexOf("qr") !== -1 || text.indexOf("bill") !== -1 || text.indexOf("email") !== -1 || text.indexOf("ផ្ញើ") !== -1) {
+        return "ចុច «QR Pay» ឬ «កុម្ម៉ង់» ស្គែនរូប QR បង់ប្រាក់ រួចវ៉ៃ Email@password ឬ លេខទូរស័ព្ទ@password និងភ្ជាប់រូប Bill ផ្ញើទៅ Email។";
       }
-      return "សូមចុចប៊ូតុង «កុម្ម៉ង់» លើកញ្ចប់ដែលចង់បាន ដើម្បីស្គែន QR និងផ្ញើ Bill + ព័ត៌មាន ឬទាក់ទង Telegram @Khav_Junior។";
+      if (text.indexOf("telegram") !== -1 || text.indexOf("khav") !== -1 || text.indexOf("ទាក់ទង") !== -1) {
+        return "បងអាចចុចប៊ូតុង Telegram @Khav_Junior ដើម្បីទាក់ទងដោយផ្ទាល់បាន។";
+      }
+      return "សូមជ្រើសរើសសេវា Like, Share, Follow ឬ វីយូ ហើយចុច «កុម្ម៉ង់» ដើម្បីស្គែន QR និងផ្ញើ Bill ឬទាក់ទង @Khav_Junior។";
     }
 
     function askAi(question) {
@@ -786,7 +852,7 @@
       var reply = getAiReply(question);
       setTimeout(function () {
         appendAiMessage("bot", reply);
-      }, 200);
+      }, 180);
     }
 
     function sendAiInput() {
