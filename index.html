@@ -503,20 +503,20 @@
         <div class="pagination" id="pagination"></div>  
     </div>  
   
-    <!-- QR Code Bank Modal -->  
-    <div class="modal-overlay" id="qrModal" onclick="closeQrOutside(event)">  
-        <div class="modal-box">  
-            <button class="modal-close" onclick="closeQrModal()" title="បិទ">&times;</button>  
-            <h3><i class="fa-solid fa-qrcode" style="color: var(--bank-gold);"></i> QR Code Bank</h3>  
-            <!-- ដាក់ឈ្មោះ File រូប QR របស់បងនៅត្រង់ src="QR.jpg" (ឧ. qr-bank.png ឬ qr-bank.jpg) -->  
-            <img src="qr-bank.png" alt="QR.jpg" class="QR.jpg" onerror="this.alt='សូម Upload រូប QR.jpg ចូល Repository របស់បង'">  
-            <div class="bank-info">  
-                <div>ធនាគារ៖ <strong>ABA ACLEDA/ KHQR</strong></div>  
-                <div>ម្ចាស់គណនី៖ <strong>KHAV KHAV</strong></div>  
-            </div>  
-            <button class="dl-btn" style="width: 100%; justify-content: center;" onclick="closeQrModal()">យល់ព្រម / បិទ</button>  
-        </div>  
-    </div>  
+    <!-- QR Code Bank Modal -->
+<div class="modal-overlay" id="qrModal" onclick="closeQrOutside(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeQrModal()" title="បិទ">&times;</button>
+    <h3><i class="fa-solid fa-qrcode" style="color: var(--bank-gold);"></i> QR Code Bank</h3>
+    <!-- ដាក់ឈ្មោះ File រូប QR របស់បងនៅត្រង់ src="QR.jpg" (ឧ. qr-bank.png ឬ qr-bank.jpg) -->
+    <img src="./QR.jpg" alt="QR.jpg" class="qr-img" onerror="this.alt='សូម Upload រូប QR.jpg ចូល Repository របស់បង'">
+    <div class="bank-info">
+      <div>ធនាគារ៖ <strong>ABA ACLEDA/ KHQR</strong></div>
+      <div>ម្ចាស់គណនី៖ <strong>KHA KHAV</strong></div>
+    </div>
+    <button class="dl-btn" style="width: 100%; justify-content: center;" onclick="closeQrModal()">យល់ព្រម / បិទ</button>
+  </div>
+</div>
   
     <!-- Floating Telegram Button (កែ Link Telegramr របស់បងនៅទីនេះផងដែរ) -->  
     <a href="https://t.me/khavproker/@Khav_Junior" target="_blank" class="floating-tg" title="ទាក់ទងតាម Telegram">  
