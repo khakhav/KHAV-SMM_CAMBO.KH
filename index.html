@@ -57,32 +57,30 @@ nav a:hover{color:#fff}
   font-weight:800;text-decoration:none;font-size:13px;
 }
 .hero{
-  max-width:1160px;margin:0 auto;padding:56px 20px 36px;
+  max-width:1160px;margin:0 auto;padding:52px 20px 32px;
   display:grid;grid-template-columns:1.15fr 0.85fr;gap:32px;align-items:center;
 }
 .pill{
   display:inline-flex;align-items:center;gap:8px;
   padding:6px 14px;border-radius:999px;
   background:rgba(15,23,42,0.9);border:1px solid var(--border);
-  color:#cbd5e1;font-size:12.5px;margin-bottom:18px;
+  color:#cbd5e1;font-size:12.5px;margin-bottom:16px;
 }
 .pill-dot{width:8px;height:8px;border-radius:50%;background:var(--mint)}
-.hero h1{font-size:clamp(34px,5.2vw,58px);line-height:1.06;font-weight:900;letter-spacing:-0.02em}
-.hero p{color:var(--muted);margin-top:16px;font-size:15px;line-height:1.75;max-width:540px}
-.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.hero h1{font-size:clamp(32px,5vw,56px);line-height:1.08;font-weight:900}
+.hero p{color:var(--muted);margin-top:14px;font-size:15px;line-height:1.75;max-width:540px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 .btn-mint{
   background:var(--mint);color:#042f2e;border:0;border-radius:999px;
   padding:12px 22px;font-weight:800;font-size:14px;cursor:pointer;text-decoration:none;
-  display:inline-flex;align-items:center;gap:8px;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
 }
+.btn-mint:disabled{opacity:0.65;cursor:not-allowed}
 .btn-ghost{
   background:rgba(15,23,42,0.75);color:#e2e8f0;border:1px solid var(--border);
   border-radius:999px;padding:12px 20px;font-weight:700;font-size:13.5px;text-decoration:none;
-  display:inline-flex;align-items:center;gap:8px;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;
 }
-.hero-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:20px;color:var(--muted);font-size:12.5px}
-
-/* Cockpit Preview Card */
 .cockpit{
   background:linear-gradient(180deg,#111a2b,#0b111c);
   border:1px solid rgba(45,212,191,0.28);
@@ -97,7 +95,7 @@ nav a:hover{color:#fff}
 .dots .r{background:#ef4444}.dots .y{background:#f59e0b}.dots .g{background:#22c55e}
 .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
 .metric{background:rgba(6,10,16,0.7);border:1px solid var(--border);border-radius:12px;padding:11px}
-.metric span{display:block;font-size:10px;color:var(--muted);letter-spacing:0.04em}
+.metric span{display:block;font-size:10px;color:var(--muted)}
 .metric strong{display:block;font-size:18px;margin-top:4px;color:#fff}
 .metric em{display:inline-block;margin-top:4px;font-style:normal;font-size:10px;padding:2px 7px;border-radius:999px;background:rgba(45,212,191,0.16);color:var(--mint)}
 .bars{display:flex;flex-direction:column;gap:10px}
@@ -136,24 +134,41 @@ nav a:hover{color:#fff}
   padding:8px 13px;font-weight:800;font-size:12.5px;cursor:pointer;
 }
 
-form{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:24px}
-.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.full{grid-column:1/-1}
-label{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px;font-weight:700;color:#cbd5e1;margin-bottom:6px}
+/* Modal: QR + Email Order + Continue */
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(2,6,15,0.84);
+  display:none;align-items:center;justify-content:center;padding:14px;z-index:120;
+  backdrop-filter:blur(6px);overflow-y:auto;
+}
+.modal-backdrop.show{display:flex}
+.modal-card{
+  width:100%;max-width:480px;background:#0e1624;
+  border:1px solid rgba(45,212,191,0.32);border-radius:18px;
+  padding:20px;position:relative;max-height:92vh;overflow-y:auto;
+}
+.modal-close{
+  position:absolute;top:12px;right:14px;background:none;border:0;
+  color:var(--muted);font-size:24px;cursor:pointer;
+}
+.qr-wrap{text-align:center;background:#080d16;border:1px solid var(--border);border-radius:14px;padding:14px;margin:12px 0}
+.qr-img{width:190px;height:190px;object-fit:contain;background:#fff;padding:8px;border-radius:10px;display:block;margin:0 auto 10px}
+label{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px;font-weight:700;color:#cbd5e1;margin:8px 0 5px}
 .logo-fb{color:#3b82f6}.logo-gmail{color:#ea4335}
 input,select,textarea{
-  width:100%;padding:12px 13px;border-radius:10px;
+  width:100%;padding:11px 12px;border-radius:10px;
   border:1px solid #293548;background:#080d16;color:#fff;font-size:13.5px;outline:none;
 }
 input:focus,select:focus,textarea:focus{border-color:var(--mint)}
-.status-box{display:none;margin-top:14px;padding:12px 14px;border-radius:10px;font-size:13px;line-height:1.5}
+.status-box{display:none;margin-top:12px;padding:12px;border-radius:10px;font-size:13px;line-height:1.5}
 .status-box.show{display:block}
 .status-box.success{background:var(--success-bg);color:var(--success-text);border:1px solid rgba(45,212,191,0.4)}
 .status-box.error{background:var(--error-bg);color:var(--error-text);border:1px solid rgba(239,68,68,0.4)}
-
-.two-col{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-.qr-box{text-align:center}
-.qr-img{width:200px;height:200px;object-fit:contain;background:#fff;padding:10px;border-radius:12px;margin:14px auto;display:block}
+.continue-box{
+  display:none;margin-top:12px;padding:12px;border-radius:12px;
+  background:rgba(15,23,42,0.92);border:1px solid rgba(45,212,191,0.35);text-align:center;
+}
+.continue-box.show{display:block}
+.continue-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}
 
 /* Support AI */
 .ai-fab{
@@ -180,11 +195,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--mint)}
 .ai-row input{padding:8px 10px;font-size:12.5px}
 
 footer{text-align:center;color:var(--muted);font-size:12.5px;padding:30px 16px;border-top:1px solid var(--border);margin-top:36px}
-
-@media(max-width:860px){
-  .hero{grid-template-columns:1fr;padding-top:36px}
-  .two-col,.form-grid{grid-template-columns:1fr}
-}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:36px}}
 </style>
 </head>
 <body>
@@ -196,32 +207,26 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:30px 16px;b
   </a>
   <nav>
     <a href="#services">Services</a>
-    <a href="#order">Order</a>
-    <a href="#payment">QR Pay</a>
+    <button type="button" class="btn-ghost" style="padding:7px 13px;font-size:12.5px" onclick="openCheckout('Other - QR & Email Order')">Other</button>
     <a href="https://t.me/Khav_Junior" target="_blank" rel="noopener" class="nav-cta">@Khav_Junior</a>
   </nav>
 </header>
 
 <section class="hero" id="top">
   <div>
-    <div class="pill"><span class="pill-dot"></span> All-in-one Social, Group &amp; App Boost</div>
+    <div class="pill"><span class="pill-dot"></span> One-click QR + Email Order + Continue</div>
     <h1>Ship every boost from one calm cockpit.</h1>
-    <p>សេវាចាក់ Like, Share, Follow, វីយូ, Group Members និង App engagement សម្រាប់ TikTok, Facebook និង Telegram ក្នុងផ្ទាំងតែមួយ។</p>
+    <p>ចុច <strong>Order</strong> ឬ <strong>Other</strong> ដើម្បីឡូត <strong>QR.jpg</strong> និងប្រអប់ផ្ញើ Email + Bill ភ្លាមៗ រួចបន្តដោយ <strong>Continue</strong>។</p>
     <div class="hero-actions">
-      <a href="#order" class="btn-mint">Start order <i class="fa-solid fa-arrow-right"></i></a>
-      <a href="#payment" class="btn-ghost"><i class="fa-solid fa-qrcode"></i> QR Pay</a>
-    </div>
-    <div class="hero-meta">
-      <span><i class="fa-solid fa-check" style="color:var(--mint)"></i> QR.jpg Ready</span>
-      <span><i class="fa-solid fa-check" style="color:var(--mint)"></i> Email &amp; Bill Proof</span>
-      <span><i class="fa-solid fa-check" style="color:var(--mint)"></i> Support AI 24/7</span>
+      <button type="button" class="btn-mint" onclick="openCheckout('Other - QR & Email Order')">Other (QR &amp; Email) <i class="fa-solid fa-qrcode"></i></button>
+      <a href="https://t.me/Khav_Junior" target="_blank" rel="noopener" class="btn-ghost"><i class="fa-brands fa-telegram"></i> @Khav_Junior</a>
     </div>
   </div>
 
   <div class="cockpit">
     <div class="cockpit-top">
       <div class="dots"><i class="r"></i><i class="y"></i><i class="g"></i></div>
-      <span>cockpit.khav-smm / live-queue</span>
+      <span>cockpit.khav-smm / instant-checkout</span>
     </div>
     <div class="metrics">
       <div class="metric"><span>QUEUE</span><strong>94%</strong><em>Active</em></div>
@@ -235,7 +240,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:30px 16px;b
     </div>
     <div class="shipped-toast">
       <i class="fa-solid fa-bolt" style="color:#d97706;font-size:18px"></i>
-      <div><strong>Order queue synced</strong><div style="color:#475569">Bill proof &amp; Telegram @Khav_Junior ready</div></div>
+      <div><strong>Order flow ready</strong><div style="color:#475569">Other → QR.jpg → Email + Bill → Continue</div></div>
     </div>
   </div>
 </section>
@@ -244,7 +249,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:30px 16px;b
   <div class="section-head">
     <div>
       <h2>Services Catalog</h2>
-      <p style="color:var(--muted);font-size:13.5px">ជ្រើសរើសកញ្ចប់ ហើយចុច Order ដើម្បីបំពេញទិន្នន័យ និងភ្ជាប់ Bill</p>
+      <p style="color:var(--muted);font-size:13.5px">ជ្រើសរើសកញ្ចប់ ឬចុច Other ដើម្បីឡូត QR និងប្រអប់ផ្ញើ Email</p>
     </div>
     <div class="filters" id="filters">
       <button type="button" class="filter-btn active" data-cat="All">ទាំងអស់</button>
@@ -262,7 +267,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:30px 16px;b
         <h3>Like &amp; Share Boost</h3>
         <p>បន្ថែម Like និង Share លើ Post / Video Facebook។</p>
       </div>
-      <div class="card-foot"><span class="price">$1.50</span><button type="button" class="order-btn" onclick="pickService('Facebook','Like & Share Boost')">Order</button></div>
+      <div class="card-foot"><span class="price">$1.50</span><button type="button" class="order-btn" onclick="openCheckout('Facebook - Like & Share Boost')">Order</button></div>
     </div>
 
     <div class="card" data-cat="TikTok">
@@ -271,7 +276,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:30px 16px;b
         <h3>Follow &amp; វីយូ Combo</h3>
         <p>បង្កើន Follow និង Views សម្រាប់គណនី TikTok។</p>
       </div>
-      <div class="card-foot"><span class="price">$2.00</span><button type="button" class="order-btn" onclick="pickService('TikTok','Follow & វីយូ Combo')">Order</button></div>
+      <div class="card-foot"><span class="price">$2.00</span><button type="button" class="order-btn" onclick="openCheckout('TikTok - Follow & វីយូ Combo')">Order</button></div>
     </div>
 
     <div class="card" data-cat="Telegram">
@@ -280,7 +285,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:30px 16px;b
         <h3>Channel &amp; Post Views</h3>
         <p>ជំរុញ Members និង Views សម្រាប់ Channel Telegram។</p>
       </div>
-      <div class="card-foot"><span class="price">$1.50</span><button type="button" class="order-btn" onclick="pickService('Telegram','Channel & Post Views')">Order</button></div>
+      <div class="card-foot"><span class="price">$1.50</span><button type="button" class="order-btn" onclick="openCheckout('Telegram - Channel & Post Views')">Order</button></div>
     </div>
 
     <div class="card" data-cat="GroupApp">
@@ -289,94 +294,72 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:30px 16px;b
         <h3>Group Members &amp; App Boost</h3>
         <p>សេវាជំរុញ Group ក្រុម និង App engagement គ្រប់មុខ។</p>
       </div>
-      <div class="card-foot"><span class="price">$2.50</span><button type="button" class="order-btn" onclick="pickService('Group & App','Group Members & App Boost')">Order</button></div>
+      <div class="card-foot"><span class="price">$2.50</span><button type="button" class="order-btn" onclick="openCheckout('Group & App - Group Members & App Boost')">Order</button></div>
+    </div>
+
+    <div class="card" data-cat="GroupApp">
+      <div>
+        <div class="card-top"><span class="badge">Other</span><i class="fa-solid fa-sliders" style="color:var(--gold)"></i></div>
+        <h3>Other Custom Request</h3>
+        <p>ចុច Other ដើម្បីឡូត QR.jpg និងផ្ញើ Email + Bill ភ្លាមៗ។</p>
+      </div>
+      <div class="card-foot"><span class="price">Custom</span><button type="button" class="order-btn" onclick="openCheckout('Other - Custom Request')">Other</button></div>
     </div>
   </div>
 </div>
 
-<div class="container" id="order">
-  <div class="section-head">
-    <div>
-      <h2>Place Order</h2>
-      <p style="color:var(--muted);font-size:13.5px">ផ្ញើទៅ <strong>khakhav0022@gmail.com</strong> (មាន fallback ទៅ Email client បើ AJAX ជាប់បណ្តាញ)</p>
+<!-- Checkout Modal: QR + Email Form + Continue -->
+<div class="modal-backdrop" id="checkoutModal" onclick="if(event.target===this)closeCheckout()">
+  <div class="modal-card">
+    <button type="button" class="modal-close" onclick="closeCheckout()" aria-label="Close">&times;</button>
+    <h2 style="color:var(--gold);font-size:19px"><i class="fa-solid fa-qrcode"></i> QR Pay &amp; Email Order</h2>
+    <p style="color:var(--muted);font-size:12.5px;margin-top:4px">ស្គែន QR.jpg រួចបំពេញព័ត៌មាន + Bill ផ្ញើទៅ <strong>khakhav0022@gmail.com</strong></p>
+
+    <div class="qr-wrap">
+      <img class="qr-img" src="./QR.jpg" alt="QR.jpg" onerror="this.src='qr-bank.png';this.onerror=function(){this.style.display='none';document.getElementById('qrMiss').style.display='block';}">
+      <p id="qrMiss" style="display:none;color:var(--gold);font-size:12.5px;margin-bottom:8px">សូម upload QR.jpg ចូលក្នុង repo</p>
+      <a href="./QR.jpg" download="QR.jpg" class="btn-ghost" style="padding:8px 14px;font-size:12.5px"><i class="fa-solid fa-download"></i> ដោនឡូត QR.jpg</a>
     </div>
-  </div>
 
-  <form id="orderForm" action="https://formsubmit.co/ajax/khakhav0022@gmail.com" method="POST" enctype="multipart/form-data">
-    <input type="hidden" name="_subject" value="New KHAV-SMM-PRoker Order">
-    <input type="hidden" name="_captcha" value="false">
+    <form id="orderForm" action="https://formsubmit.co/ajax/khakhav0022@gmail.com" method="POST" enctype="multipart/form-data">
+      <input type="hidden" name="_subject" value="New KHAV-SMM-PRoker Order">
+      <input type="hidden" name="_captcha" value="false">
 
-    <div class="form-grid">
-      <div>
-        <label for="name">Your Name</label>
-        <input id="name" name="name" required placeholder="Enter your name">
-      </div>
-      <div>
-        <label for="accountCred">
-          <i class="fa-brands fa-facebook logo-fb"></i> Facebook /
-          <i class="fa-solid fa-envelope logo-gmail"></i> អុីមែល (Email@password)
-        </label>
-        <input id="accountCred" name="facebook_or_email_password" required placeholder="ឧ. user@gmail.com@pass123 ឬ 012345678@pass123">
-      </div>
-      <div>
-        <label for="platform">Platform</label>
-        <select id="platform" name="platform" required>
-          <option value="">Select Platform</option>
-          <option value="TikTok">TikTok</option>
-          <option value="Facebook">Facebook</option>
-          <option value="Telegram">Telegram</option>
-          <option value="Group & App">Group &amp; App</option>
-        </select>
-      </div>
-      <div>
-        <label for="service">Service</label>
-        <select id="service" name="service" required>
-          <option value="">Select Service</option>
-          <option value="Like & Share Boost">Like &amp; Share Boost</option>
-          <option value="Follow & វីយូ Combo">Follow &amp; វីយូ Combo</option>
-          <option value="Channel & Post Views">Channel &amp; Post Views</option>
-          <option value="Group Members & App Boost">Group Members &amp; App Boost</option>
-        </select>
-      </div>
-      <div>
-        <label for="link">Link / Group / App URL</label>
-        <input id="link" name="link" type="url" required placeholder="https://...">
-      </div>
-      <div>
-        <label for="budget">Budget (USD / Free)</label>
-        <input id="budget" name="budget" required placeholder="1.50 ឬ Free">
-      </div>
-      <div class="full">
-        <label for="billFile">ភ្ជាប់រូប Bill បាញ់លុយ (JPG / PNG)</label>
-        <input id="billFile" name="attachment" type="file" accept="image/*" required style="padding:9px">
-      </div>
-      <div class="full">
-        <label for="message">Additional Message</label>
-        <textarea id="message" name="message" rows="3" placeholder="Tell us more..."></textarea>
-      </div>
-      <div class="full">
-        <button type="submit" id="submitBtn" class="btn-mint" style="width:100%;justify-content:center;border-radius:12px">
-          <i class="fa-solid fa-paper-plane"></i> SUBMIT ORDER
+      <label for="serviceField">សេវា / Service</label>
+      <input id="serviceField" name="service" required>
+
+      <label for="accountField">
+        <i class="fa-brands fa-facebook logo-fb"></i> Facebook /
+        <i class="fa-solid fa-envelope logo-gmail"></i> អុីមែល (Email@password)
+      </label>
+      <input id="accountField" name="facebook_or_email_password" required placeholder="ឧ. user@gmail.com@pass123 ឬ 012345678@pass123">
+
+      <label for="linkField">Link / Group / App URL</label>
+      <input id="linkField" name="link" type="url" required placeholder="https://...">
+
+      <label for="billField">ភ្ជាប់រូប Bill បាញ់លុយ (JPG / PNG)</label>
+      <input id="billField" name="attachment" type="file" accept="image/*" required style="padding:8px">
+
+      <label for="msgField">សារបន្ថែម / Message</label>
+      <textarea id="msgField" name="message" rows="2" placeholder="បាញ់រួចហើយ..."></textarea>
+
+      <button type="submit" id="submitBtn" class="btn-mint" style="width:100%;margin-top:12px;border-radius:11px">
+        <i class="fa-solid fa-paper-plane"></i> ផ្ញើ Email &amp; Bill
+      </button>
+
+      <div id="formStatus" class="status-box" role="status" aria-live="polite"></div>
+    </form>
+
+    <div class="continue-box" id="continueBox">
+      <div style="font-size:13px;font-weight:700;color:var(--mint)">រួចរាល់! តើបងចង់បន្តទេ?</div>
+      <div class="continue-actions">
+        <button type="button" class="btn-mint" style="padding:9px 16px;font-size:13px" onclick="continueAfterOrder()">
+          Continue <i class="fa-solid fa-arrow-right"></i>
         </button>
-        <div id="formStatus" class="status-box" role="status" aria-live="polite"></div>
+        <a href="https://t.me/Khav_Junior" target="_blank" rel="noopener" class="btn-ghost" style="padding:9px 14px;font-size:13px">
+          <i class="fa-brands fa-telegram"></i> @Khav_Junior
+        </a>
       </div>
-    </div>
-  </form>
-</div>
-
-<div class="container" id="payment">
-  <div class="two-col">
-    <div class="card qr-box">
-      <h2 style="color:var(--gold)"><i class="fa-solid fa-qrcode"></i> QR Pay</h2>
-      <p style="color:var(--muted);font-size:13px;margin-top:8px">ស្គែន QR.jpg រួចភ្ជាប់ Bill ក្នុង Order Form</p>
-      <img class="qr-img" src="./QR.jpg" alt="QR.jpg" onerror="this.src='qr-bank.png';this.onerror=function(){this.style.display='none';document.getElementById('qrErr').style.display='block';}">
-      <p id="qrErr" style="display:none;color:var(--gold);font-size:13px">សូម upload QR.jpg ទៅក្នុង repo</p>
-      <a href="./QR.jpg" download="QR.jpg" class="btn-ghost" style="justify-content:center"><i class="fa-solid fa-download"></i> Download QR.jpg</a>
-    </div>
-    <div class="card" style="justify-content:center;text-align:center">
-      <h2 style="color:var(--mint)">Direct Support</h2>
-      <p style="color:var(--muted);font-size:13.5px">Email: <strong style="color:#fff">khakhav0022@gmail.com</strong></p>
-      <a href="https://t.me/Khav_Junior" target="_blank" rel="noopener" class="btn-mint" style="justify-content:center"><i class="fa-brands fa-telegram"></i> Telegram @Khav_Junior</a>
     </div>
   </div>
 </div>
@@ -386,11 +369,10 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:30px 16px;b
 <button type="button" class="ai-fab" onclick="toggleAi()"><i class="fa-solid fa-robot"></i> Support AI</button>
 <div class="ai-panel" id="aiPanel">
   <div class="ai-head"><span>Support AI (@Khav_Junior)</span><button type="button" class="ai-close" onclick="toggleAi()">&times;</button></div>
-  <div class="ai-msgs" id="aiMsgs"><div class="msg bot">សួស្តីបង! សួរអំពី TikTok, Facebook, Telegram, Group/App, QR.jpg ឬការផ្ញើ Bill បាន។</div></div>
+  <div class="ai-msgs" id="aiMsgs"><div class="msg bot">សួស្តីបង! ចុច Other ឬ Order ដើម្បីឡូត QR.jpg និងប្រអប់ផ្ញើ Email + Bill ភ្លាមៗ។</div></div>
   <div class="ai-chips">
-    <button type="button" class="chip" onclick="askAi('Group & App')">Group &amp; App</button>
-    <button type="button" class="chip" onclick="askAi('QR & Bill')">QR &amp; Bill</button>
-    <button type="button" class="chip" onclick="askAi('Telegram')">Telegram</button>
+    <button type="button" class="chip" onclick="openCheckout('Other - QR & Email Order')">បើក QR &amp; Email</button>
+    <button type="button" class="chip" onclick="askAi('Continue')">Continue</button>
   </div>
   <div class="ai-row">
     <input id="aiInput" placeholder="សួរ Support AI..." onkeydown="if(event.key==='Enter'){event.preventDefault();sendAi();}">
@@ -399,12 +381,32 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:30px 16px;b
 </div>
 
 <script>
+const checkoutModal = document.getElementById('checkoutModal');
+const serviceField = document.getElementById('serviceField');
 const orderForm = document.getElementById('orderForm');
 const submitBtn = document.getElementById('submitBtn');
 const formStatus = document.getElementById('formStatus');
+const continueBox = document.getElementById('continueBox');
 const aiPanel = document.getElementById('aiPanel');
 const aiMsgs = document.getElementById('aiMsgs');
 const aiInput = document.getElementById('aiInput');
+
+function openCheckout(serviceName){
+  formStatus.className = 'status-box';
+  formStatus.innerHTML = '';
+  continueBox.classList.remove('show');
+  if(serviceName) serviceField.value = serviceName;
+  checkoutModal.classList.add('show');
+}
+
+function closeCheckout(){
+  checkoutModal.classList.remove('show');
+}
+
+function continueAfterOrder(){
+  closeCheckout();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
 
 document.querySelectorAll('#filters .filter-btn').forEach(function(btn){
   btn.addEventListener('click', function(){
@@ -416,12 +418,6 @@ document.querySelectorAll('#filters .filter-btn').forEach(function(btn){
     });
   });
 });
-
-function pickService(platform, service){
-  document.getElementById('platform').value = platform;
-  document.getElementById('service').value = service;
-  document.getElementById('order').scrollIntoView({behavior:'smooth'});
-}
 
 function setStatus(type, html){
   formStatus.className = 'status-box show ' + type;
@@ -457,18 +453,15 @@ orderForm.addEventListener('submit', async function(e){
   formStatus.className = 'status-box';
   if(!orderForm.checkValidity()){ orderForm.reportValidity(); return; }
 
-  const name = document.getElementById('name').value.trim();
-  const acc = document.getElementById('accountCred').value.trim();
-  const platform = document.getElementById('platform').value;
-  const service = document.getElementById('service').value;
-  const link = document.getElementById('link').value.trim();
-  const budget = document.getElementById('budget').value.trim();
-  const message = document.getElementById('message').value.trim();
-  const rawFile = document.getElementById('billFile').files[0];
+  const serviceVal = serviceField.value.trim();
+  const accVal = document.getElementById('accountField').value.trim();
+  const linkVal = document.getElementById('linkField').value.trim();
+  const msgVal = document.getElementById('msgField').value.trim();
+  const rawFile = document.getElementById('billField').files[0];
 
   const orig = submitBtn.innerHTML;
   submitBtn.disabled = true;
-  submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> SENDING...';
+  submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> កំពុងផ្ញើ...';
 
   const ctrl = new AbortController();
   const timer = setTimeout(function(){ ctrl.abort(); }, 20000);
@@ -479,20 +472,23 @@ orderForm.addEventListener('submit', async function(e){
     if(file) fd.set('attachment', file, file.name);
 
     const res = await fetch('https://formsubmit.co/ajax/khakhav0022@gmail.com', {
-      method: 'POST', body: fd, headers: {'Accept':'application/json'}, signal: ctrl.signal
+      method:'POST', body:fd, headers:{'Accept':'application/json'}, signal:ctrl.signal
     });
     clearTimeout(timer);
     const data = await res.json().catch(function(){ return {}; });
     if(res.ok && (data.success === 'true' || data.success === true || Object.keys(data).length === 0)){
       orderForm.reset();
-      setStatus('success', '<strong>ផ្ញើជោគជ័យ!</strong> Order និង Bill បានផ្ញើទៅ <strong>khakhav0022@gmail.com</strong> ហើយប្រអប់ត្រូវបានលុបទទេ។');
+      serviceField.value = serviceVal;
+      setStatus('success', '<strong>ផ្ញើជោគជ័យ!</strong> ទិន្នន័យ និង Bill បានផ្ញើទៅ <strong>khakhav0022@gmail.com</strong> រួចរាល់។');
+      continueBox.classList.add('show');
     }else{
       throw new Error(data.message || 'Failed');
     }
   }catch(_err){
     clearTimeout(timer);
-    const body = encodeURIComponent('Name: '+name+'\nAccount: '+acc+'\nPlatform: '+platform+'\nService: '+service+'\nLink: '+link+'\nBudget: '+budget+'\nMessage: '+message);
-    setStatus('error', 'AJAX ជាប់បណ្តាញ/activation។ <a href="mailto:khakhav0022@gmail.com?subject=KHAV-SMM-PRoker%20Order&body='+body+'" style="color:#fff;text-decoration:underline">បើក Email</a> ឬ <a href="https://t.me/Khav_Junior" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline">ផ្ញើទៅ @Khav_Junior</a>');
+    const body = encodeURIComponent('Service: '+serviceVal+'\nAccount: '+accVal+'\nLink: '+linkVal+'\nMessage: '+msgVal);
+    setStatus('error', 'AJAX ជាប់បណ្តាញ/activation។ <a href="mailto:khakhav0022@gmail.com?subject=KHAV-SMM-PRoker%20Order&body='+body+'" style="color:#fff;text-decoration:underline">បើក Email</a> ឬចុច Continue ខាងក្រោម។');
+    continueBox.classList.add('show');
   }finally{
     submitBtn.disabled = false;
     submitBtn.innerHTML = orig;
@@ -509,12 +505,10 @@ function addMsg(role, text){
 }
 function askAi(q){
   addMsg('user', q);
-  const t = q.toLowerCase();
-  let r = 'ជ្រើសរើស Service ក្នុង Catalog រួចបំពេញ Link និងភ្ជាប់ Bill ផ្ញើទៅ khakhav0022@gmail.com ឬឆាត @Khav_Junior។';
-  if(t.includes('group') || t.includes('app')) r = 'មានកញ្ចប់ Group Members & App Boost សម្រាប់ក្រុម និងកម្មវិធី។';
-  else if(t.includes('qr') || t.includes('bill')) r = 'ស្គែន QR.jpg រួចភ្ជាប់រូប Bill ក្នុង Form Order។ បើផ្ញើលើកដំបូង សូមឆែក inbox/spam ដើម្បី activate FormSubmit។';
-  else if(t.includes('telegram') || t.includes('khav')) r = 'ទាក់ទង Telegram @Khav_Junior (https://t.me/Khav_Junior)។';
-  setTimeout(function(){ addMsg('bot', r); }, 160);
+  const r = q.toLowerCase().includes('continue')
+    ? 'បន្ទាប់ពីផ្ញើ Email + Bill ប៊ូតុង Continue នឹងលោតឡើងដើម្បីបន្ត ឬឆាតទៅ @Khav_Junior។'
+    : 'ចុច Other ឬ Order ដើម្បីបើក QR.jpg និងប្រអប់ផ្ញើ Email ភ្លាមៗ។';
+  setTimeout(function(){ addMsg('bot', r); }, 150);
 }
 function sendAi(){
   const q = aiInput.value.trim();
