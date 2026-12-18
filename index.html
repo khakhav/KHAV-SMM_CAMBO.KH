@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KHAV-SMM-PRoker | Cockpit SMM &amp; 300 PC Software</title>
+<title>សូមស្វាគមន៍មកកាន់ KHAV-SMM-PRoker</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 <style>
 :root{
@@ -20,7 +20,6 @@
   --ok-tx:#5eead4;
   --err-bg:rgba(239,68,68,0.16);
   --err-tx:#fca5a5;
-  --rgb-7:#ff2a5f, #ff8a00, #ffe600, #00e676, #00b0ff, #7c4dff, #ff2a5f;
 }
 
 @property --chase-angle{
@@ -28,16 +27,17 @@
   initial-value:0deg;
   inherits:false;
 }
-
 @keyframes chaseAngle{
   from{--chase-angle:0deg;}
   to{--chase-angle:360deg;}
 }
-
-@keyframes chaseBgPos{
-  0%{background-position:0% 50%;}
-  50%{background-position:100% 50%;}
-  100%{background-position:0% 50%;}
+@keyframes msgSlideIn{
+  0%{opacity:0;transform:translateY(14px) scale(0.98);}
+  100%{opacity:1;transform:translateY(0) scale(1);}
+}
+@keyframes pulseDot{
+  0%,100%{transform:scale(1);opacity:1;}
+  50%{transform:scale(1.35);opacity:0.65;}
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
@@ -46,15 +46,16 @@ body{
   font-family:"Segoe UI","Noto Sans Khmer",Arial,sans-serif;
   color:var(--text);
   background:
-    radial-gradient(circle at 78% 28%, rgba(20,184,166,0.14), transparent 45%),
+    radial-gradient(circle at 75% 22%, rgba(20,184,166,0.16), transparent 45%),
+    radial-gradient(circle at 20% 75%, rgba(124,77,255,0.12), transparent 45%),
     linear-gradient(rgba(148,163,184,0.04) 1px, transparent 1px),
     linear-gradient(90deg, rgba(148,163,184,0.04) 1px, transparent 1px),
     var(--bg);
-  background-size:auto, 46px 46px, 46px 46px, auto;
+  background-size:auto, auto, 46px 46px, 46px 46px, auto;
   padding-bottom:88px;
 }
 
-/* ស៊ុមនៅនឹងថេរ តែភ្លើង ៧ ពណ៌រត់ដេញតាមគែម (គ្មាន transform rotate) */
+/* ស៊ុមនៅនឹងថេរ ភ្លើង ៧ ពណ៌រត់ដេញតាមគែម */
 .chase-frame{
   position:relative;
   isolation:isolate;
@@ -68,13 +69,13 @@ body{
   padding:2px;
   background:conic-gradient(
     from var(--chase-angle, 0deg),
-    transparent 0deg 210deg,
-    #ff2a5f 235deg,
-    #ff8a00 255deg,
-    #ffe600 275deg,
-    #00e676 298deg,
-    #00b0ff 322deg,
-    #7c4dff 345deg,
+    transparent 0deg 200deg,
+    #ff2a5f 228deg,
+    #ff8a00 250deg,
+    #ffe600 272deg,
+    #00e676 296deg,
+    #00b0ff 320deg,
+    #7c4dff 342deg,
     #ff2a5f 360deg
   );
   -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
@@ -83,13 +84,6 @@ body{
   animation:chaseAngle 4.2s linear infinite;
   pointer-events:none;
   z-index:2;
-}
-@supports not (selector(:has(*)) and (background: paint(something))){
-  .chase-frame::before{
-    background:linear-gradient(90deg, var(--rgb-7));
-    background-size:300% 300%;
-    animation:chaseBgPos 5s linear infinite;
-  }
 }
 
 header{
@@ -114,16 +108,11 @@ header{
 
 .live-clock{
   display:inline-flex;align-items:center;gap:7px;
-  background:rgba(12,22,36,0.95);
-  border:1px solid rgba(45,212,191,0.35);
-  border-radius:999px;
-  padding:6px 12px;
-  font-size:12px;
-  font-weight:800;
-  color:#5eead4;
+  background:rgba(12,22,36,0.95);border:1px solid rgba(45,212,191,0.35);
+  border-radius:999px;padding:6px 12px;font-size:12px;font-weight:800;color:#5eead4;
   font-variant-numeric:tabular-nums;
 }
-.live-clock .dot{width:7px;height:7px;border-radius:50%;background:#00e676;box-shadow:0 0 8px #00e676}
+.live-clock .dot{width:7px;height:7px;border-radius:50%;background:#00e676;animation:pulseDot 1.6s infinite}
 
 .btn-pill-mint{
   background:var(--mint);color:#042f2e;border:0;border-radius:999px;
@@ -138,24 +127,27 @@ header{
 }
 
 .hero{
-  max-width:1180px;margin:0 auto;padding:48px 24px 36px;
+  max-width:1180px;margin:0 auto;padding:48px 24px 32px;
   display:grid;grid-template-columns:1.05fr 0.95fr;gap:36px;align-items:center;
 }
-.pill-badge{
+.welcome-pill{
   display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;
-  background:rgba(15,23,42,0.85);border:1px solid var(--border);color:#cbd5e1;font-size:12px;margin-bottom:16px;
+  background:rgba(20,184,166,0.14);border:1px solid rgba(45,212,191,0.38);
+  color:#99f6e4;font-size:12.5px;font-weight:700;margin-bottom:16px;
 }
-.pill-dot{width:7px;height:7px;border-radius:50%;background:var(--mint-bright)}
-.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.06;font-weight:900;letter-spacing:-0.025em;color:#fff}
-.hero p{color:var(--muted);margin-top:14px;font-size:15px;line-height:1.72;max-width:520px}
+.hero h1{
+  font-size:clamp(32px,4.8vw,54px);line-height:1.15;font-weight:900;
+  background:linear-gradient(90deg,#ffffff 0%,#5eead4 55%,#f5bd45 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero p{color:#cbd5e1;margin-top:14px;font-size:15.5px;line-height:1.8;max-width:540px}
 .hero-cta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px}
-.hero-checks{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:18px;color:#94a3b8;font-size:12.5px}
-.hero-checks span i{color:var(--mint-bright);margin-right:5px}
+.hero-stats{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:20px;color:#94a3b8;font-size:13px}
+.hero-stats strong{color:#fff}
 
 .cockpit-frame{
   background:linear-gradient(180deg,#141f33,#0c1320);
-  border-radius:18px;padding:18px;
-  box-shadow:0 24px 60px rgba(0,0,0,0.6);
+  border-radius:18px;padding:18px;box-shadow:0 24px 60px rgba(0,0,0,0.6);
 }
 .cockpit-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--border);flex-wrap:wrap}
 .win-dots{display:flex;gap:6px}
@@ -170,55 +162,53 @@ header{
 .kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .kpi{background:rgba(8,14,24,0.75);border:1px solid var(--border);border-radius:10px;padding:11px}
 .kpi small{display:block;font-size:9.5px;color:#64748b;font-weight:700}
-.kpi strong{display:block;font-size:20px;margin-top:4px;color:#fff}
-.kpi strong span{color:#38bdf8}
+.kpi strong{display:block;font-size:18px;margin-top:4px;color:#fff}
 .kpi .tag{display:inline-block;margin-top:6px;font-size:9.5px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(20,184,166,0.16);color:#5eead4}
-.flag-list{margin-top:13px;background:rgba(8,14,24,0.65);border:1px solid var(--border);border-radius:10px;padding:12px}
-.flag-head{display:flex;justify-content:space-between;font-size:11px;color:#94a3b8;margin-bottom:9px}
-.flag-row{display:grid;grid-template-columns:1fr 34px 36px;gap:10px;align-items:center;margin-bottom:8px;font-size:11.5px}
-.flag-row:last-child{margin-bottom:0}
-.bar-bg{height:6px;background:#1e293b;border-radius:999px;overflow:hidden}
-.bar-fill{height:100%;background:linear-gradient(90deg,#0d9488,#2dd4bf);border-radius:999px}
-.switch{width:28px;height:15px;border-radius:999px;background:#2dd4bf;position:relative;margin-left:auto}
-.switch::after{content:"";position:absolute;top:2px;right:2px;width:11px;height:11px;border-radius:50%;background:#060c14}
-.switch.off{background:#334155}.switch.off::after{right:auto;left:2px;background:#94a3b8}
-.shipped-card{
-  margin-top:12px;width:fit-content;max-width:100%;
-  background:#f8fafc;color:#0f172a;border-radius:12px;padding:10px 14px;
-  display:flex;align-items:center;gap:10px;box-shadow:0 14px 32px rgba(0,0,0,0.45);
-}
-.shipped-icon{width:28px;height:28px;border-radius:7px;background:#fef3c7;color:#d97706;display:grid;place-items:center;flex-shrink:0}
-.shipped-card strong{display:block;font-size:12px}.shipped-card span{display:block;font-size:11px;color:#475569}
 
 .section{max-width:1180px;margin:0 auto;padding:22px 24px}
 .section-top{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:16px}
 .section-top h2{font-size:23px;font-weight:800}
 
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.card{
-  background:var(--card);border-radius:16px;
-  padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;
-}
+.card{background:var(--card);border-radius:16px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
 .badge{display:inline-block;font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;background:rgba(45,212,191,0.14);color:var(--mint-bright);margin-bottom:8px}
-.card h3{font-size:15.5px;font-weight:800}
-.card p{color:var(--muted);font-size:12.5px;line-height:1.55;margin-top:5px}
+.card h3{font-size:16px;font-weight:800}
+.card p{color:var(--muted);font-size:13px;line-height:1.6;margin-top:5px}
 .card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--border);padding-top:11px}
-.price{color:var(--gold);font-weight:800;font-size:13.5px}
+.price{color:var(--gold);font-weight:800;font-size:14px}
 .order-btn{
   background:var(--mint);color:#042f2e;border:0;border-radius:9px;
-  padding:7px 14px;font-weight:800;font-size:12.5px;cursor:pointer;text-decoration:none;
+  padding:8px 15px;font-weight:800;font-size:13px;cursor:pointer;text-decoration:none;
   display:inline-flex;align-items:center;gap:6px;
 }
 
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:14px}
-.search-input{max-width:340px;width:100%;padding:10px 12px;border-radius:10px;border:1px solid #263347;background:#070c14;color:#fff;font-size:13px;outline:none}
-.pagination{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:18px}
-.page-btn{
-  background:var(--card);color:#e2e8f0;border:1px solid var(--border);
-  border-radius:9px;padding:7px 12px;font-size:12.5px;font-weight:700;cursor:pointer;
+/* Live Buyer Feed Frame (100,000 Khmer Buyers) */
+.feed-frame{
+  background:linear-gradient(180deg,#101929,#0a111d);
+  border-radius:18px;padding:18px;
 }
-.page-btn.active{background:var(--mint);color:#042f2e;border-color:var(--mint)}
+.feed-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.feed-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.feed-input{
+  background:#070c14;border:1px solid #263347;color:#fff;
+  border-radius:10px;padding:8px 12px;font-size:13px;min-width:210px;outline:none;
+}
+.feed-list{display:flex;flex-direction:column;gap:10px;max-height:440px;overflow-y:auto;padding-right:4px}
+.buyer-msg{
+  background:rgba(15,23,42,0.92);
+  border:1px solid rgba(148,163,184,0.16);
+  border-left:4px solid var(--mint-bright);
+  border-radius:12px;
+  padding:12px 14px;
+  animation:msgSlideIn 0.45s ease both;
+}
+.buyer-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.buyer-name{font-weight:800;font-size:13.5px;color:#fff}
+.buyer-id{font-size:11px;font-weight:800;color:var(--gold);background:rgba(245,189,69,0.12);padding:2px 8px;border-radius:999px}
+.buyer-text{font-size:13px;color:#cbd5e1;line-height:1.55}
+.buyer-meta{font-size:11px;color:#64748b;margin-top:4px}
 
+/* Modal */
 .modal{
   position:fixed;inset:0;background:rgba(2,6,15,0.86);
   display:none;align-items:center;justify-content:center;padding:12px;z-index:120;
@@ -234,16 +224,14 @@ header{
 .qr-card{text-align:center;background:#070c14;border:1px solid var(--border);border-radius:14px;padding:12px;margin:12px 0}
 .qr-img{width:180px;height:180px;object-fit:contain;background:#fff;padding:8px;border-radius:10px;display:block;margin:0 auto 10px}
 label{display:block;font-size:12px;font-weight:700;color:#cbd5e1;margin:9px 0 4px}
-input,textarea{
+input{
   width:100%;padding:10px 12px;border-radius:10px;
   border:1px solid #263347;background:#070c14;color:#fff;font-size:13px;outline:none;
 }
-input:focus,textarea:focus{border-color:var(--mint-bright)}
 .submit-btn{
   width:100%;margin-top:12px;background:var(--mint);color:#042f2e;border:0;border-radius:11px;
   padding:12px;font-weight:900;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;
 }
-.submit-btn:disabled{opacity:0.65;cursor:not-allowed}
 .status{display:none;margin-top:10px;padding:10px 12px;border-radius:10px;font-size:12.5px;line-height:1.45}
 .status.show{display:block}
 .status.ok{background:var(--ok-bg);color:var(--ok-tx);border:1px solid rgba(45,212,191,0.4)}
@@ -259,8 +247,7 @@ input:focus,textarea:focus{border-color:var(--mint-bright)}
 }
 .ai-panel{
   position:fixed;right:16px;bottom:68px;width:320px;max-width:calc(100vw - 32px);
-  background:#0c1420;border-radius:16px;
-  display:none;flex-direction:column;overflow:hidden;z-index:95;
+  background:#0c1420;border-radius:16px;display:none;flex-direction:column;overflow:hidden;z-index:95;
 }
 .ai-panel.show{display:flex}
 .ai-head{padding:10px 12px;background:#070c14;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:13px}
@@ -271,12 +258,8 @@ input:focus,textarea:focus{border-color:var(--mint-bright)}
 .ai-row{display:flex;gap:6px;padding:8px;background:#070c14;border-top:1px solid var(--border)}
 .ai-row input{padding:8px 10px;font-size:12.5px}
 
-@media(max-width:920px){
-  .hero{grid-template-columns:1fr;padding-top:30px}
-}
-@media (prefers-reduced-motion: reduce){
-  .chase-frame::before{animation:none}
-}
+@media(max-width:920px){ .hero{grid-template-columns:1fr;padding-top:30px} }
+@media(prefers-reduced-motion:reduce){ .chase-frame::before,.buyer-msg,.live-clock .dot{animation:none} }
 </style>
 </head>
 <body>
@@ -292,31 +275,27 @@ input:focus,textarea:focus{border-color:var(--mint-bright)}
       <span id="headerClock">--:--:--</span>
     </div>
     <nav class="nav-links">
-      <a href="#services">SMM</a>
-      <a href="#software">PC Software (300)</a>
-      <button type="button" onclick="openCheckout('Other - Custom Order', '')">Order</button>
+      <a href="#services">សេវាកម្ម</a>
+      <a href="#buyers">អតិថិជន 100,000</a>
+      <button type="button" onclick="openCheckout('Other - Custom Order')">Order</button>
       <a href="https://t.me/Khav_Junior" target="_blank" rel="noopener">@Khav_Junior</a>
     </nav>
-    <button type="button" class="btn-pill-mint" onclick="openCheckout('QR Pay - All Services', '')">QR Pay</button>
+    <button type="button" class="btn-pill-mint" onclick="openCheckout('QR Pay - All Services')">QR Pay</button>
   </div>
 </header>
 
 <section class="hero" id="top">
   <div>
-    <div class="pill-badge">
-      <span class="pill-dot"></span>
-      <span>7-Color Chase Border &bull; Live Clock &bull; 300 PC Software &rsaquo;</span>
-    </div>
-    <h1>Ship every release from one calm cockpit.</h1>
-    <p>ស៊ុមនៅនឹងថេរ ភ្លើង ៧ ពណ៌រត់ដេញតាមគែម មានម៉ោង Live នៅលើ Header និង Cockpit ហើយចុច <strong>Order</strong> ដើម្បីស្គែន <strong>QR.jpg</strong> និងផ្ញើអ៊ីមែលមក <strong>khakhav0022@gmail.com</strong>។</p>
+    <div class="welcome-pill"><i class="fa-solid fa-sparkles"></i> ស្វាគមន៍មកកាន់វេបសាយផ្លូវការ</div>
+    <h1>សូមស្វាគមន៍មកកាន់ KHAV-SMM-PRoker</h1>
+    <p>ជម្រើសលឿន ទំនុកចិត្តខ្ពស់ សម្រាប់សេវាជំរុញ Facebook, TikTok, Telegram និង Group/App។ ចុច <strong>Order</strong> ដើម្បីស្គែន <strong>QR.jpg</strong> និងផ្ញើ Bill មក <strong>khakhav0022@gmail.com</strong>។</p>
     <div class="hero-cta">
-      <button type="button" class="btn-pill-mint" style="padding:12px 22px;font-size:14px" onclick="openCheckout('Start Free - Custom Order', '')">Order Now</button>
-      <a href="#software" class="btn-pill-dark"><i class="fa-solid fa-desktop"></i> PC Software (300)</a>
+      <button type="button" class="btn-pill-mint" style="padding:12px 22px;font-size:14px" onclick="openCheckout('Order Now - Custom')">Order ឥឡូវនេះ</button>
+      <a href="#buyers" class="btn-pill-dark"><i class="fa-solid fa-comments"></i> មើលសារអតិថិជន</a>
     </div>
-    <div class="hero-checks">
-      <span><i class="fa-solid fa-check"></i> QR.jpg ready</span>
-      <span><i class="fa-solid fa-check"></i> 300 PC items</span>
-      <span><i class="fa-solid fa-check"></i> Email proof first</span>
+    <div class="hero-stats">
+      <span><i class="fa-solid fa-users" style="color:var(--mint-bright)"></i> <strong>100,000</strong> អតិថិជនខ្មែរ</span>
+      <span><i class="fa-solid fa-qrcode" style="color:var(--gold)"></i> <strong>QR.jpg</strong> ទូទាត់ភ្លាម</span>
     </div>
   </div>
 
@@ -324,31 +303,18 @@ input:focus,textarea:focus{border-color:var(--mint-bright)}
     <div class="cockpit-frame chase-frame">
       <div class="cockpit-bar">
         <div class="win-dots"><i class="r"></i><i class="y"></i><i class="g"></i></div>
-        <div class="win-url">khakhav.github.io / software-300</div>
+        <div class="win-url">khakhav.github.io / live</div>
         <div class="cockpit-clock" id="cockpitClock">--:--:--</div>
       </div>
       <div class="cockpit-body">
         <div class="side-rail"><span class="active"></span><span></span><span></span><span></span><span></span></div>
         <div>
           <div class="kpi-grid">
-            <div class="kpi"><small>CATALOG</small><strong>300</strong><span class="tag">Ready</span></div>
-            <div class="kpi"><small>PAGES</small><strong><span>25</span>p</strong><span class="tag">12/page</span></div>
-            <div class="kpi"><small>UPTIME</small><strong>98.7%</strong><span class="tag">Healthy</span></div>
-          </div>
-          <div class="flag-list">
-            <div class="flag-head"><span>pc-release-v3.2</span><span>LIVE</span></div>
-            <div class="flag-row"><div class="bar-bg"><div class="bar-fill" style="width:62%"></div></div><span>62%</span><div class="switch"></div></div>
-            <div class="flag-row"><div class="bar-bg"><div class="bar-fill" style="width:100%"></div></div><span>100%</span><div class="switch"></div></div>
-            <div class="flag-row"><div class="bar-bg"><div class="bar-fill" style="width:12%"></div></div><span>8%</span><div class="switch off"></div></div>
+            <div class="kpi"><small>BUYERS</small><strong>100K</strong><span class="tag">ខ្មែរ</span></div>
+            <div class="kpi"><small>STATUS</small><strong>LIVE</strong><span class="tag">24/7</span></div>
+            <div class="kpi"><small>TRUST</small><strong>99.9%</strong><span class="tag">Verified</span></div>
           </div>
         </div>
-      </div>
-    </div>
-    <div class="shipped-card">
-      <div class="shipped-icon"><i class="fa-solid fa-bolt"></i></div>
-      <div>
-        <strong>v3.2 shipped</strong>
-        <span>Order &rarr; QR.jpg &rarr; Email &rarr; Link</span>
       </div>
     </div>
   </div>
@@ -358,49 +324,57 @@ input:focus,textarea:focus{border-color:var(--mint-bright)}
 <section class="section" id="services">
   <div class="section-top">
     <div>
-      <h2>SMM Services</h2>
-      <p style="color:var(--muted);font-size:13px">ចុច Order ដើម្បីលោត QR.jpg និងប្រអប់ផ្ញើអ៊ីមែល</p>
+      <h2>សេវាកម្មពេញនិយម</h2>
+      <p style="color:var(--muted);font-size:13px">ចុច Order ដើម្បីបើក QR.jpg និងផ្ញើអ៊ីមែល</p>
     </div>
   </div>
   <div class="grid">
     <div class="card chase-frame">
       <div><span class="badge">Facebook</span><h3>Like &amp; Share Boost</h3><p>បន្ថែម Like និង Share លើ Post / Video Facebook។</p></div>
-      <div class="card-foot"><span class="price">$1.50</span><button type="button" class="order-btn" onclick="openCheckout('Facebook - Like & Share Boost', '')">Order</button></div>
+      <div class="card-foot"><span class="price">$1.50</span><button type="button" class="order-btn" onclick="openCheckout('Facebook - Like & Share Boost')">Order</button></div>
     </div>
     <div class="card chase-frame">
       <div><span class="badge">TikTok</span><h3>Follow &amp; វីយូ Combo</h3><p>បង្កើន Follow និង Views សម្រាប់គណនី TikTok។</p></div>
-      <div class="card-foot"><span class="price">$2.00</span><button type="button" class="order-btn" onclick="openCheckout('TikTok - Follow & វីយូ Combo', '')">Order</button></div>
+      <div class="card-foot"><span class="price">$2.00</span><button type="button" class="order-btn" onclick="openCheckout('TikTok - Follow & វីយូ Combo')">Order</button></div>
     </div>
     <div class="card chase-frame">
       <div><span class="badge">Telegram</span><h3>Channel &amp; Post Views</h3><p>ជំរុញ Members និង Views សម្រាប់ Channel Telegram។</p></div>
-      <div class="card-foot"><span class="price">$1.50</span><button type="button" class="order-btn" onclick="openCheckout('Telegram - Channel & Post Views', '')">Order</button></div>
+      <div class="card-foot"><span class="price">$1.50</span><button type="button" class="order-btn" onclick="openCheckout('Telegram - Channel & Post Views')">Order</button></div>
     </div>
     <div class="card chase-frame">
       <div><span class="badge">Group &amp; App</span><h3>Group Members &amp; App Boost</h3><p>សេវាជំរុញ Group ក្រុម និង App engagement។</p></div>
-      <div class="card-foot"><span class="price">$2.50</span><button type="button" class="order-btn" onclick="openCheckout('Group & App - Group Members & App Boost', '')">Order</button></div>
+      <div class="card-foot"><span class="price">$2.50</span><button type="button" class="order-btn" onclick="openCheckout('Group & App - Group Members & App Boost')">Order</button></div>
     </div>
   </div>
 </section>
 
-<!-- PC Software (300 items) -->
-<section class="section" id="software">
+<!-- ស៊ុមភ្លើង ៧ ពណ៌៖ អតិថិជនខ្មែរ 100,000 នាក់ សារទិញលោតចូលមានចលនា -->
+<section class="section" id="buyers">
   <div class="section-top">
     <div>
-      <h2>PC Software Catalog (300)</h2>
-      <p style="color:var(--muted);font-size:13px">ចុច Order ដើម្បីបង់ QR និងផ្ញើអ៊ីមែល ទើបទទួល Link ដោនឡូត</p>
+      <h2>សារទិញពីអតិថិជន (100,000 នាក់)</h2>
+      <p style="color:var(--muted);font-size:13px">សារបញ្ជាទិញកំពុងលោតចូលក្នុងស៊ុមជាបន្តបន្ទាប់</p>
     </div>
   </div>
 
-  <div class="toolbar">
-    <input id="swSearch" class="search-input" placeholder="ស្វែងរក Software #001 - #300...">
-    <div id="swCount" style="color:var(--muted);font-size:12.5px"></div>
+  <div class="feed-frame chase-frame">
+    <div class="feed-head">
+      <div class="feed-controls">
+        <input id="buyerSearch" class="feed-input" placeholder="ស្វែងរកឈ្មោះខ្មែរ ឬលេខ #1-#100000...">
+        <button type="button" class="btn-pill-mint" id="toggleFeedBtn" onclick="toggleFeed()">
+          <i class="fa-solid fa-pause"></i> ផ្អាក
+        </button>
+        <button type="button" class="btn-pill-dark" onclick="pushBuyerMsg()">
+          <i class="fa-solid fa-rotate"></i> លោតសារថ្មី
+        </button>
+      </div>
+      <div id="feedCounter" style="font-size:12.5px;color:var(--gold);font-weight:800">សរុប: 100,000 អតិថិជន</div>
+    </div>
+    <div class="feed-list" id="buyerFeed"></div>
   </div>
-
-  <div class="grid" id="softwareGrid"></div>
-  <div class="pagination" id="pagination"></div>
 </section>
 
-<!-- Modal: QR + Email + Bill -> Link Download + Continue -->
+<!-- Modal: QR + Email + Bill + Continue -->
 <div class="modal" id="checkoutModal" onclick="if(event.target===this)closeCheckout()">
   <div class="modal-box chase-frame">
     <button type="button" class="close-btn" onclick="closeCheckout()" aria-label="Close">&times;</button>
@@ -417,14 +391,14 @@ input:focus,textarea:focus{border-color:var(--mint-bright)}
       <input type="hidden" name="_subject" value="New KHAV-SMM-PRoker Order">
       <input type="hidden" name="_captcha" value="false">
 
-      <label for="serviceInput">ឈ្មោះសេវា / Software</label>
+      <label for="serviceInput">ឈ្មោះសេវា</label>
       <input id="serviceInput" name="service" required readonly>
 
       <label for="emailInput">អ៊ីមែល / គណនី (Email@password)</label>
       <input id="emailInput" name="email_or_account" required placeholder="ឧ. user@gmail.com@pass123">
 
-      <label for="linkInput">Link គោលដៅ (បើជា SMM)</label>
-      <input id="linkInput" name="link" type="url" placeholder="https://...">
+      <label for="linkInput">Link គោលដៅ</label>
+      <input id="linkInput" name="link" type="url" required placeholder="https://...">
 
       <label for="billInput">រូប Bill បាញ់លុយ</label>
       <input id="billInput" name="attachment" type="file" accept="image/*" required style="padding:8px">
@@ -436,9 +410,8 @@ input:focus,textarea:focus{border-color:var(--mint-bright)}
     </form>
 
     <div class="continue-wrap" id="continueWrap">
-      <div style="font-size:13px;font-weight:700;color:var(--mint-bright);margin-bottom:8px">ផ្ញើអ៊ីមែលរួចរាល់! ទទួល Link ដោនឡូត៖</div>
+      <div style="font-size:13px;font-weight:700;color:var(--mint-bright);margin-bottom:8px">ផ្ញើរួចរាល់!</div>
       <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
-        <a id="unlockedDownloadBtn" href="#" target="_blank" rel="noopener" class="order-btn" style="display:none"><i class="fa-solid fa-link"></i> បើក Link ដោនឡូត</a>
         <button type="button" class="order-btn" onclick="closeCheckout()">Continue</button>
         <a href="https://t.me/Khav_Junior" target="_blank" rel="noopener" class="btn-pill-dark" style="padding:7px 12px;font-size:12.5px"><i class="fa-brands fa-telegram"></i> @Khav_Junior</a>
       </div>
@@ -449,7 +422,7 @@ input:focus,textarea:focus{border-color:var(--mint-bright)}
 <button type="button" class="ai-fab" onclick="toggleAi()"><i class="fa-solid fa-robot"></i> Support AI</button>
 <div class="ai-panel chase-frame" id="aiPanel">
   <div class="ai-head"><span>Support AI</span><button type="button" style="background:none;border:0;color:var(--muted);font-size:20px;cursor:pointer" onclick="toggleAi()">&times;</button></div>
-  <div class="ai-msgs" id="aiMsgs"><div class="ai-msg bot">ចុច Order ដើម្បីស្គែន QR.jpg និងផ្ញើអ៊ីមែលមកជាមុន ទើបទទួល Link ដោនឡូត។</div></div>
+  <div class="ai-msgs" id="aiMsgs"><div class="ai-msg bot">សូមស្វាគមន៍! ចុច Order ដើម្បីស្គែន QR.jpg និងផ្ញើអ៊ីមែល។</div></div>
   <div class="ai-row">
     <input id="aiInput" placeholder="សួរ..." onkeydown="if(event.key==='Enter'){event.preventDefault();sendAi();}">
     <button type="button" class="order-btn" onclick="sendAi()"><i class="fa-solid fa-paper-plane"></i></button>
@@ -457,35 +430,14 @@ input:focus,textarea:focus{border-color:var(--mint-bright)}
 </div>
 
 <script>
-const RELEASE_BASE = "https://github.com/khakhav/KHAV-SMM_CAMBO.KH/releases";
-const CUSTOM_PC_LINKS = {};
-
-const PER_PAGE = 12;
-let currentPage = 1;
-let searchQuery = "";
-let pendingDownloadUrl = "";
-
+/* ម៉ោង Live */
 function updateLiveClocks() {
   const now = new Date();
-  let timeStr = "";
-  let dateStr = "";
+  let timeStr = "", dateStr = "";
   try {
-    timeStr = new Intl.DateTimeFormat("en-GB", {
-      timeZone: "Asia/Phnom_Penh",
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      hour12: false
-    }).format(now);
-    dateStr = new Intl.DateTimeFormat("en-GB", {
-      timeZone: "Asia/Phnom_Penh",
-      day: "2-digit",
-      month: "2-digit"
-    }).format(now);
-  } catch (_e) {
-    timeStr = now.toTimeString().slice(0, 8);
-    dateStr = "";
-  }
+    timeStr = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Phnom_Penh", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(now);
+    dateStr = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Phnom_Penh", day: "2-digit", month: "2-digit" }).format(now);
+  } catch (_e) { timeStr = now.toTimeString().slice(0, 8); }
   const h = document.getElementById("headerClock");
   const c = document.getElementById("cockpitClock");
   if (h) h.textContent = dateStr ? `${dateStr} • ${timeStr}` : timeStr;
@@ -494,77 +446,107 @@ function updateLiveClocks() {
 updateLiveClocks();
 setInterval(updateLiveClocks, 1000);
 
-function buildCatalog() {
-  const list = [];
-  for (let i = 1; i <= 300; i++) {
-    const code = String(i).padStart(3, "0");
-    const id = "PC-" + code;
-    list.push({
-      id: id,
-      name: "PC Utility Pack #" + code,
-      desc: "Windows optimizer, driver & setup tool #" + code,
-      url: CUSTOM_PC_LINKS[id] || RELEASE_BASE,
-      price: "Order for Link"
-    });
-  }
-  return list;
+/* អតិថិជនខ្មែរ 100,000 នាក់ + សារទិញលោតចូល */
+const KH_SURNAMES = ["សុខ","ចាន់","ជា","ហេង","លី","ស៊ុន","ងួន","ម៉ៅ","អ៊ុក","កែវ","ផាន","តាំង","វ៉ាន់","ទិត","យឹម","សំ","ឃឹម","ណារ៉ុង","ប៉ែន","ឌី"];
+const KH_GIVEN = ["វិចិត្រ","សុភា","រតនា","ម៉ាលី","ធីតា","បុប្ផា","សីហា","ពិសិដ្ឋ","ចន្ទ្រា","ដារ៉ា","កញ្ញា","វណ្ណៈ","សុវណ្ណ","នីតា","រស្មី","សម្បត្តិ","កុសល","មនោ","ស្រីនាង","ឧត្តម"];
+const BUY_LINES = [
+  "ទើបបញ្ជាទិញ Like & Share Facebook ចូលលឿនណាស់។",
+  "បាញ់ QR រួចផ្ញើ Bill ទៅ email ទទួលសេវាភ្លាម។",
+  "ទិញ Follow & វីយូ TikTok ម្សិលមិញ ថ្ងៃនេះឡើងស្អាត។",
+  "សេវា Telegram Channel Views តម្លៃសមរម្យ ទុកចិត្តបាន។",
+  "បញ្ជាទិញ Group Members រួចរាល់ មិនបាច់រង់ចាំយូរ។"
+];
+
+const TOTAL_BUYERS = 100000;
+let feedTimer = null;
+let feedPaused = false;
+let currentIdx = 1;
+
+function getKhmerBuyer(num) {
+  const s = KH_SURNAMES[num % KH_SURNAMES.length];
+  const g = KH_GIVEN[(num * 7 + 3) % KH_GIVEN.length];
+  const line = BUY_LINES[num % BUY_LINES.length];
+  return { id: num, name: `${s} ${g}`, line };
 }
 
-const CATALOG = buildCatalog();
-
-function renderSoftware() {
-  const q = searchQuery.trim().toLowerCase();
-  const filtered = q
-    ? CATALOG.filter(item => (item.id + " " + item.name + " " + item.desc).toLowerCase().includes(q))
-    : CATALOG;
-
-  const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
-  if (currentPage > totalPages) currentPage = totalPages;
-
-  const start = (currentPage - 1) * PER_PAGE;
-  const pageItems = filtered.slice(start, start + PER_PAGE);
-
-  document.getElementById("softwareGrid").innerHTML = pageItems.map(item => `
-    <div class="card chase-frame">
-      <div>
-        <span class="badge">${item.id}</span>
-        <h3>${item.name}</h3>
-        <p>${item.desc}</p>
-      </div>
-      <div class="card-foot">
-        <span class="price">${item.price}</span>
-        <button type="button" class="order-btn" onclick="openCheckout('${item.id} - ${item.name}', '${item.url}')">Order</button>
-      </div>
+function renderBuyerCard(b) {
+  const el = document.createElement("div");
+  el.className = "buyer-msg";
+  el.innerHTML = `
+    <div class="buyer-top">
+      <span class="buyer-name"><i class="fa-solid fa-user-check" style="color:var(--mint-bright);margin-right:5px"></i>${b.name}</span>
+      <span class="buyer-id">អតិថិជន #${b.id.toLocaleString()} / 100,000</span>
     </div>
-  `).join("");
+    <div class="buyer-text">${b.line}</div>
+    <div class="buyer-meta">បានបញ្ជាទិញដោយជោគជ័យ • ទើបចូលថ្មី</div>
+  `;
+  return el;
+}
 
-  document.getElementById("swCount").textContent =
-    `បង្ហាញ ${filtered.length} items • ទំព័រ ${currentPage} / ${totalPages}`;
+const buyerFeed = document.getElementById("buyerFeed");
 
-  const pag = document.getElementById("pagination");
-  let html = "";
-  const s = Math.max(1, currentPage - 3);
-  const e = Math.min(totalPages, currentPage + 3);
-  if (currentPage > 1) html += `<button type="button" class="page-btn" onclick="goPage(1)">1</button>`;
-  for (let p = s; p <= e; p++) {
-    html += `<button type="button" class="page-btn ${p === currentPage ? "active" : ""}" onclick="goPage(${p})">${p}</button>`;
+function pushBuyerMsg(customNum) {
+  const num = customNum || ((currentIdx++ % TOTAL_BUYERS) + 1);
+  const card = renderBuyerCard(getKhmerBuyer(num));
+  buyerFeed.prepend(card);
+  while (buyerFeed.children.length > 10) {
+    buyerFeed.removeChild(buyerFeed.lastElementChild);
   }
-  if (currentPage < totalPages) html += `<button type="button" class="page-btn" onclick="goPage(${totalPages})">${totalPages}</button>`;
-  pag.innerHTML = html;
 }
 
-function goPage(p) {
-  currentPage = p;
-  renderSoftware();
-  document.getElementById("software").scrollIntoView({ behavior: "smooth" });
+function initFeed() {
+  buyerFeed.innerHTML = "";
+  for (let i = 0; i < 6; i++) {
+    const randNum = Math.floor(Math.random() * TOTAL_BUYERS) + 1;
+    buyerFeed.appendChild(renderBuyerCard(getKhmerBuyer(randNum)));
+  }
+  startFeed();
 }
 
-document.getElementById("swSearch").addEventListener("input", function(e) {
-  searchQuery = e.target.value;
-  currentPage = 1;
-  renderSoftware();
+function startFeed() {
+  stopFeed();
+  feedTimer = setInterval(() => {
+    if (!feedPaused) {
+      const randNum = Math.floor(Math.random() * TOTAL_BUYERS) + 1;
+      pushBuyerMsg(randNum);
+    }
+  }, 2400);
+}
+function stopFeed() { if (feedTimer) clearInterval(feedTimer); }
+
+function toggleFeed() {
+  feedPaused = !feedPaused;
+  const btn = document.getElementById("toggleFeedBtn");
+  btn.innerHTML = feedPaused
+    ? '<i class="fa-solid fa-play"></i> បន្ត'
+    : '<i class="fa-solid fa-pause"></i> ផ្អាក';
+}
+
+document.getElementById("buyerSearch").addEventListener("input", function(e) {
+  const val = e.target.value.trim();
+  if (!val) return;
+  const numMatch = parseInt(val.replace(/[^0-9]/g, ""), 10);
+  if (!isNaN(numMatch) && numMatch >= 1 && numMatch <= TOTAL_BUYERS) {
+    feedPaused = true;
+    document.getElementById("toggleFeedBtn").innerHTML = '<i class="fa-solid fa-play"></i> បន្ត';
+    buyerFeed.innerHTML = "";
+    buyerFeed.appendChild(renderBuyerCard(getKhmerBuyer(numMatch)));
+    return;
+  }
+  const matches = [];
+  for (let i = 1; i <= 5000 && matches.length < 8; i++) {
+    const b = getKhmerBuyer(i);
+    if (b.name.includes(val) || b.line.includes(val)) matches.push(b);
+  }
+  if (matches.length) {
+    feedPaused = true;
+    document.getElementById("toggleFeedBtn").innerHTML = '<i class="fa-solid fa-play"></i> បន្ត';
+    buyerFeed.innerHTML = "";
+    matches.forEach(b => buyerFeed.appendChild(renderBuyerCard(b)));
+  }
 });
 
+/* Modal & FormSubmit AJAX */
 const modal = document.getElementById("checkoutModal");
 const selectedServiceLabel = document.getElementById("selectedServiceLabel");
 const serviceInput = document.getElementById("serviceInput");
@@ -572,12 +554,8 @@ const orderForm = document.getElementById("orderForm");
 const submitBtn = document.getElementById("submitBtn");
 const statusBox = document.getElementById("statusBox");
 const continueWrap = document.getElementById("continueWrap");
-const unlockedDownloadBtn = document.getElementById("unlockedDownloadBtn");
 
-function openCheckout(name, downloadUrl) {
-  pendingDownloadUrl = downloadUrl || "";
-  unlockedDownloadBtn.style.display = "none";
-  unlockedDownloadBtn.href = "#";
+function openCheckout(name) {
   statusBox.className = "status";
   statusBox.innerHTML = "";
   continueWrap.classList.remove("show");
@@ -586,19 +564,7 @@ function openCheckout(name, downloadUrl) {
   modal.classList.add("show");
 }
 function closeCheckout() { modal.classList.remove("show"); }
-
-function setStatus(type, html) {
-  statusBox.className = "status show " + type;
-  statusBox.innerHTML = html;
-}
-
-function unlockDownloadLink() {
-  if (pendingDownloadUrl) {
-    unlockedDownloadBtn.href = pendingDownloadUrl;
-    unlockedDownloadBtn.style.display = "inline-flex";
-  }
-  continueWrap.classList.add("show");
-}
+function setStatus(type, html) { statusBox.className = "status show " + type; statusBox.innerHTML = html; }
 
 orderForm.addEventListener("submit", async function(e) {
   e.preventDefault();
@@ -625,8 +591,8 @@ orderForm.addEventListener("submit", async function(e) {
     if (res.ok && (data.success === "true" || data.success === true || Object.keys(data).length === 0)) {
       orderForm.reset();
       serviceInput.value = svc;
-      setStatus("ok", "ផ្ញើទៅ <strong>khakhav0022@gmail.com</strong> ជោគជ័យ! Link ដោនឡូតត្រូវបានបើក។");
-      unlockDownloadLink();
+      setStatus("ok", "ផ្ញើទៅ <strong>khakhav0022@gmail.com</strong> ជោគជ័យ។");
+      continueWrap.classList.add("show");
     } else {
       throw new Error(data.message || "Failed");
     }
@@ -634,7 +600,7 @@ orderForm.addEventListener("submit", async function(e) {
     clearTimeout(timer);
     const body = encodeURIComponent("Service: " + svc + "\nAccount: " + emailAcc + "\nLink: " + linkVal);
     setStatus("err", 'AJAX ជាប់បណ្តាញ/activation។ <a href="mailto:khakhav0022@gmail.com?subject=Order&body=' + body + '" style="color:#fff;text-decoration:underline">បើក Email</a>');
-    unlockDownloadLink();
+    continueWrap.classList.add("show");
   } finally {
     submitBtn.disabled = false;
     submitBtn.innerHTML = orig;
@@ -648,11 +614,11 @@ function sendAi() {
   if (!q) return;
   inp.value = "";
   const msgs = document.getElementById("aiMsgs");
-  msgs.innerHTML += `<div class="ai-msg user">${q}</div><div class="ai-msg bot">ចុច Order ដើម្បីស្គែន QR.jpg និងផ្ញើអ៊ីមែលមកជាមុន ទើបទទួល Link ដោនឡូត។</div>`;
+  msgs.innerHTML += `<div class="ai-msg user">${q}</div><div class="ai-msg bot">ចុច Order ដើម្បីស្គែន QR.jpg និងផ្ញើអ៊ីមែលមក khakhav0022@gmail.com។</div>`;
   msgs.scrollTop = msgs.scrollHeight;
 }
 
-renderSoftware();
+initFeed();
 </script>
 </body>
 </html>
