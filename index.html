@@ -25,6 +25,12 @@
 @keyframes chaseAngle{from{--chase-angle:0deg;}to{--chase-angle:360deg;}}
 @keyframes msgSlideIn{0%{opacity:0;transform:translateY(14px) scale(0.98);}100%{opacity:1;transform:translateY(0) scale(1);}}
 @keyframes pulseDot{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.35);opacity:0.65;}}
+@keyframes coinFloat{
+  0%{transform:translateY(108vh) rotate(0deg) scale(0.9);opacity:0;}
+  12%{opacity:0.35;}
+  88%{opacity:0.32;}
+  100%{transform:translateY(-16vh) rotate(360deg) scale(1.05);opacity:0;}
+}
 
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -39,6 +45,24 @@ body{
     var(--bg);
   background-size:auto, auto, 46px 46px, 46px 46px, auto;
   padding-bottom:88px;
+  overflow-x:hidden;
+}
+
+/* Background Coin Animation */
+.coin-bg{
+  position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;
+}
+.coin{
+  position:absolute;bottom:-60px;
+  width:var(--sz,26px);height:var(--sz,26px);
+  border-radius:50%;
+  display:grid;place-items:center;
+  font-weight:900;font-size:calc(var(--sz,26px) * 0.48);
+  color:#fef08a;
+  background:radial-gradient(circle at 30% 30%, #fde047, #eab308 65%, #a16207);
+  border:1.5px solid rgba(254,240,138,0.65);
+  box-shadow:0 0 14px rgba(245,189,69,0.28);
+  animation:coinFloat var(--dur,14s) linear var(--delay,0s) infinite;
 }
 
 .chase-frame{position:relative;isolation:isolate;border:1px solid var(--border);}
@@ -70,10 +94,21 @@ header{
 .btn-pill-mint{background:var(--mint);color:#042f2e;border:0;border-radius:999px;padding:8px 16px;font-weight:800;font-size:13px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .btn-pill-dark{background:rgba(15,23,42,0.85);color:#e2e8f0;border:1px solid var(--border);border-radius:999px;padding:10px 16px;font-weight:600;font-size:13px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 
+.hero,.section{position:relative;z-index:1}
 .hero{max-width:1180px;margin:0 auto;padding:42px 24px 22px;display:grid;grid-template-columns:1.05fr 0.95fr;gap:30px;align-items:center}
 .welcome-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(20,184,166,0.14);border:1px solid rgba(45,212,191,0.38);color:#99f6e4;font-size:12.5px;font-weight:700;margin-bottom:12px}
 .hero h1{font-size:clamp(30px,4.6vw,50px);line-height:1.15;font-weight:900;background:linear-gradient(90deg,#fff 0%,#5eead4 55%,#f5bd45 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.hero p{color:#cbd5e1;margin-top:12px;font-size:15px;line-height:1.75;max-width:540px}
+.bank-support-banner{
+  margin-top:14px;padding:12px 14px;border-radius:14px;
+  background:rgba(12,22,36,0.88);border:1px solid rgba(245,189,69,0.35);
+}
+.bank-support-title{font-size:14.5px;font-weight:900;color:var(--gold);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.bank-pills{display:flex;flex-wrap:wrap;gap:6px}
+.bank-pill{
+  font-size:11.5px;font-weight:700;color:#e2e8f0;
+  background:rgba(18,27,43,0.95);border:1px solid rgba(148,163,184,0.25);
+  border-radius:999px;padding:4px 10px;
+}
 .hero-cta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}
 
 .cockpit-frame{background:linear-gradient(180deg,#141f33,#0c1320);border-radius:18px;padding:18px;box-shadow:0 24px 60px rgba(0,0,0,0.6)}
@@ -123,13 +158,10 @@ header{
 .modal-box{width:100%;max-width:440px;background:#0c1420;border-radius:18px;padding:18px;position:relative;max-height:92vh;overflow-y:auto}
 .close-btn{position:absolute;top:10px;right:14px;background:none;border:0;color:var(--muted);font-size:24px;cursor:pointer}
 .selected-title{color:var(--mint-bright);font-size:14px;font-weight:800;margin-top:4px}
-.bank-select{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.bank-opt{background:#070c14;border:1px solid var(--border);color:#e2e8f0;border-radius:10px;padding:9px;font-weight:800;font-size:12.5px;cursor:pointer}
-.bank-opt.active{border-color:var(--mint-bright);color:var(--mint-bright);background:rgba(20,184,166,0.14)}
 .qr-card{text-align:center;background:#070c14;border:1px solid var(--border);border-radius:14px;padding:12px;margin:12px 0}
 .qr-img{width:180px;height:180px;object-fit:contain;background:#fff;padding:8px;border-radius:10px;display:block;margin:0 auto 10px}
 label{display:block;font-size:12px;font-weight:700;color:#cbd5e1;margin:9px 0 4px}
-input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid #263347;background:#070c14;color:#fff;font-size:13px;outline:none}
+input,select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid #263347;background:#070c14;color:#fff;font-size:13px;outline:none}
 .submit-btn{width:100%;margin-top:12px;background:var(--mint);color:#042f2e;border:0;border-radius:11px;padding:12px;font-weight:900;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
 .status{display:none;margin-top:10px;padding:10px 12px;border-radius:10px;font-size:12.5px;line-height:1.45}.status.show{display:block}
 .status.ok{background:var(--ok-bg);color:var(--ok-tx);border:1px solid rgba(45,212,191,0.4)}
@@ -145,10 +177,12 @@ input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid #263347;b
 .ai-row{display:flex;gap:6px;padding:8px;background:#070c14;border-top:1px solid var(--border)}.ai-row input{padding:8px 10px;font-size:12.5px}
 
 @media(max-width:920px){.hero{grid-template-columns:1fr;padding-top:26px}}
-@media(prefers-reduced-motion:reduce){.chase-frame::before,.tx-msg,.live-clock .dot{animation:none}}
+@media(prefers-reduced-motion:reduce){.chase-frame::before,.tx-msg,.live-clock .dot,.coin{animation:none}}
 </style>
 </head>
 <body>
+
+<div class="coin-bg" id="coinBg" aria-hidden="true"></div>
 
 <header>
   <a href="#top" class="brand">
@@ -174,7 +208,12 @@ input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid #263347;b
   <div>
     <div class="welcome-pill"><i class="fa-solid fa-sparkles"></i> សូមស្វាគមន៍មកកាន់ investment GROUP</div>
     <h1>ដាក់ $1,000 បាន $1,500 រយៈពេល ១ ខែ</h1>
-    <p>ជ្រើសកញ្ចប់ ១ ដល់ ៥ តាមរយៈ <strong>ABA Bank</strong> ឬ <strong>Wing Bank</strong> ស្គែន <strong>QR.jpg</strong> រួចផ្ញើ Bill មក <strong>khakhav0022@gmail.com</strong>។</p>
+
+    <div class="bank-support-banner">
+      <div class="bank-support-title"><i class="fa-solid fa-landmark"></i> គាំទ្រ ធនាគារជាតិខ្មែរ គ្រប់ស្ថាប័ន</div>
+      <div class="bank-pills" id="bankPills"></div>
+    </div>
+
     <div class="hero-cta">
       <button type="button" class="btn-pill-mint" style="padding:12px 22px;font-size:14px" onclick="openCheckout('កញ្ចប់ ១ — ដាក់ $1,000 បាន $1,500 (១ ខែ)', 'ABA Bank')">Order ឥឡូវនេះ</button>
       <a href="#plans" class="btn-pill-dark"><i class="fa-solid fa-layer-group"></i> មើល ៥ កញ្ចប់</a>
@@ -191,24 +230,22 @@ input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid #263347;b
       <div class="kpi-grid">
         <div class="kpi"><small>PLANS</small><strong>5</strong><span class="tag">១ ខែ</span></div>
         <div class="kpi"><small>START</small><strong>$1,000</strong><span class="tag">&rarr; $1,500</span></div>
-        <div class="kpi"><small>BANKS</small><strong>ABA/Wing</strong><span class="tag">QR.jpg</span></div>
+        <div class="kpi"><small>BANKS</small><strong>គ្រប់ស្ថាប័ន</strong><span class="tag">KH Banks</span></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ៥ កញ្ចប់ (១ ដល់ ៥) -->
 <section class="section" id="plans">
   <div class="section-top">
     <div>
       <h2>៥ កញ្ចប់វិនិយោគ (រយៈពេល ១ ខែ)</h2>
-      <p style="color:var(--muted);font-size:13px">ចុច Order ដើម្បីជ្រើស ABA Bank ឬ Wing Bank និងផ្ញើ Bill</p>
+      <p style="color:var(--muted);font-size:13px">គាំទ្រ ធនាគារជាតិខ្មែរ គ្រប់ស្ថាប័ន</p>
     </div>
   </div>
   <div class="plans-grid" id="plansGrid"></div>
 </section>
 
-<!-- ស៊ុមសារផ្ទេរចេញទៅឈ្មោះខ្មែរ -->
 <section class="section" id="payouts">
   <div class="section-top">
     <div>
@@ -235,11 +272,6 @@ input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid #263347;b
     <h2 style="color:var(--gold);font-size:18px">investment GROUP — Order</h2>
     <div class="selected-title" id="selectedServiceLabel">-</div>
 
-    <div class="bank-select">
-      <button type="button" class="bank-opt active" id="optABA" onclick="selectBank('ABA Bank')">ABA Bank</button>
-      <button type="button" class="bank-opt" id="optWing" onclick="selectBank('Wing Bank')">Wing Bank</button>
-    </div>
-
     <div class="qr-card">
       <img class="qr-img" src="./QR.jpg" alt="QR.jpg" onerror="this.src='qr-bank.png';this.onerror=function(){this.style.display='none';document.getElementById('qrErr').style.display='block';}">
       <p id="qrErr" style="display:none;color:var(--gold);font-size:12.5px;margin-bottom:8px">សូម upload QR.jpg ចូល repo</p>
@@ -253,8 +285,8 @@ input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid #263347;b
       <label for="serviceInput">កញ្ចប់</label>
       <input id="serviceInput" name="service" required readonly>
 
-      <label for="bankInput">ធនាគារទទួល (ABA Bank / Wing Bank)</label>
-      <input id="bankInput" name="bank" value="ABA Bank" required readonly>
+      <label for="bankSelect">ជ្រើសធនាគារជាតិខ្មែរ (គ្រប់ស្ថាប័ន)</label>
+      <select id="bankSelect" name="bank" required></select>
 
       <label for="emailInput">អ៊ីមែល / គណនី</label>
       <input id="emailInput" name="email_or_account" required placeholder="ឧ. user@gmail.com">
@@ -279,7 +311,7 @@ input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid #263347;b
 <button type="button" class="ai-fab" onclick="toggleAi()"><i class="fa-solid fa-robot"></i> Support AI</button>
 <div class="ai-panel chase-frame" id="aiPanel">
   <div class="ai-head"><span>Support AI</span><button type="button" style="background:none;border:0;color:var(--muted);font-size:20px;cursor:pointer" onclick="toggleAi()">&times;</button></div>
-  <div class="ai-msgs" id="aiMsgs"><div class="ai-msg bot">ជ្រើសកញ្ចប់ ១ ដល់ ៥ (១ ខែ) ស្គែន QR.jpg រួចផ្ញើ Bill មក email។</div></div>
+  <div class="ai-msgs" id="aiMsgs"><div class="ai-msg bot">គាំទ្រធនាគារជាតិខ្មែរគ្រប់ស្ថាប័ន។ ចុច Order ដើម្បីជ្រើសធនាគារ និងផ្ញើ Bill។</div></div>
   <div class="ai-row">
     <input id="aiInput" placeholder="សួរ..." onkeydown="if(event.key==='Enter'){event.preventDefault();sendAi();}">
     <button type="button" class="order-btn" onclick="sendAi()"><i class="fa-solid fa-paper-plane"></i></button>
@@ -287,6 +319,41 @@ input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid #263347;b
 </div>
 
 <script>
+const KH_BANKS = [
+  "ABA Bank",
+  "Wing Bank",
+  "ACLEDA Bank",
+  "Sathapana Bank",
+  "Canadia Bank",
+  "Prince Bank",
+  "Chip Mong Bank",
+  "Hattha Bank",
+  "KB PRASAC Bank",
+  "Phillip Bank",
+  "Vattanac Bank",
+  "Bakong / NBC"
+];
+
+document.getElementById("bankPills").innerHTML =
+  KH_BANKS.map(b => `<span class="bank-pill">${b}</span>`).join("");
+
+const bankSelect = document.getElementById("bankSelect");
+bankSelect.innerHTML = KH_BANKS.map(b => `<option value="${b}">${b}</option>`).join("");
+
+/* Background Coins Animation */
+const coinBg = document.getElementById("coinBg");
+const COIN_COUNT = 16;
+for (let i = 0; i < COIN_COUNT; i++) {
+  const c = document.createElement("div");
+  c.className = "coin";
+  c.textContent = "$";
+  c.style.left = ((i * 6.5 + (i % 3) * 2) % 98) + "%";
+  c.style.setProperty("--sz", (20 + (i % 4) * 7) + "px");
+  c.style.setProperty("--dur", (11 + (i % 6) * 2.5) + "s");
+  c.style.setProperty("--delay", (-((i * 1.9) % 14)) + "s");
+  coinBg.appendChild(c);
+}
+
 const PLANS = [
   { id: 1, title: "កញ្ចប់ ១", invest: 1000, payout: 1500, days: "១ ខែ" },
   { id: 2, title: "កញ្ចប់ ២", invest: 2000, payout: 3000, days: "១ ខែ" },
@@ -333,7 +400,6 @@ const REPLIES = [
   "«បញ្ជាក់ការទទួលប្រាក់ចូលកុងរបស់ខ្ញុំ លឿននិងច្បាស់លាស់។»",
   "«អរគុណ investment GROUP ដែលបានផ្ទេរនិងឆ្លើយតប។»"
 ];
-const BANKS = ["ABA Bank", "Wing Bank"];
 
 let txTimer = null, txPaused = false, txSeq = 1;
 const txFeed = document.getElementById("txFeed");
@@ -343,7 +409,7 @@ function randomTx(filterName) {
   const list = candidates.length ? candidates : KH_NAMES;
   const name = list[Math.floor(Math.random() * list.length)];
   const amount = Math.floor(Math.random() * (50000 - 1000 + 1)) + 1000;
-  const bank = BANKS[amount % BANKS.length];
+  const bank = KH_BANKS[amount % KH_BANKS.length];
   const reply = REPLIES[amount % REPLIES.length];
   const ref = "TX-" + String(100000 + (txSeq++ % 899999));
   return { name, amount, bank, reply, ref };
@@ -386,22 +452,15 @@ document.getElementById("txSearch").addEventListener("input", () => pushTx());
 const modal = document.getElementById("checkoutModal");
 const selectedServiceLabel = document.getElementById("selectedServiceLabel");
 const serviceInput = document.getElementById("serviceInput");
-const bankInput = document.getElementById("bankInput");
 const orderForm = document.getElementById("orderForm");
 const submitBtn = document.getElementById("submitBtn");
 const statusBox = document.getElementById("statusBox");
 const continueWrap = document.getElementById("continueWrap");
 
-function selectBank(bank) {
-  bankInput.value = bank;
-  document.getElementById("optABA").classList.toggle("active", bank === "ABA Bank");
-  document.getElementById("optWing").classList.toggle("active", bank === "Wing Bank");
-}
-
 function openCheckout(name, bank) {
   statusBox.className = "status"; statusBox.innerHTML = ""; continueWrap.classList.remove("show");
   serviceInput.value = name; selectedServiceLabel.textContent = name;
-  selectBank(bank || "ABA Bank");
+  if (bank && KH_BANKS.includes(bank)) bankSelect.value = bank;
   modal.classList.add("show");
 }
 function closeCheckout() { modal.classList.remove("show"); }
@@ -411,7 +470,7 @@ orderForm.addEventListener("submit", async function(e) {
   e.preventDefault();
   statusBox.className = "status";
   if (!orderForm.checkValidity()) { orderForm.reportValidity(); return; }
-  const svc = serviceInput.value, bnk = bankInput.value, emailAcc = document.getElementById("emailInput").value.trim();
+  const svc = serviceInput.value, bnk = bankSelect.value, emailAcc = document.getElementById("emailInput").value.trim();
   const orig = submitBtn.innerHTML; submitBtn.disabled = true; submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> កំពុងផ្ញើ...';
   const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), 20000);
   try {
@@ -420,7 +479,7 @@ orderForm.addEventListener("submit", async function(e) {
     clearTimeout(timer);
     const data = await res.json().catch(() => ({}));
     if (res.ok && (data.success === "true" || data.success === true || Object.keys(data).length === 0)) {
-      orderForm.reset(); serviceInput.value = svc; bankInput.value = bnk;
+      orderForm.reset(); serviceInput.value = svc; bankSelect.value = bnk;
       setStatus("ok", "ផ្ញើទៅ <strong>khakhav0022@gmail.com</strong> ជោគជ័យ។");
       continueWrap.classList.add("show");
     } else { throw new Error(data.message || "Failed"); }
@@ -436,7 +495,7 @@ function toggleAi() { document.getElementById("aiPanel").classList.toggle("show"
 function sendAi() {
   const inp = document.getElementById("aiInput"); const q = inp.value.trim(); if (!q) return; inp.value = "";
   const msgs = document.getElementById("aiMsgs");
-  msgs.innerHTML += `<div class="ai-msg user">${q}</div><div class="ai-msg bot">ជ្រើសកញ្ចប់ ១ ដល់ ៥ (១ ខែ) ស្គែន QR.jpg រួចផ្ញើ Bill មក email។</div>`;
+  msgs.innerHTML += `<div class="ai-msg user">${q}</div><div class="ai-msg bot">គាំទ្រធនាគារជាតិខ្មែរគ្រប់ស្ថាប័ន។ ចុច Order ដើម្បីជ្រើសធនាគារ និងផ្ញើ Bill។</div>`;
   msgs.scrollTop = msgs.scrollHeight;
 }
 
