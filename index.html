@@ -3,308 +3,398 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KHAV-SMM-PRoker | Premium SMM Panel</title>
-<meta name="description" content="KHAV SMM Panel - Social Media Promotion Services">
+<title>KHAV-SMM-PRoker | Cockpit SMM Panel</title>
+<meta name="description" content="KHAV SMM Panel - TikTok, Facebook, Telegram & Group Promotion">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 <style>
-:root {
+:root{
+  --bg:#060a10;
+  --panel:#0d1420;
+  --card:#111a29;
+  --border:rgba(148,163,184,0.16);
+  --text:#f1f5f9;
+  --muted:#94a3b8;
+  --mint:#2dd4bf;
+  --mint-dark:#0d9488;
   --gold:#f5bd45;
-  --bg:#090b11;
-  --card:#131722;
-  --muted:#9aa4b5;
-  --accent:#3b82f6;
-  --success-bg:rgba(34,197,94,0.16);
-  --success-text:#4ade80;
+  --success-bg:rgba(45,212,191,0.14);
+  --success-text:#5eead4;
   --error-bg:rgba(239,68,68,0.16);
-  --error-text:#f87171;
+  --error-text:#fca5a5;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
   font-family:"Segoe UI","Noto Sans Khmer",Arial,sans-serif;
-  background:var(--bg);
-  color:white;
+  color:var(--text);
+  background:
+    radial-gradient(circle at 80% 15%, rgba(45,212,191,0.14), transparent 40%),
+    linear-gradient(rgba(148,163,184,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148,163,184,0.04) 1px, transparent 1px),
+    var(--bg);
+  background-size:auto, 42px 42px, 42px 42px, auto;
   padding-bottom:84px;
 }
 header{
-  display:flex;justify-content:space-between;
-  align-items:center;padding:18px 7%;
-  border-bottom:1px solid #252a35;
-  background:rgba(13,17,27,0.94);
-  position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);
+  position:sticky;top:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;
+  padding:14px 6%;
+  background:rgba(6,10,16,0.88);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
 }
-.logo{font-size:21px;font-weight:900;color:var(--gold);text-decoration:none}
-nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
-nav a{color:#ddd;text-decoration:none;margin-left:14px;font-size:14px;font-weight:600}
-nav a:hover{color:var(--gold)}
-.hero{text-align:center;padding:70px 20px 42px}
-.hero h1{font-size:clamp(30px,6vw,52px);margin-bottom:14px}
-.hero h1 span{color:var(--gold)}
-.hero p{color:var(--muted);line-height:1.8}
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  background:var(--gold);color:#151515;padding:13px 22px;
-  border-radius:9px;text-decoration:none;
-  font-weight:800;margin-top:16px;border:0;cursor:pointer;
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:18px}
+.logo-mark{
+  width:28px;height:28px;border-radius:8px;
+  display:grid;place-items:center;
+  background:rgba(45,212,191,0.16);border:1px solid rgba(45,212,191,0.45);color:var(--mint);
 }
-.btn:disabled{opacity:0.65;cursor:not-allowed}
-.btn-outline{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  background:rgba(59,130,246,0.16);color:#93c5fd;
-  border:1px solid rgba(59,130,246,0.4);padding:12px 20px;
-  border-radius:9px;text-decoration:none;font-weight:700;margin-top:12px;
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:18px}
+nav a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600}
+nav a:hover{color:#fff}
+.nav-cta{
+  background:var(--mint);color:#042f2e;padding:8px 14px;border-radius:999px;
+  font-weight:800;text-decoration:none;font-size:13px;
 }
-.container{max-width:1100px;margin:auto;padding:25px 20px}
-.section-title{text-align:center;margin:28px 0}
-.section-title h2{color:var(--gold);margin-bottom:8px}
-.grid{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-  gap:18px;
+.hero{
+  max-width:1160px;margin:0 auto;padding:56px 20px 36px;
+  display:grid;grid-template-columns:1.15fr 0.85fr;gap:32px;align-items:center;
 }
+.pill{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 14px;border-radius:999px;
+  background:rgba(15,23,42,0.9);border:1px solid var(--border);
+  color:#cbd5e1;font-size:12.5px;margin-bottom:18px;
+}
+.pill-dot{width:8px;height:8px;border-radius:50%;background:var(--mint)}
+.hero h1{font-size:clamp(34px,5.2vw,58px);line-height:1.06;font-weight:900;letter-spacing:-0.02em}
+.hero p{color:var(--muted);margin-top:16px;font-size:15px;line-height:1.75;max-width:540px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn-mint{
+  background:var(--mint);color:#042f2e;border:0;border-radius:999px;
+  padding:12px 22px;font-weight:800;font-size:14px;cursor:pointer;text-decoration:none;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.btn-ghost{
+  background:rgba(15,23,42,0.75);color:#e2e8f0;border:1px solid var(--border);
+  border-radius:999px;padding:12px 20px;font-weight:700;font-size:13.5px;text-decoration:none;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.hero-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:20px;color:var(--muted);font-size:12.5px}
+
+/* Cockpit Preview Card */
+.cockpit{
+  background:linear-gradient(180deg,#111a2b,#0b111c);
+  border:1px solid rgba(45,212,191,0.28);
+  border-radius:18px;padding:18px;box-shadow:0 24px 60px rgba(0,0,0,0.55);
+}
+.cockpit-top{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding-bottom:14px;border-bottom:1px solid var(--border);font-size:12px;color:var(--muted);
+}
+.dots{display:flex;gap:6px}
+.dots i{display:block;width:9px;height:9px;border-radius:50%}
+.dots .r{background:#ef4444}.dots .y{background:#f59e0b}.dots .g{background:#22c55e}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.metric{background:rgba(6,10,16,0.7);border:1px solid var(--border);border-radius:12px;padding:11px}
+.metric span{display:block;font-size:10px;color:var(--muted);letter-spacing:0.04em}
+.metric strong{display:block;font-size:18px;margin-top:4px;color:#fff}
+.metric em{display:inline-block;margin-top:4px;font-style:normal;font-size:10px;padding:2px 7px;border-radius:999px;background:rgba(45,212,191,0.16);color:var(--mint)}
+.bars{display:flex;flex-direction:column;gap:10px}
+.bar-row{display:grid;grid-template-columns:92px 1fr 44px;gap:10px;align-items:center;font-size:12px}
+.track{height:7px;background:#1e293b;border-radius:999px;overflow:hidden}
+.fill{height:100%;background:linear-gradient(90deg,var(--mint-dark),var(--mint));border-radius:999px}
+.shipped-toast{
+  margin-top:14px;background:#f8fafc;color:#0f172a;border-radius:12px;
+  padding:11px 13px;display:flex;align-items:center;gap:10px;font-size:12px;
+}
+
+.container{max-width:1160px;margin:0 auto;padding:22px 20px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+.section-head h2{font-size:24px;font-weight:800}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filter-btn{
+  background:var(--card);color:var(--muted);border:1px solid var(--border);
+  padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:700;cursor:pointer;
+}
+.filter-btn.active,.filter-btn:hover{background:var(--mint);color:#042f2e;border-color:var(--mint)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 .card{
-  background:var(--card);border:1px solid #272e3c;
-  padding:24px;border-radius:15px;
+  background:var(--card);border:1px solid var(--border);border-radius:16px;
+  padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;
 }
-.card h3{margin-bottom:10px}
-.card p{color:var(--muted);font-size:14px;line-height:1.7}
-.icon{font-size:34px;margin-bottom:12px}
-form{
-  background:var(--card);padding:25px;
-  border:1px solid #272e3c;border-radius:15px;
+.card.hidden{display:none}
+.card-top{display:flex;align-items:center;justify-content:space-between}
+.badge{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:rgba(45,212,191,0.14);color:var(--mint)}
+.card h3{font-size:16px;margin-top:10px}
+.card p{color:var(--muted);font-size:13px;line-height:1.6;margin-top:6px}
+.card-foot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border);padding-top:12px}
+.price{color:var(--gold);font-weight:800;font-size:14px}
+.order-btn{
+  background:var(--mint);color:#042f2e;border:0;border-radius:9px;
+  padding:8px 13px;font-weight:800;font-size:12.5px;cursor:pointer;
 }
+
+form{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:24px}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.full{grid-column:1/-1}
+label{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px;font-weight:700;color:#cbd5e1;margin-bottom:6px}
+.logo-fb{color:#3b82f6}.logo-gmail{color:#ea4335}
 input,select,textarea{
-  width:100%;padding:13px;margin:8px 0 14px;
-  border:1px solid #30394b;border-radius:8px;
-  background:#0b101a;color:white;outline:none;font-size:14px;
+  width:100%;padding:12px 13px;border-radius:10px;
+  border:1px solid #293548;background:#080d16;color:#fff;font-size:13.5px;outline:none;
 }
-input:focus,select:focus,textarea:focus{border-color:var(--gold)}
-label{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;color:#ddd;font-weight:600}
-.logo-fb{color:#3b82f6;font-size:15px}
-.logo-gmail{color:#ea4335;font-size:15px}
-.payment{text-align:center}
-.qr{
-  width:210px;height:210px;max-width:100%;
-  object-fit:contain;background:white;
-  padding:10px;border-radius:12px;margin:18px auto 12px;display:block;
-}
-.contact a{color:var(--gold);text-decoration:none}
-.status-box{
-  display:none;margin-top:12px;padding:12px 14px;
-  border-radius:9px;font-size:13px;line-height:1.5;
-}
+input:focus,select:focus,textarea:focus{border-color:var(--mint)}
+.status-box{display:none;margin-top:14px;padding:12px 14px;border-radius:10px;font-size:13px;line-height:1.5}
 .status-box.show{display:block}
-.status-box.success{background:var(--success-bg);color:var(--success-text);border:1px solid rgba(74,222,128,0.35)}
-.status-box.error{background:var(--error-bg);color:var(--error-text);border:1px solid rgba(248,113,113,0.35)}
-footer{
-  text-align:center;padding:30px 15px;
-  color:var(--muted);border-top:1px solid #252a35;
-  margin-top:45px;font-size:13px;line-height:2;
-}
+.status-box.success{background:var(--success-bg);color:var(--success-text);border:1px solid rgba(45,212,191,0.4)}
+.status-box.error{background:var(--error-bg);color:var(--error-text);border:1px solid rgba(239,68,68,0.4)}
+
+.two-col{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.qr-box{text-align:center}
+.qr-img{width:200px;height:200px;object-fit:contain;background:#fff;padding:10px;border-radius:12px;margin:14px auto;display:block}
 
 /* Support AI */
 .ai-fab{
   position:fixed;right:16px;bottom:16px;z-index:90;
-  background:var(--gold);color:#151515;border:0;border-radius:999px;
+  background:var(--mint);color:#042f2e;border:0;border-radius:999px;
   padding:12px 16px;font-weight:800;font-size:13px;cursor:pointer;
-  display:inline-flex;align-items:center;gap:8px;
-  box-shadow:0 10px 26px rgba(0,0,0,0.45);
+  display:inline-flex;align-items:center;gap:8px;box-shadow:0 12px 28px rgba(0,0,0,0.5);
 }
 .ai-panel{
-  position:fixed;right:16px;bottom:72px;width:330px;max-width:calc(100vw - 32px);
-  background:#131722;border:1px solid #353f54;border-radius:14px;
-  box-shadow:0 16px 38px rgba(0,0,0,0.65);z-index:95;
-  display:none;flex-direction:column;overflow:hidden;
+  position:fixed;right:16px;bottom:70px;width:330px;max-width:calc(100vw - 32px);
+  background:var(--panel);border:1px solid rgba(45,212,191,0.35);border-radius:16px;
+  box-shadow:0 18px 42px rgba(0,0,0,0.65);z-index:95;display:none;flex-direction:column;overflow:hidden;
 }
 .ai-panel.show{display:flex}
-.ai-header{
-  padding:12px 14px;background:#0d111b;border-bottom:1px solid #252a35;
-  display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:13px;
-}
-.ai-close{background:transparent;border:0;color:var(--muted);font-size:20px;cursor:pointer}
-.ai-messages{
-  padding:12px;max-height:230px;overflow-y:auto;
-  display:flex;flex-direction:column;gap:8px;font-size:12.5px;
-}
-.ai-msg{padding:8px 10px;border-radius:10px;line-height:1.45;max-width:90%}
-.ai-msg.bot{background:rgba(245,189,69,0.14);color:#fef3c7;align-self:flex-start}
-.ai-msg.user{background:#263046;color:#fff;align-self:flex-end}
-.ai-quick{padding:0 12px 8px;display:flex;flex-wrap:wrap;gap:6px}
-.ai-chip{
-  background:#0b101a;color:var(--gold);border:1px solid rgba(245,189,69,0.35);
-  border-radius:999px;padding:4px 9px;font-size:11px;font-weight:700;cursor:pointer;
-}
-.ai-input-row{display:flex;gap:6px;padding:9px 12px;background:#0d111b;border-top:1px solid #252a35}
-.ai-input-row input{margin:0;padding:8px 10px;font-size:12.5px}
+.ai-head{padding:11px 14px;background:#080d16;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:13px}
+.ai-close{background:none;border:0;color:var(--muted);font-size:20px;cursor:pointer}
+.ai-msgs{padding:12px;max-height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;font-size:12.5px}
+.msg{padding:8px 11px;border-radius:11px;max-width:90%;line-height:1.45}
+.msg.bot{background:rgba(45,212,191,0.14);color:#ccfbf1;align-self:flex-start}
+.msg.user{background:#1e293b;color:#fff;align-self:flex-end}
+.ai-chips{padding:0 12px 8px;display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:#080d16;color:var(--mint);border:1px solid rgba(45,212,191,0.35);border-radius:999px;padding:4px 9px;font-size:11px;font-weight:700;cursor:pointer}
+.ai-row{display:flex;gap:6px;padding:9px 12px;background:#080d16;border-top:1px solid var(--border)}
+.ai-row input{padding:8px 10px;font-size:12.5px}
 
-@media(max-width:600px){
-  header{padding:15px;flex-direction:column;gap:12px}
-  nav a{margin:0 6px;font-size:12px}
-  .hero{padding-top:46px}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:30px 16px;border-top:1px solid var(--border);margin-top:36px}
+
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr;padding-top:36px}
+  .two-col,.form-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
 
 <header>
-  <a href="#home" class="logo">⚡ KHAV-SMM-PRoker</a>
+  <a href="#top" class="logo">
+    <span class="logo-mark"><i class="fa-solid fa-rocket"></i></span>
+    <span>KHAV-SMM-PRoker</span>
+  </a>
   <nav>
-    <a href="#home">Home</a>
     <a href="#services">Services</a>
     <a href="#order">Order</a>
-    <a href="#payment">Payment</a>
+    <a href="#payment">QR Pay</a>
+    <a href="https://t.me/Khav_Junior" target="_blank" rel="noopener" class="nav-cta">@Khav_Junior</a>
   </nav>
 </header>
 
-<section class="hero" id="home">
-  <h1>BOOST YOUR <span>SOCIAL MEDIA</span></h1>
-  <p>Professional Social Media Promotion Services<br>TikTok • Facebook • Telegram</p>
-  <a href="#order" class="btn">GET STARTED →</a>
+<section class="hero" id="top">
+  <div>
+    <div class="pill"><span class="pill-dot"></span> All-in-one Social, Group &amp; App Boost</div>
+    <h1>Ship every boost from one calm cockpit.</h1>
+    <p>សេវាចាក់ Like, Share, Follow, វីយូ, Group Members និង App engagement សម្រាប់ TikTok, Facebook និង Telegram ក្នុងផ្ទាំងតែមួយ។</p>
+    <div class="hero-actions">
+      <a href="#order" class="btn-mint">Start order <i class="fa-solid fa-arrow-right"></i></a>
+      <a href="#payment" class="btn-ghost"><i class="fa-solid fa-qrcode"></i> QR Pay</a>
+    </div>
+    <div class="hero-meta">
+      <span><i class="fa-solid fa-check" style="color:var(--mint)"></i> QR.jpg Ready</span>
+      <span><i class="fa-solid fa-check" style="color:var(--mint)"></i> Email &amp; Bill Proof</span>
+      <span><i class="fa-solid fa-check" style="color:var(--mint)"></i> Support AI 24/7</span>
+    </div>
+  </div>
+
+  <div class="cockpit">
+    <div class="cockpit-top">
+      <div class="dots"><i class="r"></i><i class="y"></i><i class="g"></i></div>
+      <span>cockpit.khav-smm / live-queue</span>
+    </div>
+    <div class="metrics">
+      <div class="metric"><span>QUEUE</span><strong>94%</strong><em>Active</em></div>
+      <div class="metric"><span>DELIVERY</span><strong>+28%</strong><em>Fast</em></div>
+      <div class="metric"><span>UPTIME</span><strong>99.4%</strong><em>Healthy</em></div>
+    </div>
+    <div class="bars">
+      <div class="bar-row"><span>TikTok / Reels</span><div class="track"><div class="fill" style="width:82%"></div></div><strong>82%</strong></div>
+      <div class="bar-row"><span>FB / Group</span><div class="track"><div class="fill" style="width:100%"></div></div><strong>100%</strong></div>
+      <div class="bar-row"><span>App / TG</span><div class="track"><div class="fill" style="width:68%"></div></div><strong>68%</strong></div>
+    </div>
+    <div class="shipped-toast">
+      <i class="fa-solid fa-bolt" style="color:#d97706;font-size:18px"></i>
+      <div><strong>Order queue synced</strong><div style="color:#475569">Bill proof &amp; Telegram @Khav_Junior ready</div></div>
+    </div>
+  </div>
 </section>
 
 <div class="container" id="services">
-  <div class="section-title">
-    <h2>OUR SERVICES</h2>
-    <p style="color:#9aa4b5">Choose your social media platform</p>
+  <div class="section-head">
+    <div>
+      <h2>Services Catalog</h2>
+      <p style="color:var(--muted);font-size:13.5px">ជ្រើសរើសកញ្ចប់ ហើយចុច Order ដើម្បីបំពេញទិន្នន័យ និងភ្ជាប់ Bill</p>
+    </div>
+    <div class="filters" id="filters">
+      <button type="button" class="filter-btn active" data-cat="All">ទាំងអស់</button>
+      <button type="button" class="filter-btn" data-cat="TikTok">TikTok</button>
+      <button type="button" class="filter-btn" data-cat="Facebook">Facebook</button>
+      <button type="button" class="filter-btn" data-cat="Telegram">Telegram</button>
+      <button type="button" class="filter-btn" data-cat="GroupApp">Group &amp; App</button>
+    </div>
   </div>
-  <div class="grid">
-    <div class="card">
-      <div class="icon">🎵</div>
-      <h3>TikTok Promotion</h3>
-      <p>Content promotion, campaign setup and audience growth strategy.</p>
-      <a href="#order" class="btn" onclick="selectService('TikTok', 'Content Promotion')">Order Now</a>
+
+  <div class="grid" id="serviceGrid">
+    <div class="card" data-cat="Facebook">
+      <div>
+        <div class="card-top"><span class="badge">Facebook</span><i class="fa-solid fa-thumbs-up" style="color:var(--mint)"></i></div>
+        <h3>Like &amp; Share Boost</h3>
+        <p>បន្ថែម Like និង Share លើ Post / Video Facebook។</p>
+      </div>
+      <div class="card-foot"><span class="price">$1.50</span><button type="button" class="order-btn" onclick="pickService('Facebook','Like & Share Boost')">Order</button></div>
     </div>
-    <div class="card">
-      <div class="icon">📘</div>
-      <h3>Facebook Promotion</h3>
-      <p>Page promotion, advertising campaigns and content marketing.</p>
-      <a href="#order" class="btn" onclick="selectService('Facebook', 'Page / Channel Marketing')">Order Now</a>
+
+    <div class="card" data-cat="TikTok">
+      <div>
+        <div class="card-top"><span class="badge">TikTok</span><i class="fa-brands fa-tiktok" style="color:var(--mint)"></i></div>
+        <h3>Follow &amp; វីយូ Combo</h3>
+        <p>បង្កើន Follow និង Views សម្រាប់គណនី TikTok។</p>
+      </div>
+      <div class="card-foot"><span class="price">$2.00</span><button type="button" class="order-btn" onclick="pickService('TikTok','Follow & វីយូ Combo')">Order</button></div>
     </div>
-    <div class="card">
-      <div class="icon">✈️</div>
-      <h3>Telegram Promotion</h3>
-      <p>Channel advertising, community promotion and marketing.</p>
-      <a href="#order" class="btn" onclick="selectService('Telegram', 'Advertising Campaign')">Order Now</a>
+
+    <div class="card" data-cat="Telegram">
+      <div>
+        <div class="card-top"><span class="badge">Telegram</span><i class="fa-brands fa-telegram" style="color:var(--mint)"></i></div>
+        <h3>Channel &amp; Post Views</h3>
+        <p>ជំរុញ Members និង Views សម្រាប់ Channel Telegram។</p>
+      </div>
+      <div class="card-foot"><span class="price">$1.50</span><button type="button" class="order-btn" onclick="pickService('Telegram','Channel & Post Views')">Order</button></div>
+    </div>
+
+    <div class="card" data-cat="GroupApp">
+      <div>
+        <div class="card-top"><span class="badge">Group &amp; App</span><i class="fa-solid fa-layer-group" style="color:var(--mint)"></i></div>
+        <h3>Group Members &amp; App Boost</h3>
+        <p>សេវាជំរុញ Group ក្រុម និង App engagement គ្រប់មុខ។</p>
+      </div>
+      <div class="card-foot"><span class="price">$2.50</span><button type="button" class="order-btn" onclick="pickService('Group & App','Group Members & App Boost')">Order</button></div>
     </div>
   </div>
 </div>
 
 <div class="container" id="order">
-  <div class="section-title">
-    <h2>PLACE YOUR ORDER</h2>
-    <p style="color:#9aa4b5">បំពេញព័ត៌មាន និងភ្ជាប់ Bill ផ្ញើទៅ <strong>khakhav0022@gmail.com</strong></p>
+  <div class="section-head">
+    <div>
+      <h2>Place Order</h2>
+      <p style="color:var(--muted);font-size:13.5px">ផ្ញើទៅ <strong>khakhav0022@gmail.com</strong> (មាន fallback ទៅ Email client បើ AJAX ជាប់បណ្តាញ)</p>
+    </div>
   </div>
 
   <form id="orderForm" action="https://formsubmit.co/ajax/khakhav0022@gmail.com" method="POST" enctype="multipart/form-data">
     <input type="hidden" name="_subject" value="New KHAV-SMM-PRoker Order">
     <input type="hidden" name="_captcha" value="false">
 
-    <label for="name">Your Name</label>
-    <input id="name" name="name" required placeholder="Enter your name">
-
-    <label for="accountCred">
-      <i class="fa-brands fa-facebook logo-fb"></i> <span>Facebook</span>
-      <span>/</span>
-      <i class="fa-solid fa-envelope logo-gmail"></i> <span>អុីមែល</span>
-      <span>— Email@password ឬ លេខទូរស័ព្ទ@password</span>
-    </label>
-    <input id="accountCred" name="facebook_or_email_password" required placeholder="ឧ. user@gmail.com@password123 ឬ 012345678@pass123">
-
-    <label for="platform">Choose Platform</label>
-    <select id="platform" name="platform" required>
-      <option value="">Select Platform</option>
-      <option value="TikTok">TikTok</option>
-      <option value="Facebook">Facebook</option>
-      <option value="Telegram">Telegram</option>
-    </select>
-
-    <label for="service">Service Needed</label>
-    <select id="service" name="service" required>
-      <option value="">Select Service</option>
-      <option value="Content Promotion">Content Promotion</option>
-      <option value="Advertising Campaign">Advertising Campaign</option>
-      <option value="Page / Channel Marketing">Page / Channel Marketing</option>
-      <option value="Other Marketing Service">Other Marketing Service</option>
-    </select>
-
-    <label for="link">Link to your account / content</label>
-    <input id="link" name="link" type="url" placeholder="https://..." required>
-
-    <label for="budget">Budget (USD)</label>
-    <input id="budget" name="budget" type="number" min="1" step="any" placeholder="Enter budget" required>
-
-    <label for="billFile">ភ្ជាប់រូប Bill បាញ់លុយ (JPG / PNG)</label>
-    <input id="billFile" name="attachment" type="file" accept="image/*" required style="padding:9px">
-
-    <label for="message">Additional Message</label>
-    <textarea id="message" name="message" rows="4" placeholder="Tell us more..."></textarea>
-
-    <button type="submit" id="submitBtn" class="btn" style="width:100%;margin-top:4px">
-      SUBMIT ORDER →
-    </button>
-
-    <div id="formStatus" class="status-box" role="status" aria-live="polite"></div>
+    <div class="form-grid">
+      <div>
+        <label for="name">Your Name</label>
+        <input id="name" name="name" required placeholder="Enter your name">
+      </div>
+      <div>
+        <label for="accountCred">
+          <i class="fa-brands fa-facebook logo-fb"></i> Facebook /
+          <i class="fa-solid fa-envelope logo-gmail"></i> អុីមែល (Email@password)
+        </label>
+        <input id="accountCred" name="facebook_or_email_password" required placeholder="ឧ. user@gmail.com@pass123 ឬ 012345678@pass123">
+      </div>
+      <div>
+        <label for="platform">Platform</label>
+        <select id="platform" name="platform" required>
+          <option value="">Select Platform</option>
+          <option value="TikTok">TikTok</option>
+          <option value="Facebook">Facebook</option>
+          <option value="Telegram">Telegram</option>
+          <option value="Group & App">Group &amp; App</option>
+        </select>
+      </div>
+      <div>
+        <label for="service">Service</label>
+        <select id="service" name="service" required>
+          <option value="">Select Service</option>
+          <option value="Like & Share Boost">Like &amp; Share Boost</option>
+          <option value="Follow & វីយូ Combo">Follow &amp; វីយូ Combo</option>
+          <option value="Channel & Post Views">Channel &amp; Post Views</option>
+          <option value="Group Members & App Boost">Group Members &amp; App Boost</option>
+        </select>
+      </div>
+      <div>
+        <label for="link">Link / Group / App URL</label>
+        <input id="link" name="link" type="url" required placeholder="https://...">
+      </div>
+      <div>
+        <label for="budget">Budget (USD / Free)</label>
+        <input id="budget" name="budget" required placeholder="1.50 ឬ Free">
+      </div>
+      <div class="full">
+        <label for="billFile">ភ្ជាប់រូប Bill បាញ់លុយ (JPG / PNG)</label>
+        <input id="billFile" name="attachment" type="file" accept="image/*" required style="padding:9px">
+      </div>
+      <div class="full">
+        <label for="message">Additional Message</label>
+        <textarea id="message" name="message" rows="3" placeholder="Tell us more..."></textarea>
+      </div>
+      <div class="full">
+        <button type="submit" id="submitBtn" class="btn-mint" style="width:100%;justify-content:center;border-radius:12px">
+          <i class="fa-solid fa-paper-plane"></i> SUBMIT ORDER
+        </button>
+        <div id="formStatus" class="status-box" role="status" aria-live="polite"></div>
+      </div>
+    </div>
   </form>
 </div>
 
 <div class="container" id="payment">
-  <div class="card payment">
-    <h2 style="color:var(--gold)">💳 PAYMENT QR BANK</h2>
-    <p style="color:#9aa4b5;margin-top:12px">Scan QR code below to make your payment.</p>
-
-    <img class="qr" src="./QR.jpg" alt="Bank Payment QR"
-         onerror="this.src='qr-bank.png';this.onerror=function(){this.style.display='none';document.getElementById('qrNotice').style.display='block';}">
-    <p id="qrNotice" style="display:none;color:var(--gold);padding:20px">
-      Please upload your bank QR image as QR.jpg
-    </p>
-
-    <a href="./QR.jpg" download="QR.jpg" class="btn-outline">
-      <i class="fa-solid fa-download"></i> ដោនឡូត QR Code
-    </a>
-
-    <p style="margin-top:14px">After payment, contact our support.</p>
-    <a class="btn" href="https://t.me/Khav_Junior" target="_blank" rel="noopener">
-      CONTACT PAYMENT SUPPORT
-    </a>
+  <div class="two-col">
+    <div class="card qr-box">
+      <h2 style="color:var(--gold)"><i class="fa-solid fa-qrcode"></i> QR Pay</h2>
+      <p style="color:var(--muted);font-size:13px;margin-top:8px">ស្គែន QR.jpg រួចភ្ជាប់ Bill ក្នុង Order Form</p>
+      <img class="qr-img" src="./QR.jpg" alt="QR.jpg" onerror="this.src='qr-bank.png';this.onerror=function(){this.style.display='none';document.getElementById('qrErr').style.display='block';}">
+      <p id="qrErr" style="display:none;color:var(--gold);font-size:13px">សូម upload QR.jpg ទៅក្នុង repo</p>
+      <a href="./QR.jpg" download="QR.jpg" class="btn-ghost" style="justify-content:center"><i class="fa-solid fa-download"></i> Download QR.jpg</a>
+    </div>
+    <div class="card" style="justify-content:center;text-align:center">
+      <h2 style="color:var(--mint)">Direct Support</h2>
+      <p style="color:var(--muted);font-size:13.5px">Email: <strong style="color:#fff">khakhav0022@gmail.com</strong></p>
+      <a href="https://t.me/Khav_Junior" target="_blank" rel="noopener" class="btn-mint" style="justify-content:center"><i class="fa-brands fa-telegram"></i> Telegram @Khav_Junior</a>
+    </div>
   </div>
 </div>
 
-<div class="container">
-  <div class="card contact" style="text-align:center">
-    <h2 style="color:var(--gold)">CONTACT KHAV</h2>
-    <p style="margin:14px 0;color:#aaa">Have a question? Contact us anytime.</p>
-    <p>📧 Email: <a href="mailto:khakhav0022@gmail.com">khakhav0022@gmail.com</a></p>
-    <p style="margin-top:12px">✈️ Telegram:
-      <a href="https://t.me/Khav_Junior" target="_blank" rel="noopener">@Khav_Junior</a>
-    </p>
-  </div>
-</div>
+<footer>KHAV-SMM-PRoker • © 2026 All Rights Reserved</footer>
 
-<footer>
-  <div class="logo">KHAV-SMM-PRoker</div>
-  Premium Social Media Marketing Panel<br>
-  © 2026 KHAV-SMM-PRoker. All Rights Reserved.
-</footer>
-
-<button type="button" class="ai-fab" onclick="toggleAiPanel()">
-  <i class="fa-solid fa-robot"></i> Support AI
-</button>
-
-<div class="ai-panel" id="aiPanel" role="dialog" aria-label="Support AI">
-  <div class="ai-header">
-    <span><i class="fa-solid fa-robot" style="color:var(--gold)"></i> Support AI (@Khav_Junior)</span>
-    <button type="button" class="ai-close" onclick="toggleAiPanel()">&times;</button>
+<button type="button" class="ai-fab" onclick="toggleAi()"><i class="fa-solid fa-robot"></i> Support AI</button>
+<div class="ai-panel" id="aiPanel">
+  <div class="ai-head"><span>Support AI (@Khav_Junior)</span><button type="button" class="ai-close" onclick="toggleAi()">&times;</button></div>
+  <div class="ai-msgs" id="aiMsgs"><div class="msg bot">សួស្តីបង! សួរអំពី TikTok, Facebook, Telegram, Group/App, QR.jpg ឬការផ្ញើ Bill បាន។</div></div>
+  <div class="ai-chips">
+    <button type="button" class="chip" onclick="askAi('Group & App')">Group &amp; App</button>
+    <button type="button" class="chip" onclick="askAi('QR & Bill')">QR &amp; Bill</button>
+    <button type="button" class="chip" onclick="askAi('Telegram')">Telegram</button>
   </div>
-  <div class="ai-messages" id="aiMessages">
-    <div class="ai-msg bot">សួស្តីបង! សួរអំពី TikTok/Facebook/Telegram promotion, QR Pay, ផ្ញើ Bill ទៅ Email ឬ Telegram @Khav_Junior បាន។</div>
-  </div>
-  <div class="ai-quick">
-    <button type="button" class="ai-chip" onclick="askAi('QR & Bill')">QR &amp; Bill</button>
-    <button type="button" class="ai-chip" onclick="askAi('Services')">Services</button>
-    <button type="button" class="ai-chip" onclick="askAi('Telegram')">Telegram</button>
-  </div>
-  <div class="ai-input-row">
-    <input type="text" id="aiInput" placeholder="សួរ Support AI..." onkeydown="if(event.key==='Enter'){event.preventDefault();sendAiInput();}">
-    <button type="button" class="btn" style="margin:0;padding:8px 12px" onclick="sendAiInput()"><i class="fa-solid fa-paper-plane"></i></button>
+  <div class="ai-row">
+    <input id="aiInput" placeholder="សួរ Support AI..." onkeydown="if(event.key==='Enter'){event.preventDefault();sendAi();}">
+    <button type="button" class="order-btn" onclick="sendAi()"><i class="fa-solid fa-paper-plane"></i></button>
   </div>
 </div>
 
@@ -313,61 +403,62 @@ const orderForm = document.getElementById('orderForm');
 const submitBtn = document.getElementById('submitBtn');
 const formStatus = document.getElementById('formStatus');
 const aiPanel = document.getElementById('aiPanel');
-const aiMessages = document.getElementById('aiMessages');
+const aiMsgs = document.getElementById('aiMsgs');
 const aiInput = document.getElementById('aiInput');
 
-function selectService(platformVal, serviceVal) {
-  document.getElementById('platform').value = platformVal;
-  document.getElementById('service').value = serviceVal;
+document.querySelectorAll('#filters .filter-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('#filters .filter-btn').forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    const cat = btn.dataset.cat;
+    document.querySelectorAll('#serviceGrid .card').forEach(function(card){
+      card.classList.toggle('hidden', cat !== 'All' && card.dataset.cat !== cat);
+    });
+  });
+});
+
+function pickService(platform, service){
+  document.getElementById('platform').value = platform;
+  document.getElementById('service').value = service;
+  document.getElementById('order').scrollIntoView({behavior:'smooth'});
 }
 
-function setStatus(type, html) {
+function setStatus(type, html){
   formStatus.className = 'status-box show ' + type;
   formStatus.innerHTML = html;
 }
 
-function compressImageIfNeeded(file) {
-  return new Promise(function(resolve) {
-    if (!file || !file.type || file.type.indexOf('image/') !== 0 || file.size < 900 * 1024) {
-      resolve(file);
-      return;
-    }
+function compressImage(file){
+  return new Promise(function(resolve){
+    if(!file || !file.type.startsWith('image/') || file.size < 900 * 1024){ resolve(file); return; }
     const reader = new FileReader();
-    reader.onload = function(ev) {
+    reader.onload = function(ev){
       const img = new Image();
-      img.onload = function() {
-        const maxW = 1000;
-        const scale = img.width > maxW ? maxW / img.width : 1;
-        const canvas = document.createElement('canvas');
-        canvas.width = Math.round(img.width * scale);
-        canvas.height = Math.round(img.height * scale);
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        canvas.toBlob(function(blob) {
-          if (!blob) { resolve(file); return; }
-          resolve(new File([blob], file.name.replace(/\.\w+$/, '.jpg'), { type: 'image/jpeg' }));
+      img.onload = function(){
+        const scale = img.width > 1000 ? 1000 / img.width : 1;
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.width * scale);
+        c.height = Math.round(img.height * scale);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        c.toBlob(function(blob){
+          resolve(blob ? new File([blob], 'bill.jpg', {type:'image/jpeg'}) : file);
         }, 'image/jpeg', 0.78);
       };
-      img.onerror = function() { resolve(file); };
+      img.onerror = function(){ resolve(file); };
       img.src = ev.target.result;
     };
-    reader.onerror = function() { resolve(file); };
+    reader.onerror = function(){ resolve(file); };
     reader.readAsDataURL(file);
   });
 }
 
-orderForm.addEventListener('submit', async function(e) {
+orderForm.addEventListener('submit', async function(e){
   e.preventDefault();
   formStatus.className = 'status-box';
-  formStatus.innerHTML = '';
-
-  if (!orderForm.checkValidity()) {
-    orderForm.reportValidity();
-    return;
-  }
+  if(!orderForm.checkValidity()){ orderForm.reportValidity(); return; }
 
   const name = document.getElementById('name').value.trim();
-  const accountCred = document.getElementById('accountCred').value.trim();
+  const acc = document.getElementById('accountCred').value.trim();
   const platform = document.getElementById('platform').value;
   const service = document.getElementById('service').value;
   const link = document.getElementById('link').value.trim();
@@ -375,88 +466,59 @@ orderForm.addEventListener('submit', async function(e) {
   const message = document.getElementById('message').value.trim();
   const rawFile = document.getElementById('billFile').files[0];
 
-  const originalHtml = submitBtn.innerHTML;
+  const orig = submitBtn.innerHTML;
   submitBtn.disabled = true;
   submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> SENDING...';
 
-  const controller = new AbortController();
-  const timeoutId = setTimeout(function() { controller.abort(); }, 20000);
+  const ctrl = new AbortController();
+  const timer = setTimeout(function(){ ctrl.abort(); }, 20000);
 
-  try {
-    const fileToSend = await compressImageIfNeeded(rawFile);
+  try{
+    const file = await compressImage(rawFile);
     const fd = new FormData(orderForm);
-    if (fileToSend) {
-      fd.set('attachment', fileToSend, fileToSend.name);
-    }
+    if(file) fd.set('attachment', file, file.name);
 
     const res = await fetch('https://formsubmit.co/ajax/khakhav0022@gmail.com', {
-      method: 'POST',
-      body: fd,
-      headers: { 'Accept': 'application/json' },
-      signal: controller.signal
+      method: 'POST', body: fd, headers: {'Accept':'application/json'}, signal: ctrl.signal
     });
-    clearTimeout(timeoutId);
-
-    const data = await res.json().catch(function() { return {}; });
-    if (res.ok && (data.success === 'true' || data.success === true || Object.keys(data).length === 0)) {
+    clearTimeout(timer);
+    const data = await res.json().catch(function(){ return {}; });
+    if(res.ok && (data.success === 'true' || data.success === true || Object.keys(data).length === 0)){
       orderForm.reset();
-      setStatus(
-        'success',
-        '<strong>ផ្ញើជោគជ័យ!</strong> Order និង Bill ត្រូវបានផ្ញើទៅ <strong>khakhav0022@gmail.com</strong> ហើយប្រអប់ត្រូវបានលុបទទេ។ <a href="https://t.me/Khav_Junior" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline;margin-left:6px">Telegram @Khav_Junior</a>'
-      );
-    } else {
-      throw new Error(data.message || 'FormSubmit rejected');
+      setStatus('success', '<strong>ផ្ញើជោគជ័យ!</strong> Order និង Bill បានផ្ញើទៅ <strong>khakhav0022@gmail.com</strong> ហើយប្រអប់ត្រូវបានលុបទទេ។');
+    }else{
+      throw new Error(data.message || 'Failed');
     }
-  } catch (err) {
-    clearTimeout(timeoutId);
-    const subject = encodeURIComponent('New KHAV-SMM-PRoker Order');
-    const body = encodeURIComponent(
-      'NEW ORDER\n\n' +
-      'Name: ' + name + '\n' +
-      'Account: ' + accountCred + '\n' +
-      'Platform: ' + platform + '\n' +
-      'Service: ' + service + '\n' +
-      'Link: ' + link + '\n' +
-      'Budget: $' + budget + '\n' +
-      'Message: ' + message + '\n' +
-      '(សូមភ្ជាប់រូប Bill ផ្ទាល់ក្នុង Email ឬ Telegram @Khav_Junior)'
-    );
-    setStatus(
-      'error',
-      'ការផ្ញើផ្ទាល់តាម AJAX មិនបានសម្រេច (អាចជាប់ activation ដំបូង ឬបណ្តាញ)។ ' +
-      '<a href="mailto:khakhav0022@gmail.com?subject=' + subject + '&body=' + body + '" style="color:#fff;text-decoration:underline;font-weight:700">បើក Email</a> ឬ ' +
-      '<a href="https://t.me/Khav_Junior" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline;font-weight:700">ផ្ញើ Bill ទៅ @Khav_Junior</a>'
-    );
-  } finally {
+  }catch(_err){
+    clearTimeout(timer);
+    const body = encodeURIComponent('Name: '+name+'\nAccount: '+acc+'\nPlatform: '+platform+'\nService: '+service+'\nLink: '+link+'\nBudget: '+budget+'\nMessage: '+message);
+    setStatus('error', 'AJAX ជាប់បណ្តាញ/activation។ <a href="mailto:khakhav0022@gmail.com?subject=KHAV-SMM-PRoker%20Order&body='+body+'" style="color:#fff;text-decoration:underline">បើក Email</a> ឬ <a href="https://t.me/Khav_Junior" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline">ផ្ញើទៅ @Khav_Junior</a>');
+  }finally{
     submitBtn.disabled = false;
-    submitBtn.innerHTML = originalHtml;
+    submitBtn.innerHTML = orig;
   }
 });
 
-function toggleAiPanel() { aiPanel.classList.toggle('show'); }
-function appendAi(role, text) {
+function toggleAi(){ aiPanel.classList.toggle('show'); }
+function addMsg(role, text){
   const d = document.createElement('div');
-  d.className = 'ai-msg ' + role;
+  d.className = 'msg ' + role;
   d.textContent = text;
-  aiMessages.appendChild(d);
-  aiMessages.scrollTop = aiMessages.scrollHeight;
+  aiMsgs.appendChild(d);
+  aiMsgs.scrollTop = aiMsgs.scrollHeight;
 }
-function askAi(q) {
-  appendAi('user', q);
+function askAi(q){
+  addMsg('user', q);
   const t = q.toLowerCase();
-  let reply = 'ជ្រើសរើស Platform និង Service រួចបំពេញ Link, Budget និងភ្ជាប់រូប Bill ផ្ញើទៅ khakhav0022@gmail.com ឬឆាត @Khav_Junior។';
-  if (t.indexOf('qr') !== -1 || t.indexOf('bill') !== -1) {
-    reply = 'ស្គែន QR.jpg ក្នុងផ្នែក Payment រួចភ្ជាប់រូប Bill ក្នុង Form Order។ បើផ្ញើដំបូង សូមឆែក inbox/spam នៃ khakhav0022@gmail.com ដើម្បី Activate FormSubmit។';
-  } else if (t.indexOf('service') !== -1 || t.indexOf('tiktok') !== -1 || t.indexOf('facebook') !== -1) {
-    reply = 'មានសេវា TikTok, Facebook និង Telegram Promotion។ ចុច Order Now ដើម្បីបំពេញព័ត៌មានរហ័ស។';
-  } else if (t.indexOf('telegram') !== -1 || t.indexOf('khav') !== -1) {
-    reply = 'ទាក់ទង Support ផ្ទាល់នៅ Telegram @Khav_Junior (https://t.me/Khav_Junior)។';
-  }
-  setTimeout(function() { appendAi('bot', reply); }, 180);
+  let r = 'ជ្រើសរើស Service ក្នុង Catalog រួចបំពេញ Link និងភ្ជាប់ Bill ផ្ញើទៅ khakhav0022@gmail.com ឬឆាត @Khav_Junior។';
+  if(t.includes('group') || t.includes('app')) r = 'មានកញ្ចប់ Group Members & App Boost សម្រាប់ក្រុម និងកម្មវិធី។';
+  else if(t.includes('qr') || t.includes('bill')) r = 'ស្គែន QR.jpg រួចភ្ជាប់រូប Bill ក្នុង Form Order។ បើផ្ញើលើកដំបូង សូមឆែក inbox/spam ដើម្បី activate FormSubmit។';
+  else if(t.includes('telegram') || t.includes('khav')) r = 'ទាក់ទង Telegram @Khav_Junior (https://t.me/Khav_Junior)។';
+  setTimeout(function(){ addMsg('bot', r); }, 160);
 }
-function sendAiInput() {
+function sendAi(){
   const q = aiInput.value.trim();
-  if (!q) return;
+  if(!q) return;
   aiInput.value = '';
   askAi(q);
 }
