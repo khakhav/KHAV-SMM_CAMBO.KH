@@ -3,59 +3,201 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KHAV-SMM-PRoker</title>
+<title>KHAV-SMM-PRoker | Cockpit SMM Panel</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 <style>
 :root{
-  --bg:#060a10;--card:#0e1622;--border:rgba(148,163,184,0.16);
-  --text:#f1f5f9;--muted:#94a3b8;--mint:#2dd4bf;--gold:#f5bd45;
-  --ok-bg:rgba(45,212,191,0.14);--ok-tx:#5eead4;--err-bg:rgba(239,68,68,0.16);--err-tx:#fca5a5;
+  --bg:#060a10;
+  --panel:#0c1420;
+  --card:#111a29;
+  --border:rgba(148,163,184,0.16);
+  --text:#f1f5f9;
+  --muted:#94a3b8;
+  --mint:#2dd4bf;
+  --mint-dark:#0d9488;
+  --gold:#f5bd45;
+  --ok-bg:rgba(45,212,191,0.14);
+  --ok-tx:#5eead4;
+  --err-bg:rgba(239,68,68,0.16);
+  --err-tx:#fca5a5;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"Segoe UI","Noto Sans Khmer",Arial,sans-serif;background:var(--bg);color:var(--text);padding-bottom:84px}
-header{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px 16px;background:rgba(6,10,16,0.92);border-bottom:1px solid var(--border);backdrop-filter:blur(10px)}
-.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:16px}
-.logo-mark{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(45,212,191,0.16);border:1px solid rgba(45,212,191,0.45);color:var(--mint)}
-nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-nav a,nav button{background:none;border:0;color:var(--muted);text-decoration:none;font-size:13px;font-weight:700;cursor:pointer}
-nav a:hover,nav button:hover{color:#fff}
-.nav-cta{background:var(--mint)!important;color:#042f2e!important;padding:7px 14px;border-radius:999px;font-weight:800}
-.wrap{max-width:720px;margin:0 auto;padding:16px}
-.stack{display:flex;flex-direction:column;gap:14px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px}
-.badge{display:inline-block;font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:999px;background:rgba(45,212,191,0.14);color:var(--mint);margin-bottom:10px}
-.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.card h3{font-size:17px;font-weight:800}
-.card p{color:var(--muted);font-size:13.5px;margin-top:6px;line-height:1.55}
-.card-icon{color:var(--mint);font-size:18px;padding-top:2px}
-.card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:16px}
-.price{color:var(--gold);font-weight:800;font-size:15px}
-.order-btn{background:var(--mint);color:#042f2e;border:0;border-radius:10px;padding:9px 18px;font-weight:800;font-size:13.5px;cursor:pointer}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Segoe UI","Noto Sans Khmer",Arial,sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(circle at 80% 18%, rgba(45,212,191,0.14), transparent 42%),
+    linear-gradient(rgba(148,163,184,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148,163,184,0.04) 1px, transparent 1px),
+    var(--bg);
+  background-size:auto, 42px 42px, 42px 42px, auto;
+  padding-bottom:84px;
+}
 
-/* Modal */
-.modal{position:fixed;inset:0;background:rgba(2,6,15,0.86);display:none;align-items:center;justify-content:center;padding:12px;z-index:120;overflow-y:auto;backdrop-filter:blur(6px)}
+/* Header */
+header{
+  position:sticky;top:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;
+  padding:14px 6%;
+  background:rgba(6,10,16,0.9);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:17px}
+.logo-mark{
+  width:28px;height:28px;border-radius:8px;
+  display:grid;place-items:center;
+  background:rgba(45,212,191,0.16);border:1px solid rgba(45,212,191,0.45);color:var(--mint);
+}
+nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+nav a,nav button{background:none;border:0;color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;cursor:pointer}
+nav a:hover,nav button:hover{color:#fff}
+.nav-cta{background:var(--mint)!important;color:#042f2e!important;padding:8px 15px;border-radius:999px;font-weight:800!important}
+
+/* Hero (Launchpad Cockpit style) */
+.hero{
+  max-width:1160px;margin:0 auto;padding:54px 20px 38px;
+  display:grid;grid-template-columns:1.1fr 0.9fr;gap:34px;align-items:center;
+}
+.pill{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 14px;border-radius:999px;
+  background:rgba(15,23,42,0.9);border:1px solid var(--border);
+  color:#cbd5e1;font-size:12.5px;margin-bottom:18px;
+}
+.pill-dot{width:8px;height:8px;border-radius:50%;background:var(--mint)}
+.hero h1{font-size:clamp(34px,5.2vw,58px);line-height:1.06;font-weight:900;letter-spacing:-0.02em}
+.hero p{color:var(--muted);margin-top:16px;font-size:15px;line-height:1.75;max-width:520px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn-mint{
+  background:var(--mint);color:#042f2e;border:0;border-radius:999px;
+  padding:12px 22px;font-weight:800;font-size:14px;cursor:pointer;text-decoration:none;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+}
+.btn-ghost{
+  background:rgba(15,23,42,0.75);color:#e2e8f0;border:1px solid var(--border);
+  border-radius:999px;padding:12px 20px;font-weight:700;font-size:13.5px;text-decoration:none;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;
+}
+.hero-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:20px;color:var(--muted);font-size:12.5px}
+
+/* Cockpit Window */
+.cockpit{
+  position:relative;
+  background:linear-gradient(180deg,#111a2b,#0b111c);
+  border:1px solid rgba(45,212,191,0.28);
+  border-radius:18px;padding:18px;
+  box-shadow:0 26px 64px rgba(0,0,0,0.58);
+}
+.cockpit-top{
+  display:flex;align-items:center;gap:12px;
+  padding-bottom:13px;border-bottom:1px solid var(--border);
+  font-size:11.5px;color:var(--muted);
+}
+.dots{display:flex;gap:6px}
+.dots i{display:block;width:9px;height:9px;border-radius:50%}
+.dots .r{background:#ef4444}.dots .y{background:#f59e0b}.dots .g{background:#22c55e}
+.url-pill{background:rgba(6,10,16,0.7);border:1px solid var(--border);padding:3px 10px;border-radius:999px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.metric{background:rgba(6,10,16,0.72);border:1px solid var(--border);border-radius:12px;padding:11px}
+.metric span{display:block;font-size:10px;color:var(--muted);letter-spacing:0.04em}
+.metric strong{display:block;font-size:18px;margin-top:4px;color:#fff}
+.metric em{display:inline-block;margin-top:4px;font-style:normal;font-size:10px;padding:2px 7px;border-radius:999px;background:rgba(45,212,191,0.16);color:var(--mint)}
+.bars{display:flex;flex-direction:column;gap:11px}
+.bar-row{display:grid;grid-template-columns:92px 1fr 42px;gap:10px;align-items:center;font-size:12px;color:#cbd5e1}
+.track{height:7px;background:#1e293b;border-radius:999px;overflow:hidden}
+.fill{height:100%;background:linear-gradient(90deg,var(--mint-dark),var(--mint));border-radius:999px}
+.shipped-toast{
+  margin-top:16px;background:#f8fafc;color:#0f172a;border-radius:12px;
+  padding:11px 14px;display:flex;align-items:center;gap:11px;font-size:12px;
+  box-shadow:0 12px 28px rgba(0,0,0,0.35);
+}
+.toast-icon{width:30px;height:30px;border-radius:8px;background:#fef3c7;color:#d97706;display:grid;place-items:center;flex-shrink:0}
+
+/* Services */
+.container{max-width:1160px;margin:0 auto;padding:24px 20px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+.section-head h2{font-size:24px;font-weight:800}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filter-btn{
+  background:var(--card);color:var(--muted);border:1px solid var(--border);
+  padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:700;cursor:pointer;
+}
+.filter-btn.active,.filter-btn:hover{background:var(--mint);color:#042f2e;border-color:var(--mint)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:16px}
+.card{
+  background:var(--card);border:1px solid var(--border);border-radius:16px;
+  padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;
+}
+.card.hidden{display:none}
+.badge{display:inline-block;font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;background:rgba(45,212,191,0.14);color:var(--mint);margin-bottom:8px}
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.card h3{font-size:16.5px;font-weight:800}
+.card p{color:var(--muted);font-size:13px;line-height:1.6;margin-top:6px}
+.card-icon{color:var(--mint);font-size:18px}
+.card-foot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border);padding-top:12px}
+.price{color:var(--gold);font-weight:800;font-size:14.5px}
+.order-btn{
+  background:var(--mint);color:#042f2e;border:0;border-radius:9px;
+  padding:8px 16px;font-weight:800;font-size:13px;cursor:pointer;
+}
+
+/* Modal: Service Name + QR.jpg + Email + Bill + Continue */
+.modal{
+  position:fixed;inset:0;background:rgba(2,6,15,0.86);
+  display:none;align-items:center;justify-content:center;padding:12px;z-index:120;
+  overflow-y:auto;backdrop-filter:blur(6px);
+}
 .modal.show{display:flex}
-.modal-box{width:100%;max-width:440px;background:#0c1420;border:1px solid rgba(45,212,191,0.35);border-radius:18px;padding:18px;position:relative;max-height:92vh;overflow-y:auto}
+.modal-box{
+  width:100%;max-width:440px;background:#0c1420;
+  border:1px solid rgba(45,212,191,0.35);border-radius:18px;
+  padding:18px;position:relative;max-height:92vh;overflow-y:auto;
+}
 .close-btn{position:absolute;top:10px;right:14px;background:none;border:0;color:var(--muted);font-size:24px;cursor:pointer}
 .selected-title{color:var(--mint);font-size:14px;font-weight:800;margin-top:4px}
 .qr-card{text-align:center;background:#070c14;border:1px solid var(--border);border-radius:14px;padding:12px;margin:12px 0}
 .qr-img{width:185px;height:185px;object-fit:contain;background:#fff;padding:8px;border-radius:10px;display:block;margin:0 auto 10px}
-.btn-sec{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:rgba(15,23,42,0.9);color:#e2e8f0;border:1px solid var(--border);border-radius:10px;padding:8px 13px;font-size:12.5px;font-weight:700;text-decoration:none;cursor:pointer}
+.btn-sec{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  background:rgba(15,23,42,0.9);color:#e2e8f0;border:1px solid var(--border);
+  border-radius:10px;padding:8px 13px;font-size:12.5px;font-weight:700;text-decoration:none;cursor:pointer;
+}
 label{display:block;font-size:12.5px;font-weight:700;color:#cbd5e1;margin:9px 0 4px}
-input,textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid #263347;background:#070c14;color:#fff;font-size:13.5px;outline:none}
+input,textarea{
+  width:100%;padding:11px 12px;border-radius:10px;
+  border:1px solid #263347;background:#070c14;color:#fff;font-size:13.5px;outline:none;
+}
 input:focus,textarea:focus{border-color:var(--mint)}
-.submit-btn{width:100%;margin-top:12px;background:var(--mint);color:#042f2e;border:0;border-radius:11px;padding:12px;font-weight:900;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.submit-btn{
+  width:100%;margin-top:12px;background:var(--mint);color:#042f2e;border:0;border-radius:11px;
+  padding:12px;font-weight:900;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;
+}
 .submit-btn:disabled{opacity:0.65;cursor:not-allowed}
 .status{display:none;margin-top:10px;padding:10px 12px;border-radius:10px;font-size:12.5px;line-height:1.45}
 .status.show{display:block}
 .status.ok{background:var(--ok-bg);color:var(--ok-tx);border:1px solid rgba(45,212,191,0.4)}
 .status.err{background:var(--err-bg);color:var(--err-tx);border:1px solid rgba(239,68,68,0.4)}
-.continue-wrap{display:none;margin-top:12px;text-align:center;background:#070c14;border:1px solid rgba(45,212,191,0.35);border-radius:12px;padding:12px}
+.continue-wrap{
+  display:none;margin-top:12px;text-align:center;
+  background:#070c14;border:1px solid rgba(45,212,191,0.35);border-radius:12px;padding:12px;
+}
 .continue-wrap.show{display:block}
 
 /* Support AI */
-.ai-fab{position:fixed;right:14px;bottom:14px;z-index:90;background:var(--mint);color:#042f2e;border:0;border-radius:999px;padding:11px 16px;font-weight:800;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;box-shadow:0 10px 24px rgba(0,0,0,0.5)}
-.ai-panel{position:fixed;right:14px;bottom:66px;width:320px;max-width:calc(100vw - 28px);background:#0c1420;border:1px solid rgba(45,212,191,0.35);border-radius:16px;display:none;flex-direction:column;overflow:hidden;z-index:95}
+.ai-fab{
+  position:fixed;right:14px;bottom:14px;z-index:90;
+  background:var(--mint);color:#042f2e;border:0;border-radius:999px;
+  padding:11px 16px;font-weight:800;font-size:13px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:7px;box-shadow:0 10px 24px rgba(0,0,0,0.5);
+}
+.ai-panel{
+  position:fixed;right:14px;bottom:66px;width:320px;max-width:calc(100vw - 28px);
+  background:var(--panel);border:1px solid rgba(45,212,191,0.35);border-radius:16px;
+  display:none;flex-direction:column;overflow:hidden;z-index:95;
+}
 .ai-panel.show{display:flex}
 .ai-head{padding:10px 12px;background:#070c14;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:13px}
 .ai-msgs{padding:10px;max-height:200px;overflow-y:auto;display:flex;flex-direction:column;gap:7px;font-size:12.5px}
@@ -64,12 +206,18 @@ input:focus,textarea:focus{border-color:var(--mint)}
 .ai-msg.user{background:#1e293b;color:#fff;align-self:flex-end}
 .ai-row{display:flex;gap:6px;padding:8px;background:#070c14;border-top:1px solid var(--border)}
 .ai-row input{padding:8px 10px;font-size:12.5px}
+
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:28px 16px;border-top:1px solid var(--border);margin-top:34px}
+
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr;padding-top:34px}
+}
 </style>
 </head>
 <body>
 
 <header>
-  <a href="#services" class="logo">
+  <a href="#top" class="logo">
     <span class="logo-mark"><i class="fa-solid fa-rocket"></i></span>
     <span>KHAV-SMM-PRoker</span>
   </a>
@@ -81,16 +229,70 @@ input:focus,textarea:focus{border-color:var(--mint)}
   </nav>
 </header>
 
-<main class="wrap" id="services">
-  <div class="stack">
-    <div class="card">
-      <span class="badge">Facebook</span>
-      <div class="card-head">
-        <div>
-          <h3>Like &amp; Share Boost</h3>
-          <p>បន្ថែម Like និង Share លើ Post / Video Facebook។</p>
+<section class="hero" id="top">
+  <div>
+    <div class="pill"><span class="pill-dot"></span> New — instant QR &amp; email order popup</div>
+    <h1>Ship every boost from one calm cockpit.</h1>
+    <p>សេវាចាក់ Like, Share, Follow, វីយូ, Group Members និង App Boost ក្នុងផ្ទាំងតែមួយ — ចុច <strong>Order</strong> ដើម្បីលោតឈ្មោះសេវា, <strong>QR.jpg</strong>, និងប្រអប់ផ្ញើអ៊ីមែលភ្លាមៗ។</p>
+    <div class="hero-actions">
+      <button type="button" class="btn-mint" onclick="openCheckout('Start - Custom Order')">Start free / Order</button>
+      <a href="#services" class="btn-ghost"><i class="fa-solid fa-layer-group"></i> View services</a>
+    </div>
+    <div class="hero-meta">
+      <span><i class="fa-solid fa-check" style="color:var(--mint)"></i> QR.jpg Ready</span>
+      <span><i class="fa-solid fa-check" style="color:var(--mint)"></i> Instant Popup</span>
+      <span><i class="fa-solid fa-check" style="color:var(--mint)"></i> Support AI</span>
+    </div>
+  </div>
+
+  <div class="cockpit">
+    <div class="cockpit-top">
+      <div class="dots"><i class="r"></i><i class="y"></i><i class="g"></i></div>
+      <span class="url-pill">khakhav.github.io / orders</span>
+    </div>
+    <div class="metrics">
+      <div class="metric"><span>ROLLOUT</span><strong>62%</strong><em>Active</em></div>
+      <div class="metric"><span>DELIVERY</span><strong>+18%</strong><em>Fast</em></div>
+      <div class="metric"><span>UPTIME</span><strong>98.7%</strong><em>Healthy</em></div>
+    </div>
+    <div class="bars">
+      <div class="bar-row"><span>Facebook</span><div class="track"><div class="fill" style="width:62%"></div></div><strong>62%</strong></div>
+      <div class="bar-row"><span>TikTok</span><div class="track"><div class="fill" style="width:100%"></div></div><strong>100%</strong></div>
+      <div class="bar-row"><span>Group / App</span><div class="track"><div class="fill" style="width:76%"></div></div><strong>76%</strong></div>
+    </div>
+    <div class="shipped-toast">
+      <div class="toast-icon"><i class="fa-solid fa-bolt"></i></div>
+      <div><strong>Order flow ready</strong><div style="color:#475569">Click Order → QR.jpg → Email + Continue</div></div>
+    </div>
+  </div>
+</section>
+
+<main class="container" id="services">
+  <div class="section-head">
+    <div>
+      <h2>Services Catalog</h2>
+      <p style="color:var(--muted);font-size:13.5px">ចុច Order លើកញ្ចប់ណាមួយដើម្បីលោតឈ្មោះសេវា QR.jpg និងប្រអប់ផ្ញើអ៊ីមែល</p>
+    </div>
+    <div class="filters" id="filters">
+      <button type="button" class="filter-btn active" data-cat="All">ទាំងអស់</button>
+      <button type="button" class="filter-btn" data-cat="Facebook">Facebook</button>
+      <button type="button" class="filter-btn" data-cat="TikTok">TikTok</button>
+      <button type="button" class="filter-btn" data-cat="Telegram">Telegram</button>
+      <button type="button" class="filter-btn" data-cat="GroupApp">Group &amp; App</button>
+    </div>
+  </div>
+
+  <div class="grid" id="serviceGrid">
+    <div class="card" data-cat="Facebook">
+      <div>
+        <span class="badge">Facebook</span>
+        <div class="card-head">
+          <div>
+            <h3>Like &amp; Share Boost</h3>
+            <p>បន្ថែម Like និង Share លើ Post / Video Facebook។</p>
+          </div>
+          <i class="fa-solid fa-thumbs-up card-icon"></i>
         </div>
-        <i class="fa-solid fa-thumbs-up card-icon"></i>
       </div>
       <div class="card-foot">
         <span class="price">$1.50</span>
@@ -98,14 +300,16 @@ input:focus,textarea:focus{border-color:var(--mint)}
       </div>
     </div>
 
-    <div class="card">
-      <span class="badge">TikTok</span>
-      <div class="card-head">
-        <div>
-          <h3>Follow &amp; វីយូ Combo</h3>
-          <p>បង្កើន Follow និង Views សម្រាប់គណនី TikTok។</p>
+    <div class="card" data-cat="TikTok">
+      <div>
+        <span class="badge">TikTok</span>
+        <div class="card-head">
+          <div>
+            <h3>Follow &amp; វីយូ Combo</h3>
+            <p>បង្កើន Follow និង Views សម្រាប់គណនី TikTok។</p>
+          </div>
+          <i class="fa-brands fa-tiktok card-icon"></i>
         </div>
-        <i class="fa-brands fa-tiktok card-icon"></i>
       </div>
       <div class="card-foot">
         <span class="price">$2.00</span>
@@ -113,14 +317,16 @@ input:focus,textarea:focus{border-color:var(--mint)}
       </div>
     </div>
 
-    <div class="card">
-      <span class="badge">Telegram</span>
-      <div class="card-head">
-        <div>
-          <h3>Channel &amp; Post Views</h3>
-          <p>ជំរុញ Members និង Views សម្រាប់ Channel Telegram។</p>
+    <div class="card" data-cat="Telegram">
+      <div>
+        <span class="badge">Telegram</span>
+        <div class="card-head">
+          <div>
+            <h3>Channel &amp; Post Views</h3>
+            <p>ជំរុញ Members និង Views សម្រាប់ Channel Telegram។</p>
+          </div>
+          <i class="fa-brands fa-telegram card-icon"></i>
         </div>
-        <i class="fa-brands fa-telegram card-icon"></i>
       </div>
       <div class="card-foot">
         <span class="price">$1.50</span>
@@ -128,14 +334,16 @@ input:focus,textarea:focus{border-color:var(--mint)}
       </div>
     </div>
 
-    <div class="card">
-      <span class="badge">Group &amp; App</span>
-      <div class="card-head">
-        <div>
-          <h3>Group Members &amp; App Boost</h3>
-          <p>សេវាជំរុញ Group ក្រុម និង App engagement គ្រប់មុខ។</p>
+    <div class="card" data-cat="GroupApp">
+      <div>
+        <span class="badge">Group &amp; App</span>
+        <div class="card-head">
+          <div>
+            <h3>Group Members &amp; App Boost</h3>
+            <p>សេវាជំរុញ Group ក្រុម និង App engagement គ្រប់មុខ។</p>
+          </div>
+          <i class="fa-solid fa-layer-group card-icon"></i>
         </div>
-        <i class="fa-solid fa-layer-group card-icon"></i>
       </div>
       <div class="card-foot">
         <span class="price">$2.50</span>
@@ -165,7 +373,7 @@ input:focus,textarea:focus{border-color:var(--mint)}
       <label for="serviceInput">ឈ្មោះសេវា</label>
       <input id="serviceInput" name="service" required readonly>
 
-      <label for="emailInput">អ៊ីមែល / គណនី (Email@password ឬ Link)</label>
+      <label for="emailInput">អ៊ីមែល / គណនី (Email@password)</label>
       <input id="emailInput" name="email_or_account" required placeholder="ឧ. user@gmail.com@pass123">
 
       <label for="linkInput">Link គោលដៅ</label>
@@ -191,6 +399,8 @@ input:focus,textarea:focus{border-color:var(--mint)}
   </div>
 </div>
 
+<footer>KHAV-SMM-PRoker • © 2026 All Rights Reserved</footer>
+
 <button type="button" class="ai-fab" onclick="toggleAi()"><i class="fa-solid fa-robot"></i> Support AI</button>
 <div class="ai-panel" id="aiPanel">
   <div class="ai-head"><span>Support AI</span><button type="button" style="background:none;border:0;color:var(--muted);font-size:20px;cursor:pointer" onclick="toggleAi()">&times;</button></div>
@@ -212,6 +422,17 @@ const continueWrap = document.getElementById('continueWrap');
 const aiPanel = document.getElementById('aiPanel');
 const aiMsgs = document.getElementById('aiMsgs');
 const aiInput = document.getElementById('aiInput');
+
+document.querySelectorAll('#filters .filter-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('#filters .filter-btn').forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    const cat = btn.dataset.cat;
+    document.querySelectorAll('#serviceGrid .card').forEach(function(card){
+      card.classList.toggle('hidden', cat !== 'All' && card.dataset.cat !== cat);
+    });
+  });
+});
 
 function openCheckout(name){
   statusBox.className = 'status';
