@@ -38,6 +38,16 @@
         .dark ::-webkit-scrollbar-thumb { background: #475569; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
         .animate-fade-in { animation: fadeIn 0.2s ease-out forwards; }
+        @keyframes ticker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .ticker-track {
+            display: flex;
+            width: max-content;
+            animation: ticker 28s linear infinite;
+        }
+        .ticker-track:hover { animation-play-state: paused; }
     </style>
 </head>
 <body class="bg-[#CBD5E8] dark:bg-slate-950 font-sans text-slate-700 dark:text-slate-200 antialiased transition-colors duration-300 p-0 sm:p-4 lg:p-6 min-h-screen flex items-center justify-center">
@@ -70,7 +80,7 @@
                 <div class="grid grid-cols-3 gap-2 py-4 border-y border-slate-100 dark:border-slate-800 mb-6 text-center">
                     <div><i class="fa-solid fa-layer-group text-blue-500 text-xs mb-1"></i><div id="sidebarTotalApps" class="font-bold text-xs text-slate-800 dark:text-white">3,000</div><div class="text-[10px] text-slate-400">កម្មវិធី</div></div>
                     <div><i class="fa-regular fa-file-lines text-purple-500 text-xs mb-1"></i><div class="font-bold text-xs text-slate-800 dark:text-white">300</div><div class="text-[10px] text-slate-400">ទំព័រ</div></div>
-                    <div><i class="fa-solid fa-cloud-arrow-down text-orange-500 text-xs mb-1"></i><div id="sidebarDownloads" class="font-bold text-xs text-slate-800 dark:text-white">48.2k</div><div class="text-[10px] text-slate-400">ទាញយក</div></div>
+                    <div><i class="fa-solid fa-cloud-arrow-down text-orange-500 text-xs mb-1"></i><div id="sidebarDownloads" class="font-bold text-xs text-slate-800 dark:text-white">1.02M</div><div class="text-[10px] text-slate-400">ទាញយក</div></div>
                 </div>
 
                 <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-3 px-2">Home / ម៉ឺនុយ</p>
@@ -113,7 +123,7 @@
 
         <!-- MAIN CONTENT -->
         <main class="flex-1 flex flex-col p-4 sm:p-6 overflow-x-hidden">
-            <header class="top-gradient-bar rounded-2xl p-2.5 sm:px-5 sm:py-3 flex flex-wrap items-center justify-between gap-3 shadow-md mb-6 relative">
+            <header class="top-gradient-bar rounded-2xl p-2.5 sm:px-5 sm:py-3 flex flex-wrap items-center justify-between gap-3 shadow-md mb-4 relative">
                 <div class="flex items-center gap-3 flex-1 min-w-[200px]">
                     <button onclick="toggleSidebar()" class="lg:hidden w-10 h-10 rounded-xl bg-white/25 hover:bg-white/35 text-white flex items-center justify-center transition"><i class="fa-solid fa-bars"></i></button>
                     <div class="relative flex-1 max-w-md">
@@ -172,13 +182,23 @@
                 </div>
             </header>
 
+            <!-- LIVE TICKER (ចលនាឈ្មោះខ្មែរ ទាញយកលឿន / សកម្ម) -->
+            <div class="bg-white dark:bg-darkCard rounded-2xl px-4 py-2.5 border border-slate-100 dark:border-slate-800 shadow-card mb-6 overflow-hidden flex items-center gap-3">
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-500 text-white text-[11px] font-bold shrink-0 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-white animate-ping"></span> LIVE 1M+
+                </span>
+                <div class="overflow-hidden flex-1">
+                    <div id="liveTickerTrack" class="ticker-track gap-6 text-xs text-slate-600 dark:text-slate-300"></div>
+                </div>
+            </div>
+
             <!-- DASHBOARD GRID -->
             <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 mb-6">
                 <div class="xl:col-span-4 flex flex-col gap-5">
                     <div class="bg-card dark:bg-darkCard rounded-2xl p-5 shadow-card border border-slate-100/80 dark:border-slate-800">
                         <div class="flex items-center justify-between mb-1">
                             <h3 class="font-bold text-slate-800 dark:text-white text-base">ទិន្នន័យកម្មវិធី / Data info</h3>
-                            <span class="text-[11px] px-2 py-0.5 rounded-full bg-teal-50 dark:bg-teal-900/30 text-teal-600 dark:text-teal-400 font-medium">3,000+ Apps</span>
+                            <span class="text-[11px] px-2 py-0.5 rounded-full bg-teal-50 dark:bg-teal-900/30 text-teal-600 dark:text-teal-400 font-medium">1M+ Downloads</span>
                         </div>
                         <p class="text-xs text-slate-400 mb-5">បែងចែកតាមប្រភេទប្រព័ន្ធប្រតិបត្តិការ (OS)</p>
                         <div class="relative flex items-center justify-center my-3">
@@ -222,12 +242,12 @@
                             <div class="lg:col-span-7 grid grid-cols-2 gap-3.5">
                                 <div class="stat-teal rounded-2xl p-4 text-white flex items-center justify-between"><div><div id="statTotalApps" class="text-2xl font-bold">3,000+</div><div class="text-[11px] text-white/85 mt-0.5">កម្មវិធីសរុប</div></div><div class="w-10 h-10 rounded-full bg-white text-teal-600 flex items-center justify-center"><i class="fa-solid fa-cubes"></i></div></div>
                                 <div class="stat-orange rounded-2xl p-4 text-white flex items-center justify-between"><div><div class="text-2xl font-bold">300</div><div class="text-[11px] text-white/85 mt-0.5">ទំព័រសរុប</div></div><div class="w-10 h-10 rounded-full bg-white text-orange-500 flex items-center justify-center"><i class="fa-solid fa-copy"></i></div></div>
-                                <div class="stat-blue rounded-2xl p-4 text-white flex items-center justify-between"><div><div id="statTodayDownloads" class="text-2xl font-bold">1,248</div><div class="text-[11px] text-white/85 mt-0.5">ទាញយកថ្ងៃនេះ</div></div><div class="w-10 h-10 rounded-full bg-white text-blue-500 flex items-center justify-center"><i class="fa-solid fa-download"></i></div></div>
+                                <div class="stat-blue rounded-2xl p-4 text-white flex items-center justify-between"><div><div id="statTodayDownloads" class="text-2xl font-bold">14,820</div><div class="text-[11px] text-white/85 mt-0.5">ទាញយកថ្ងៃនេះ</div></div><div class="w-10 h-10 rounded-full bg-white text-blue-500 flex items-center justify-center"><i class="fa-solid fa-download"></i></div></div>
                                 <div class="stat-coral rounded-2xl p-4 text-white flex items-center justify-between"><div><div class="text-2xl font-bold">1.8 TB</div><div class="text-[11px] text-white/85 mt-0.5">ទំហំផ្ទុក</div></div><div class="w-10 h-10 rounded-full bg-white text-rose-500 flex items-center justify-center"><i class="fa-solid fa-hard-drive"></i></div></div>
                             </div>
                             <div class="lg:col-span-5 featured-gradient-card rounded-2xl p-5 text-white flex flex-col justify-between shadow-md">
                                 <div class="flex justify-between items-start"><span class="px-2.5 py-1 rounded-full bg-white/25 text-[10px] font-semibold">Official Links Ready</span><a href="https://t.me/Khav_Junior" target="_blank" rel="noopener" class="text-xs underline">@Khav_Junior</a></div>
-                                <div class="my-3"><p class="text-xs text-white/85">ចំនួនទាញយកសរុប</p><div id="bannerTotalDownloads" class="text-3xl font-bold tracking-tight mt-1">48,290+</div></div>
+                                <div class="my-3"><p class="text-xs text-white/85">ចំនួនទាញយកសរុប</p><div id="bannerTotalDownloads" class="text-3xl font-bold tracking-tight mt-1">1,024,890+</div></div>
                                 <button onclick="openUploadModal()" class="w-fit px-3.5 py-1.5 rounded-xl bg-white/25 hover:bg-white/35 border border-white/30 text-xs font-semibold transition flex items-center gap-2"><i class="fa-solid fa-cloud-arrow-up"></i><span>អាប់ឡូតកម្មវិធីថ្មី</span></button>
                             </div>
                         </div>
@@ -272,6 +292,36 @@
         </main>
     </div>
 
+    <!-- COMMENTS / REVIEWS MODAL -->
+    <div id="commentModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs" onclick="closeCommentModal()"></div>
+        <div class="relative bg-white dark:bg-darkCard rounded-3xl shadow-2xl w-full max-w-lg p-6 z-10 animate-fade-in border border-slate-100 dark:border-slate-700 flex flex-col max-h-[85vh]">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+                <div>
+                    <h3 id="commentModalTitle" class="font-bold text-base text-slate-800 dark:text-white">មតិអ្នកប្រើប្រាស់</h3>
+                    <p class="text-[11px] text-slate-400">វាយតម្លៃល្បឿនទាញយក និងគុណភាពកម្មវិធី</p>
+                </div>
+                <button onclick="closeCommentModal()" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div id="commentList" class="flex-1 overflow-y-auto space-y-3 py-4"></div>
+
+            <form onsubmit="handleCommentSubmit(event)" class="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2.5">
+                <div class="flex gap-2">
+                    <input id="cmtName" type="text" required placeholder="ឈ្មោះរបស់បង (ឧ. សុខា)" class="w-1/2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs outline-none">
+                    <select id="cmtRating" class="w-1/2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs outline-none">
+                        <option value="5">⭐⭐⭐⭐⭐ ល្អណាស់ ទាញយកលឿន</option>
+                        <option value="4">⭐⭐⭐⭐ ល្អប្រើ</option>
+                    </select>
+                </div>
+                <div class="flex gap-2">
+                    <input id="cmtText" type="text" required placeholder="សរសេរមតិរបស់បង..." class="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs outline-none">
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-semibold">ផ្ញើ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- UPLOAD MODAL -->
     <div id="uploadModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
         <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs" onclick="closeUploadModal()"></div>
@@ -310,230 +360,29 @@
         const TOTAL_PAGES = 300;
         const ITEMS_PER_PAGE = 10;
 
+        const khmerNames = [
+            "វុទ្ធី", "សុភា", "ចាន់នី", "រតនា", "ពិសិដ្ឋ", "ដារ៉ា", "ម៉ាលី", "សុខា",
+            "បញ្ញា", "កញ្ញា", "វិចិត្រ", "ធីតា", "សំណាង", "ស្រីល័ក្ខ", "គឹមហុង", "ចន្ទ្រា"
+        ];
+        const khmerComments = [
+            "ល្អណាស់បង ទាញយកលឿនខ្លាំង!",
+            "ដំឡើងបានស្រួល គ្មានបញ្ហាទេ។",
+            "សកម្មរហូត វេបសាយស្អាតមែន។",
+            "អរគុណ @Khav_Junior ដែលចែករំលែក។",
+            "ល្បឿនលឿនជាងមុន ទុកចិត្តបាន។"
+        ];
+
         const state = {
             currentPage: 1,
             searchQuery: '',
             categoryFilter: 'All',
             sortBy: 'newest',
-            totalDownloads: 48290,
-            todayDownloads: 1248,
-            userUploads: JSON.parse(localStorage.getItem('khav_ipc_uploads') || '[]')
+            totalDownloads: 1024890,
+            todayDownloads: 14820,
+            activeCommentItemId: null,
+            userUploads: JSON.parse(localStorage.getItem('khav_ipc_uploads') || '[]'),
+            userComments: JSON.parse(localStorage.getItem('khav_ipc_comments') || '{}')
         };
 
-        // ភ្ជាប់ Link ហ្សីនស្រាប់ (លុប ឬប្តូរ url បានគ្រប់ពេល)
         const softwareTemplates = [
-            { base: "Adobe Photoshop CC", cat: "Windows", icon: "fa-brands fa-adobe", color: "bg-blue-100 text-blue-600 dark:bg-blue-900/40 dark:text-blue-400", size: "3.8 GB", url: "https://www.adobe.com/products/photoshop.html" },
-            { base: "Microsoft Office Pro Plus", cat: "Windows", icon: "fa-brands fa-microsoft", color: "bg-orange-100 text-orange-600 dark:bg-orange-900/40 dark:text-orange-400", size: "4.2 GB", url: "https://www.microsoft.com/microsoft-365" },
-            { base: "KHAV IPC Driver Pack", cat: "IPC Drivers", icon: "fa-solid fa-microchip", color: "bg-teal-100 text-teal-600 dark:bg-teal-900/40 dark:text-teal-400", size: "850 MB", url: "https://www.intel.com/content/www/us/en/download-center/home.html" },
-            { base: "AutoCAD Architecture", cat: "Windows", icon: "fa-solid fa-compass-drafting", color: "bg-rose-100 text-rose-600 dark:bg-rose-900/40 dark:text-rose-400", size: "2.9 GB", url: "https://www.autodesk.com/products/autocad/overview" },
-            { base: "WinRAR Archiver Pro", cat: "Utilities", icon: "fa-solid fa-file-zipper", color: "bg-purple-100 text-purple-600 dark:bg-purple-900/40 dark:text-purple-400", size: "4.5 MB", url: "https://www.rarlab.com/" },
-            { base: "Final Cut Studio", cat: "macOS", icon: "fa-brands fa-apple", color: "bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200", size: "3.1 GB", url: "https://www.apple.com/final-cut-pro/" },
-            { base: "CapCut Pro APK Mod", cat: "Android", icon: "fa-brands fa-android", color: "bg-emerald-100 text-emerald-600 dark:bg-emerald-900/40 dark:text-emerald-400", size: "145 MB", url: "https://www.capcut.com/" },
-            { base: "Internet Download Manager", cat: "Utilities", icon: "fa-solid fa-bolt", color: "bg-amber-100 text-amber-600 dark:bg-amber-900/40 dark:text-amber-400", size: "12.4 MB", url: "https://www.internetdownloadmanager.com/" },
-            { base: "Premiere Pro Video Suite", cat: "Windows", icon: "fa-solid fa-film", color: "bg-indigo-100 text-indigo-600 dark:bg-indigo-900/40 dark:text-indigo-400", size: "2.4 GB", url: "https://www.adobe.com/products/premiere.html" },
-            { base: "Khmer Unicode Installer", cat: "Utilities", icon: "fa-solid fa-language", color: "bg-cyan-100 text-cyan-600 dark:bg-cyan-900/40 dark:text-cyan-400", size: "28 MB", url: "https://khmer-os.org/" }
-        ];
-
-        function getItemsForPage(page) {
-            const items = [];
-            const startIndex = (page - 1) * ITEMS_PER_PAGE;
-            if (page === 1 && state.userUploads.length > 0) items.push(...state.userUploads);
-
-            const needed = ITEMS_PER_PAGE - items.length;
-            for (let i = 0; i < needed; i++) {
-                const globalIdx = startIndex + i;
-                const tpl = softwareTemplates[globalIdx % softwareTemplates.length];
-                const versionMajor = 2026 - Math.floor((page - 1) / 30);
-                const versionMinor = (globalIdx % 9) + 1;
-                const dlCount = Math.max(120, 9500 - (globalIdx * 3) + ((globalIdx * 17) % 450));
-                const d = new Date(2026, 11, 23);
-                d.setDate(d.getDate() - Math.floor(globalIdx / 4));
-                items.push({
-                    id: `ipc-${globalIdx + 1}`,
-                    name: `${tpl.base} ${versionMajor}`,
-                    version: `v${versionMajor}.${versionMinor}`,
-                    category: tpl.cat,
-                    size: tpl.size,
-                    url: tpl.url || '',
-                    date: d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
-                    downloads: dlCount,
-                    icon: tpl.icon,
-                    color: tpl.color,
-                    isNew: page === 1 && i < 2
-                });
-            }
-
-            let filtered = items;
-            if (state.categoryFilter !== 'All') filtered = filtered.filter(item => item.category === state.categoryFilter);
-            if (state.searchQuery.trim() !== '') {
-                const q = state.searchQuery.toLowerCase();
-                filtered = filtered.filter(item => item.name.toLowerCase().includes(q) || item.category.toLowerCase().includes(q) || item.version.toLowerCase().includes(q));
-            }
-            if (state.sortBy === 'downloads') filtered.sort((a, b) => b.downloads - a.downloads);
-            return filtered;
-        }
-
-        function renderSoftware() {
-            const container = document.getElementById('softwareContainer');
-            const items = getItemsForPage(state.currentPage);
-            document.getElementById('currentPageLabel').textContent = state.currentPage;
-
-            if (items.length === 0) {
-                container.innerHTML = `<div class="text-center py-12"><p class="font-semibold">រកមិនឃើញកម្មវិធីទេ</p><button onclick="resetFilters()" class="mt-4 px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-semibold">បង្ហាញទាំងអស់</button></div>`;
-                renderPagination();
-                return;
-            }
-
-            const rows = items.map(item => `
-                <tr class="border-b border-slate-100 dark:border-slate-800/70 hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
-                    <td class="py-3.5 pl-2 pr-4">
-                        <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-xl ${item.color} flex items-center justify-center text-base shrink-0"><i class="${item.icon}"></i></div>
-                            <div>
-                                <div class="flex items-center gap-2">
-                                    <span class="font-semibold text-sm text-slate-800 dark:text-white">${item.name}</span>
-                                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-700 font-medium">${item.version}</span>
-                                    ${item.isNew ? '<span class="text-[9px] px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold">NEW</span>' : ''}
-                                </div>
-                                <div class="text-[11px] text-slate-400 mt-0.5">${item.category} • ID #${item.id}</div>
-                            </div>
-                        </div>
-                    </td>
-                    <td class="py-3.5 px-3 text-xs font-medium whitespace-nowrap">${item.size}</td>
-                    <td class="py-3.5 px-3 text-xs text-slate-400 whitespace-nowrap hidden sm:table-cell">${item.date}</td>
-                    <td class="py-3.5 px-3 text-xs text-slate-500 whitespace-nowrap hidden md:table-cell"><i class="fa-solid fa-download text-[10px] text-blue-500 mr-1"></i>${item.downloads.toLocaleString()}</td>
-                    <td class="py-3.5 pl-3 pr-2 text-right whitespace-nowrap">
-                        <button onclick="handleDownload('${item.name.replace(/'/g, "\\'")}', '${item.size}', '${encodeURIComponent(item.url || '')}')" class="px-3.5 py-2 rounded-xl bg-blue-50 dark:bg-blue-900/30 hover:bg-blue-600 text-blue-600 dark:text-blue-400 hover:text-white text-xs font-semibold transition inline-flex items-center gap-1.5">
-                            <i class="fa-solid fa-arrow-up-right-from-square"></i><span>ទាញយក</span>
-                        </button>
-                    </td>
-                </tr>
-            `).join('');
-
-            container.innerHTML = `<table class="w-full text-left border-collapse"><thead><tr class="text-[11px] uppercase text-slate-400 border-b border-slate-100 dark:border-slate-800"><th class="pb-3 pl-2">ឈ្មោះកម្មវិធី</th><th class="pb-3 px-3">ទំហំ</th><th class="pb-3 px-3 hidden sm:table-cell">កាលបរិច្ឆេទ</th><th class="pb-3 px-3 hidden md:table-cell">ទាញយក</th><th class="pb-3 pr-2 text-right">សកម្មភាព</th></tr></thead><tbody>${rows}</tbody></table>`;
-            renderPagination();
-        }
-
-        function renderPagination() {
-            const pContainer = document.getElementById('paginationNumbers');
-            const prevBtn = document.getElementById('prevPageBtn');
-            const nextBtn = document.getElementById('nextPageBtn');
-            const cur = state.currentPage;
-            prevBtn.disabled = cur <= 1;
-            nextBtn.disabled = cur >= TOTAL_PAGES;
-
-            const pages = [1];
-            if (cur > 3) pages.push('...');
-            for (let i = Math.max(2, cur - 1); i <= Math.min(TOTAL_PAGES - 1, cur + 1); i++) pages.push(i);
-            if (cur < TOTAL_PAGES - 2) pages.push('...');
-            if (TOTAL_PAGES > 1) pages.push(TOTAL_PAGES);
-
-            pContainer.innerHTML = pages.map(p => p === '...'
-                ? `<span class="px-2 text-xs text-slate-400">...</span>`
-                : `<button onclick="goToPage(${p})" class="min-w-[32px] h-8 px-2 rounded-xl border text-xs font-semibold ${p === cur ? 'bg-blue-600 text-white border-blue-600' : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700'}">${p}</button>`
-            ).join('');
-        }
-
-        function goToPage(page) {
-            if (page < 1 || page > TOTAL_PAGES) return;
-            state.currentPage = page;
-            renderSoftware();
-            scrollToSoftwareList();
-        }
-
-        function handleJumpPage(e) {
-            e.preventDefault();
-            const val = parseInt(document.getElementById('jumpPageInput').value, 10);
-            if (!isNaN(val) && val >= 1 && val <= TOTAL_PAGES) { goToPage(val); document.getElementById('jumpPageInput').value = ''; }
-            else showToast('សូមបញ្ចូលលេខទំព័រចន្លោះពី 1 ដល់ 300!', 'warning');
-        }
-
-        function scrollToSoftwareList() { document.getElementById('softwareListSection').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-
-        function handleDownload(name, size, encodedUrl = '') {
-            const url = decodeURIComponent(encodedUrl || '');
-            state.totalDownloads += 1;
-            state.todayDownloads += 1;
-            document.getElementById('statTodayDownloads').textContent = state.todayDownloads.toLocaleString();
-            document.getElementById('bannerTotalDownloads').textContent = state.totalDownloads.toLocaleString() + '+';
-            document.getElementById('sidebarDownloads').textContent = (state.totalDownloads / 1000).toFixed(1) + 'k';
-
-            if (url && url !== '#') {
-                showToast(`កំពុងបើកវេបសាយផ្លូវការសម្រាប់ "${name}"...`, 'success');
-                window.open(url, '_blank', 'noopener');
-            } else {
-                showToast(`មិនទាន់មាន Link សម្រាប់ "${name}" ទេ (អាចបន្ថែមក្នុង Upload)`, 'warning');
-            }
-        }
-
-        function handleSearch(val) { state.searchQuery = val; renderSoftware(); }
-        function handleSort(val) { state.sortBy = val; renderSoftware(); }
-        function filterByCategory(cat) {
-            state.categoryFilter = cat;
-            const badge = document.getElementById('activeCategoryBadge');
-            if (cat === 'All') badge.classList.add('hidden');
-            else { badge.textContent = `${cat} ✕`; badge.classList.remove('hidden'); }
-            renderSoftware();
-            scrollToSoftwareList();
-        }
-        function resetFilters() { state.categoryFilter = 'All'; state.searchQuery = ''; document.getElementById('globalSearchInput').value = ''; document.getElementById('activeCategoryBadge').classList.add('hidden'); renderSoftware(); }
-        function toggleQrPopover() { document.getElementById('notifPopover').classList.add('hidden'); document.getElementById('qrPopover').classList.toggle('hidden'); }
-        function toggleNotifPopover() { document.getElementById('qrPopover').classList.add('hidden'); document.getElementById('notifPopover').classList.toggle('hidden'); }
-        function openQrModal() { const m = document.getElementById('qrModal'); m.classList.remove('hidden'); m.classList.add('flex'); }
-        function closeQrModal() { const m = document.getElementById('qrModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
-        function openUploadModal() { const m = document.getElementById('uploadModal'); m.classList.remove('hidden'); m.classList.add('flex'); }
-        function closeUploadModal() { const m = document.getElementById('uploadModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
-
-        function handleUploadSubmit(e) {
-            e.preventDefault();
-            const name = document.getElementById('upName').value.trim();
-            const version = document.getElementById('upVersion').value.trim();
-            const size = document.getElementById('upSize').value.trim();
-            const category = document.getElementById('upCategory').value;
-            const url = document.getElementById('upUrl').value.trim();
-
-            const iconMap = {
-                'Windows': { icon: 'fa-brands fa-windows', color: 'bg-blue-100 text-blue-600' },
-                'macOS': { icon: 'fa-brands fa-apple', color: 'bg-slate-200 text-slate-700' },
-                'Android': { icon: 'fa-brands fa-android', color: 'bg-emerald-100 text-emerald-600' },
-                'IPC Drivers': { icon: 'fa-solid fa-microchip', color: 'bg-teal-100 text-teal-600' },
-                'Utilities': { icon: 'fa-solid fa-screwdriver-wrench', color: 'bg-purple-100 text-purple-600' }
-            };
-            const style = iconMap[category] || iconMap['Utilities'];
-
-            state.userUploads.unshift({ id: `NEW-${state.userUploads.length + 1}`, name, version, category, size, url, date: 'Just now', downloads: 1, icon: style.icon, color: style.color, isNew: true });
-            localStorage.setItem('khav_ipc_uploads', JSON.stringify(state.userUploads));
-
-            const newTotal = 3000 + state.userUploads.length;
-            document.getElementById('sidebarTotalApps').textContent = newTotal.toLocaleString();
-            document.getElementById('donutTotalLabel').textContent = newTotal.toLocaleString();
-            document.getElementById('statTotalApps').textContent = newTotal.toLocaleString() + '+';
-
-            state.currentPage = 1;
-            renderSoftware();
-            closeUploadModal();
-            document.getElementById('uploadForm').reset();
-            showToast(`អាប់ឡូតកម្មវិធី "${name}" បានជោគជ័យ!`, 'success');
-        }
-
-        function toggleDarkMode() {
-            const isDark = document.getElementById('darkModeToggle').checked;
-            document.documentElement.classList.toggle('dark', isDark);
-            document.getElementById('themeText').textContent = isDark ? 'Dark Mode' : 'Light Mode';
-            document.getElementById('themeIcon').className = isDark ? 'fa-solid fa-sun w-4 text-center text-amber-400' : 'fa-solid fa-moon w-4 text-center';
-        }
-        function toggleSidebar() { document.getElementById('sidebar').classList.toggle('-translate-x-full'); document.getElementById('sidebarBackdrop').classList.toggle('hidden'); }
-        function switchNav(name, el) { document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active')); el.classList.add('active'); if (window.innerWidth < 1024) toggleSidebar(); }
-        function showToast(message, type = 'success') {
-            const container = document.getElementById('toastContainer');
-            const colors = { success: 'bg-emerald-600 text-white', info: 'bg-slate-800 text-white', warning: 'bg-amber-500 text-white' };
-            const toast = document.createElement('div');
-            toast.className = `${colors[type]} px-4 py-3 rounded-2xl shadow-lg text-xs font-medium pointer-events-auto animate-fade-in`;
-            toast.textContent = message;
-            container.appendChild(toast);
-            setTimeout(() => toast.remove(), 3000);
-        }
-        window.onload = () => renderSoftware();
-    </script>
-</body>
-</html>
+            { base: "Adobe Photoshop CC", cat: "Windows", icon: "fa-brands fa-adobe", color: "bg-blue-100 text-blue-600 dark:bg-blue-900/40 dark
