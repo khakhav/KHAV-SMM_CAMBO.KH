@@ -4,22 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KHAV SOFTWARE IPC - ទាញយក និងអាប់ឡូតកម្មវិធី</title>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             darkMode: 'class',
             theme: {
                 extend: {
-                    fontFamily: {
-                        sans: ['"Kantumruy Pro"', 'Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        surface: '#F4F7FC',
-                        card: '#FFFFFF',
-                        darkBg: '#0F172A',
-                        darkCard: '#1E293B',
-                    },
+                    fontFamily: { sans: ['"Kantumruy Pro"', 'Inter', 'sans-serif'] },
+                    colors: { surface: '#F4F7FC', card: '#FFFFFF', darkBg: '#0F172A', darkCard: '#1E293B' },
                     boxShadow: {
                         'soft': '0 10px 30px -5px rgba(112, 144, 176, 0.12)',
                         'card': '0 4px 20px rgba(0, 0, 0, 0.03)',
@@ -29,42 +21,28 @@
             }
         }
     </script>
-    <!-- Google Fonts: Kantumruy Pro (Khmer) & Inter (English) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Kantumruy+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
-        .top-gradient-bar {
-            background: linear-gradient(90deg, #98DFD6 0%, #8BBCEB 28%, #C06CBB 60%, #FF6B4A 100%);
-        }
-        .featured-gradient-card {
-            background: linear-gradient(125deg, #6CE5B1 0%, #63B3ED 38%, #B794F4 68%, #FF7849 100%);
-        }
+        .top-gradient-bar { background: linear-gradient(90deg, #98DFD6 0%, #8BBCEB 28%, #C06CBB 60%, #FF6B4A 100%); }
+        .featured-gradient-card { background: linear-gradient(125deg, #6CE5B1 0%, #63B3ED 38%, #B794F4 68%, #FF7849 100%); }
         .stat-teal { background: linear-gradient(135deg, #00A896 0%, #02C39A 100%); }
         .stat-orange { background: linear-gradient(135deg, #FF7B00 0%, #FFA200 100%); }
         .stat-blue { background: linear-gradient(135deg, #1CB5E0 0%, #3A7BD5 100%); }
         .stat-coral { background: linear-gradient(135deg, #FF512F 0%, #F09819 100%); }
-
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 10px; }
         .dark ::-webkit-scrollbar-thumb { background: #475569; }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
         .animate-fade-in { animation: fadeIn 0.2s ease-out forwards; }
     </style>
 </head>
 <body class="bg-[#CBD5E8] dark:bg-slate-950 font-sans text-slate-700 dark:text-slate-200 antialiased transition-colors duration-300 p-0 sm:p-4 lg:p-6 min-h-screen flex items-center justify-center">
 
-    <!-- Main Dashboard Shell -->
     <div class="w-full max-w-[1440px] bg-surface dark:bg-darkBg sm:rounded-[28px] shadow-soft overflow-hidden flex flex-col lg:flex-row min-h-[92vh] relative border border-white/60 dark:border-slate-800">
-
-        <!-- Mobile Sidebar Backdrop -->
         <div id="sidebarBackdrop" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-30 hidden lg:hidden" onclick="toggleSidebar()"></div>
 
         <!-- LEFT SIDEBAR -->
@@ -72,97 +50,57 @@
             <div>
                 <div class="flex items-center justify-between lg:hidden mb-4">
                     <span class="font-bold text-sm text-blue-600 dark:text-blue-400">KHAV MENU</span>
-                    <button onclick="toggleSidebar()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500">
-                        <i class="fa-solid fa-xmark"></i>
-                    </button>
+                    <button onclick="toggleSidebar()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500"><i class="fa-solid fa-xmark"></i></button>
                 </div>
 
-                <!-- Brand / Admin Profile -->
                 <div class="flex flex-col items-center text-center mb-6">
                     <div class="relative mb-3">
                         <div class="w-20 h-20 rounded-full p-1 bg-gradient-to-tr from-teal-400 via-blue-500 to-orange-400 shadow-md">
                             <img src="https://placehold.co/150x150/1E293B/FFFFFF?text=IPC" alt="KHAV Admin" class="w-full h-full object-cover rounded-full bg-white dark:bg-slate-800">
                         </div>
-                        <span class="absolute bottom-1 right-1 w-5 h-5 bg-emerald-500 border-2 border-white dark:border-darkCard rounded-full flex items-center justify-center text-[9px] text-white" title="Online">
-                            <i class="fa-solid fa-check"></i>
-                        </span>
+                        <span class="absolute bottom-1 right-1 w-5 h-5 bg-emerald-500 border-2 border-white dark:border-darkCard rounded-full flex items-center justify-center text-[9px] text-white"><i class="fa-solid fa-check"></i></span>
                     </div>
                     <h2 class="font-bold text-[15px] text-slate-800 dark:text-white tracking-tight">KHAV SOFTWARE IPC</h2>
                     <p class="text-[11px] text-slate-400 mt-0.5">KHAV Admin • អ្នកគ្រប់គ្រងប្រព័ន្ធ</p>
                     <a href="https://t.me/Khav_Junior" target="_blank" rel="noopener" class="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 dark:bg-sky-900/40 text-sky-600 dark:text-sky-300 text-[11px] font-semibold hover:bg-sky-100 transition">
-                        <i class="fa-brands fa-telegram"></i>
-                        <span>@Khav_Junior</span>
+                        <i class="fa-brands fa-telegram"></i><span>@Khav_Junior</span>
                     </a>
                 </div>
 
-                <!-- Quick Stats Row -->
                 <div class="grid grid-cols-3 gap-2 py-4 border-y border-slate-100 dark:border-slate-800 mb-6 text-center">
-                    <div>
-                        <i class="fa-solid fa-layer-group text-blue-500 text-xs mb-1"></i>
-                        <div id="sidebarTotalApps" class="font-bold text-xs text-slate-800 dark:text-white">3,000</div>
-                        <div class="text-[10px] text-slate-400">កម្មវិធី</div>
-                    </div>
-                    <div>
-                        <i class="fa-regular fa-file-lines text-purple-500 text-xs mb-1"></i>
-                        <div class="font-bold text-xs text-slate-800 dark:text-white">300</div>
-                        <div class="text-[10px] text-slate-400">ទំព័រ</div>
-                    </div>
-                    <div>
-                        <i class="fa-solid fa-cloud-arrow-down text-orange-500 text-xs mb-1"></i>
-                        <div id="sidebarDownloads" class="font-bold text-xs text-slate-800 dark:text-white">48.2k</div>
-                        <div class="text-[10px] text-slate-400">ទាញយក</div>
-                    </div>
+                    <div><i class="fa-solid fa-layer-group text-blue-500 text-xs mb-1"></i><div id="sidebarTotalApps" class="font-bold text-xs text-slate-800 dark:text-white">3,000</div><div class="text-[10px] text-slate-400">កម្មវិធី</div></div>
+                    <div><i class="fa-regular fa-file-lines text-purple-500 text-xs mb-1"></i><div class="font-bold text-xs text-slate-800 dark:text-white">300</div><div class="text-[10px] text-slate-400">ទំព័រ</div></div>
+                    <div><i class="fa-solid fa-cloud-arrow-down text-orange-500 text-xs mb-1"></i><div id="sidebarDownloads" class="font-bold text-xs text-slate-800 dark:text-white">48.2k</div><div class="text-[10px] text-slate-400">ទាញយក</div></div>
                 </div>
 
-                <!-- Navigation Menu -->
                 <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-3 px-2">Home / ម៉ឺនុយ</p>
                 <nav class="space-y-1.5">
                     <button onclick="switchNav('dashboard', this)" class="nav-btn active w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-100/80 dark:bg-slate-800 text-slate-800 dark:text-white font-semibold text-sm transition-all">
-                        <span class="flex items-center gap-3">
-                            <i class="fa-solid fa-house w-4 text-center text-blue-600 dark:text-blue-400"></i>
-                            <span>Dashboard (Index)</span>
-                        </span>
+                        <span class="flex items-center gap-3"><i class="fa-solid fa-house w-4 text-center text-blue-600 dark:text-blue-400"></i><span>Dashboard (Index)</span></span>
                         <span class="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-blue-400"></span>
                     </button>
-
-                    <button onclick="openUploadModal()" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/60 hover:text-slate-800 dark:hover:text-white font-medium text-sm transition-all">
-                        <span class="flex items-center gap-3">
-                            <i class="fa-solid fa-cloud-arrow-up w-4 text-center"></i>
-                            <span>អាប់ឡូតកម្មវិធី / Upload</span>
-                        </span>
+                    <button onclick="openUploadModal()" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/60 font-medium text-sm transition-all">
+                        <span class="flex items-center gap-3"><i class="fa-solid fa-cloud-arrow-up w-4 text-center"></i><span>អាប់ឡូតកម្មវិធី / Upload</span></span>
                     </button>
-
-                    <button onclick="scrollToSoftwareList(); switchNav('categories', this)" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/60 hover:text-slate-800 dark:hover:text-white font-medium text-sm transition-all">
-                        <span class="flex items-center gap-3">
-                            <i class="fa-solid fa-border-all w-4 text-center"></i>
-                            <span>ប្រភេទ / Categories</span>
-                        </span>
+                    <button onclick="scrollToSoftwareList(); switchNav('categories', this)" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/60 font-medium text-sm transition-all">
+                        <span class="flex items-center gap-3"><i class="fa-solid fa-border-all w-4 text-center"></i><span>ប្រភេទ / Categories</span></span>
                     </button>
-
-                    <a href="https://t.me/Khav_Junior" target="_blank" rel="noopener" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/60 hover:text-slate-800 dark:hover:text-white font-medium text-sm transition-all">
-                        <span class="flex items-center gap-3">
-                            <i class="fa-brands fa-telegram w-4 text-center text-sky-500"></i>
-                            <span>Telegram @Khav_Junior</span>
-                        </span>
+                    <a href="https://t.me/Khav_Junior" target="_blank" rel="noopener" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/60 font-medium text-sm transition-all">
+                        <span class="flex items-center gap-3"><i class="fa-brands fa-telegram w-4 text-center text-sky-500"></i><span>Telegram @Khav_Junior</span></span>
                     </a>
                 </nav>
 
                 <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mt-7 mb-3 px-2">Configuration / ការកំណត់</p>
                 <div class="space-y-1.5">
                     <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 text-sm">
-                        <span class="flex items-center gap-3 font-medium">
-                            <i id="themeIcon" class="fa-solid fa-moon w-4 text-center"></i>
-                            <span id="themeText">Light Mode</span>
-                        </span>
+                        <span class="flex items-center gap-3 font-medium"><i id="themeIcon" class="fa-solid fa-moon w-4 text-center"></i><span id="themeText">Light Mode</span></span>
                         <label class="relative inline-flex items-center cursor-pointer">
                             <input type="checkbox" id="darkModeToggle" class="sr-only peer" onchange="toggleDarkMode()">
-                            <div class="w-10 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-blue-600"></div>
+                            <div class="w-10 h-5 bg-slate-200 rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-blue-600"></div>
                         </label>
                     </div>
-
-                    <button onclick="openQrModal()" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/60 hover:text-slate-800 dark:hover:text-white font-medium text-sm transition-all">
-                        <i class="fa-solid fa-qrcode w-4 text-center text-teal-500"></i>
-                        <span>QR គាំទ្រទឹកតែ</span>
+                    <button onclick="openQrModal()" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/60 font-medium text-sm transition-all">
+                        <i class="fa-solid fa-qrcode w-4 text-center text-teal-500"></i><span>QR គាំទ្រទឹកតែ</span>
                     </button>
                 </div>
             </div>
@@ -173,53 +111,37 @@
             </div>
         </aside>
 
-        <!-- MAIN CONTENT AREA -->
+        <!-- MAIN CONTENT -->
         <main class="flex-1 flex flex-col p-4 sm:p-6 overflow-x-hidden">
-
-            <!-- TOP GRADIENT HEADER BAR -->
             <header class="top-gradient-bar rounded-2xl p-2.5 sm:px-5 sm:py-3 flex flex-wrap items-center justify-between gap-3 shadow-md mb-6 relative">
                 <div class="flex items-center gap-3 flex-1 min-w-[200px]">
-                    <button onclick="toggleSidebar()" class="lg:hidden w-10 h-10 rounded-xl bg-white/25 hover:bg-white/35 text-white flex items-center justify-center transition">
-                        <i class="fa-solid fa-bars"></i>
-                    </button>
-
+                    <button onclick="toggleSidebar()" class="lg:hidden w-10 h-10 rounded-xl bg-white/25 hover:bg-white/35 text-white flex items-center justify-center transition"><i class="fa-solid fa-bars"></i></button>
                     <div class="relative flex-1 max-w-md">
                         <input id="globalSearchInput" type="text" oninput="handleSearch(this.value)" placeholder="ស្វែងរកកម្មវិធី (Search software, version, category)..." class="w-full pl-4 pr-10 py-2 rounded-xl bg-white/25 hover:bg-white/30 focus:bg-white/95 text-white focus:text-slate-800 placeholder-white/85 focus:placeholder-slate-400 text-sm outline-none transition-all backdrop-blur-sm border border-white/20">
                         <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-1/2 -translate-y-1/2 text-white/90 pointer-events-none"></i>
                     </div>
                 </div>
 
-                <!-- Right Header Actions: Telegram + QR (ជិតកន្លែងជូនដំណឹង) + Notification -->
                 <div class="flex items-center gap-2 sm:gap-2.5 relative">
                     <a href="https://t.me/Khav_Junior" target="_blank" rel="noopener" class="hidden sm:flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/25 hover:bg-white/35 text-white text-xs font-semibold backdrop-blur-sm border border-white/20 transition shadow-sm">
-                        <i class="fa-brands fa-telegram"></i>
-                        <span>@Khav_Junior</span>
+                        <i class="fa-brands fa-telegram"></i><span>@Khav_Junior</span>
                     </a>
-
                     <button onclick="openUploadModal()" class="hidden md:flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/25 hover:bg-white/35 text-white text-xs font-semibold backdrop-blur-sm border border-white/20 transition shadow-sm">
-                        <i class="fa-solid fa-cloud-arrow-up"></i>
-                        <span>+ អាប់ឡូត</span>
+                        <i class="fa-solid fa-cloud-arrow-up"></i><span>+ អាប់ឡូត</span>
                     </button>
-
-                    <!-- QR Button right next to Notifications -->
                     <button onclick="toggleQrPopover()" class="px-3 h-10 rounded-xl bg-white/25 hover:bg-white/35 text-white flex items-center gap-1.5 text-xs font-semibold backdrop-blur-sm border border-white/20 transition" title="QR គាំទ្រទឹកតែ">
-                        <i class="fa-solid fa-qrcode"></i>
-                        <span class="hidden sm:inline">QR</span>
+                        <i class="fa-solid fa-qrcode"></i><span class="hidden sm:inline">QR</span>
                     </button>
-
-                    <!-- Notification Button -->
                     <button onclick="toggleNotifPopover()" class="w-10 h-10 rounded-xl bg-white/20 hover:bg-white/30 text-white flex items-center justify-center transition relative" title="ជូនដំណឹង">
                         <i class="fa-regular fa-bell"></i>
                         <span class="absolute top-1.5 right-1.5 w-4 h-4 bg-white text-orange-600 font-bold text-[10px] rounded-full flex items-center justify-center shadow">3</span>
                     </button>
 
-                    <!-- QR Popover (ជិតកន្លែងជូនដំណឹង) -->
+                    <!-- QR Popover -->
                     <div id="qrPopover" class="hidden absolute right-10 top-12 w-64 bg-white dark:bg-darkCard rounded-2xl shadow-2xl border border-slate-100 dark:border-slate-700 p-4 z-50 text-center animate-fade-in">
                         <div class="flex items-center justify-between mb-2">
                             <span class="font-bold text-xs text-slate-800 dark:text-white">☕ គាំទ្រទឹកតែ (QR.jpg)</span>
-                            <button onclick="toggleQrPopover()" class="text-slate-400 hover:text-slate-700 dark:hover:text-white text-xs">
-                                <i class="fa-solid fa-xmark"></i>
-                            </button>
+                            <button onclick="toggleQrPopover()" class="text-slate-400 hover:text-slate-700 dark:hover:text-white text-xs"><i class="fa-solid fa-xmark"></i></button>
                         </div>
                         <div class="bg-slate-50 p-2 rounded-xl border border-dashed border-slate-300 inline-block">
                             <img src="QR.jpg" onerror="this.src='https://placehold.co/180x180/FFFFFF/0D9488?text=QR.jpg'" alt="QR Code" class="w-40 h-40 object-cover rounded-lg block mx-auto">
@@ -234,9 +156,7 @@
                     <div id="notifPopover" class="hidden absolute right-0 top-12 w-72 bg-white dark:bg-darkCard rounded-2xl shadow-2xl border border-slate-100 dark:border-slate-700 p-4 z-50 animate-fade-in">
                         <div class="flex items-center justify-between mb-3">
                             <span class="font-bold text-xs text-slate-800 dark:text-white">🔔 ការជូនដំណឹង</span>
-                            <button onclick="toggleNotifPopover()" class="text-slate-400 hover:text-slate-700 dark:hover:text-white text-xs">
-                                <i class="fa-solid fa-xmark"></i>
-                            </button>
+                            <button onclick="toggleNotifPopover()" class="text-slate-400 hover:text-slate-700 dark:hover:text-white text-xs"><i class="fa-solid fa-xmark"></i></button>
                         </div>
                         <div class="space-y-2 text-xs">
                             <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70">
@@ -244,10 +164,7 @@
                                 <a href="https://t.me/Khav_Junior" target="_blank" rel="noopener" class="text-sky-600 dark:text-sky-400 hover:underline">@Khav_Junior</a>
                             </div>
                             <div class="p-2.5 rounded-xl bg-teal-50/70 dark:bg-teal-900/20 flex items-center justify-between">
-                                <div>
-                                    <p class="font-semibold text-slate-800 dark:text-white">គាំទ្រទឹកតែ (QR)</p>
-                                    <p class="text-[11px] text-slate-500">បើកមើល QR.jpg ធំ</p>
-                                </div>
+                                <div><p class="font-semibold text-slate-800 dark:text-white">គាំទ្រទឹកតែ (QR)</p><p class="text-[11px] text-slate-500">បើកមើល QR.jpg ធំ</p></div>
                                 <button onclick="toggleNotifPopover(); openQrModal();" class="px-2.5 py-1 rounded-lg bg-teal-600 text-white text-[11px] font-semibold">បើក QR</button>
                             </div>
                         </div>
@@ -264,7 +181,6 @@
                             <span class="text-[11px] px-2 py-0.5 rounded-full bg-teal-50 dark:bg-teal-900/30 text-teal-600 dark:text-teal-400 font-medium">3,000+ Apps</span>
                         </div>
                         <p class="text-xs text-slate-400 mb-5">បែងចែកតាមប្រភេទប្រព័ន្ធប្រតិបត្តិការ (OS)</p>
-
                         <div class="relative flex items-center justify-center my-3">
                             <svg viewBox="0 0 180 180" class="w-44 h-44 transform -rotate-90">
                                 <circle cx="90" cy="90" r="68" fill="none" stroke="currentColor" stroke-width="18" class="text-slate-100 dark:text-slate-800"></circle>
@@ -278,46 +194,11 @@
                                 <span class="text-[11px] text-slate-400">សរុបកម្មវិធី</span>
                             </div>
                         </div>
-
                         <div class="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-2 gap-3 mt-5 pt-4 border-t border-slate-100 dark:border-slate-800">
-                            <div class="flex items-center gap-2">
-                                <span class="w-2.5 h-2.5 rounded-full bg-[#00A896] shrink-0"></span>
-                                <div><div class="text-[11px] text-slate-400">Windows (42%)</div><div class="font-bold text-sm text-slate-800 dark:text-white">1,260</div></div>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <span class="w-2.5 h-2.5 rounded-full bg-[#38BDF8] shrink-0"></span>
-                                <div><div class="text-[11px] text-slate-400">macOS (22%)</div><div class="font-bold text-sm text-slate-800 dark:text-white">660</div></div>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <span class="w-2.5 h-2.5 rounded-full bg-[#FB923C] shrink-0"></span>
-                                <div><div class="text-[11px] text-slate-400">Android (20%)</div><div class="font-bold text-sm text-slate-800 dark:text-white">600</div></div>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <span class="w-2.5 h-2.5 rounded-full bg-[#A78BFA] shrink-0"></span>
-                                <div><div class="text-[11px] text-slate-400">Utilities (16%)</div><div class="font-bold text-sm text-slate-800 dark:text-white">480</div></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="bg-card dark:bg-darkCard rounded-2xl p-5 shadow-card border border-slate-100/80 dark:border-slate-800 flex-1">
-                        <div class="flex items-center justify-between mb-4">
-                            <div>
-                                <h3 class="font-bold text-slate-800 dark:text-white text-base">សកម្មភាពថ្មីៗ / Activity</h3>
-                                <p class="text-xs text-slate-400">កម្មវិធីដែលទើបអាប់ដេត</p>
-                            </div>
-                            <a href="https://t.me/Khav_Junior" target="_blank" rel="noopener" class="text-xs text-sky-500 font-semibold hover:underline">@Khav_Junior</a>
-                        </div>
-                        <div class="space-y-3">
-                            <div class="p-3 rounded-xl bg-teal-50/70 dark:bg-teal-900/20 border border-teal-100 dark:border-teal-800/40 flex items-start gap-3">
-                                <div class="w-9 h-9 rounded-lg bg-teal-500 text-white flex items-center justify-center shrink-0"><i class="fa-brands fa-windows"></i></div>
-                                <div class="min-w-0 flex-1">
-                                    <div class="flex justify-between items-center">
-                                        <p class="font-semibold text-xs text-slate-800 dark:text-white truncate">Adobe Photoshop 2026</p>
-                                        <span class="text-[10px] text-teal-600 dark:text-teal-400">2m ago</span>
-                                    </div>
-                                    <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">អាប់ឡូតរួចរាល់លើទំព័រទី 1 ទំហំ 3.8 GB</p>
-                                </div>
-                            </div>
+                            <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#00A896] shrink-0"></span><div><div class="text-[11px] text-slate-400">Windows (42%)</div><div class="font-bold text-sm text-slate-800 dark:text-white">1,260</div></div></div>
+                            <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#38BDF8] shrink-0"></span><div><div class="text-[11px] text-slate-400">macOS (22%)</div><div class="font-bold text-sm text-slate-800 dark:text-white">660</div></div></div>
+                            <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#FB923C] shrink-0"></span><div><div class="text-[11px] text-slate-400">Android (20%)</div><div class="font-bold text-sm text-slate-800 dark:text-white">600</div></div></div>
+                            <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#A78BFA] shrink-0"></span><div><div class="text-[11px] text-slate-400">Utilities (16%)</div><div class="font-bold text-sm text-slate-800 dark:text-white">480</div></div></div>
                         </div>
                     </div>
                 </div>
@@ -325,86 +206,36 @@
                 <div class="xl:col-span-8 flex flex-col gap-5">
                     <div class="bg-card dark:bg-darkCard rounded-2xl p-5 shadow-card border border-slate-100/80 dark:border-slate-800">
                         <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-                            <div>
-                                <h3 class="font-bold text-slate-800 dark:text-white text-base">ប្រភេទកម្មវិធី / Categories</h3>
-                                <p class="text-xs text-slate-400">ចុចដើម្បីច្រោះមើលកម្មវិធីតាមប្រភេទ</p>
-                            </div>
-                            <button onclick="openUploadModal()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-glow transition flex items-center gap-2">
-                                <i class="fa-solid fa-plus"></i>
-                                <span>Add New Software</span>
-                            </button>
+                            <div><h3 class="font-bold text-slate-800 dark:text-white text-base">ប្រភេទកម្មវិធី / Categories</h3><p class="text-xs text-slate-400">ចុចដើម្បីច្រោះមើលកម្មវិធីតាមប្រភេទ</p></div>
+                            <button onclick="openUploadModal()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-glow transition flex items-center gap-2"><i class="fa-solid fa-plus"></i><span>Add New Software</span></button>
                         </div>
-
                         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                            <button onclick="filterByCategory('Windows')" class="text-left p-4 rounded-2xl bg-slate-50/80 dark:bg-slate-800/60 hover:bg-teal-50/60 border border-slate-100 dark:border-slate-700/60 transition group">
-                                <span class="inline-block px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-teal-100 text-teal-700 mb-2.5">PC Software</span>
-                                <p class="font-bold text-sm text-slate-800 dark:text-white group-hover:text-teal-600">Windows Apps</p>
-                                <p class="text-[11px] text-slate-400 mt-1">1,260+ កម្មវិធីកុំព្យូទ័រ</p>
-                            </button>
-                            <button onclick="filterByCategory('Android')" class="text-left p-4 rounded-2xl bg-slate-50/80 dark:bg-slate-800/60 hover:bg-blue-50/60 border border-slate-100 dark:border-slate-700/60 transition group">
-                                <span class="inline-block px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-blue-100 text-blue-700 mb-2.5">Mobile Apps</span>
-                                <p class="font-bold text-sm text-slate-800 dark:text-white group-hover:text-blue-600">Android / APK</p>
-                                <p class="text-[11px] text-slate-400 mt-1">600+ កម្មវិធីទូរស័ព្ទ</p>
-                            </button>
-                            <button onclick="filterByCategory('IPC Drivers')" class="text-left p-4 rounded-2xl bg-slate-50/80 dark:bg-slate-800/60 hover:bg-orange-50/60 border border-slate-100 dark:border-slate-700/60 transition group">
-                                <span class="inline-block px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-orange-100 text-orange-700 mb-2.5">Drivers & IPC</span>
-                                <p class="font-bold text-sm text-slate-800 dark:text-white group-hover:text-orange-600">IPC Drivers</p>
-                                <p class="text-[11px] text-slate-400 mt-1">480+ ដ្រាយវ័រសំខាន់ៗ</p>
-                            </button>
-                            <button onclick="filterByCategory('Utilities')" class="text-left p-4 rounded-2xl bg-slate-50/80 dark:bg-slate-800/60 hover:bg-purple-50/60 border border-slate-100 dark:border-slate-700/60 transition group">
-                                <span class="inline-block px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-purple-100 text-purple-700 mb-2.5">Tools & Patch</span>
-                                <p class="font-bold text-sm text-slate-800 dark:text-white group-hover:text-purple-600">Utilities & Tools</p>
-                                <p class="text-[11px] text-slate-400 mt-1">660+ ឧបករណ៍ជំនួយ</p>
-                            </button>
+                            <button onclick="filterByCategory('Windows')" class="text-left p-4 rounded-2xl bg-slate-50/80 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60 transition"><span class="inline-block px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-teal-100 text-teal-700 mb-2.5">PC Software</span><p class="font-bold text-sm text-slate-800 dark:text-white">Windows Apps</p><p class="text-[11px] text-slate-400 mt-1">1,260+ កម្មវិធីកុំព្យូទ័រ</p></button>
+                            <button onclick="filterByCategory('Android')" class="text-left p-4 rounded-2xl bg-slate-50/80 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60 transition"><span class="inline-block px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-blue-100 text-blue-700 mb-2.5">Mobile Apps</span><p class="font-bold text-sm text-slate-800 dark:text-white">Android / APK</p><p class="text-[11px] text-slate-400 mt-1">600+ កម្មវិធីទូរស័ព្ទ</p></button>
+                            <button onclick="filterByCategory('IPC Drivers')" class="text-left p-4 rounded-2xl bg-slate-50/80 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60 transition"><span class="inline-block px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-orange-100 text-orange-700 mb-2.5">Drivers & IPC</span><p class="font-bold text-sm text-slate-800 dark:text-white">IPC Drivers</p><p class="text-[11px] text-slate-400 mt-1">480+ ដ្រាយវ័រសំខាន់ៗ</p></button>
+                            <button onclick="filterByCategory('Utilities')" class="text-left p-4 rounded-2xl bg-slate-50/80 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60 transition"><span class="inline-block px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-purple-100 text-purple-700 mb-2.5">Tools & Patch</span><p class="font-bold text-sm text-slate-800 dark:text-white">Utilities & Tools</p><p class="text-[11px] text-slate-400 mt-1">660+ ឧបករណ៍ជំនួយ</p></button>
                         </div>
                     </div>
 
                     <div class="bg-card dark:bg-darkCard rounded-2xl p-5 shadow-card border border-slate-100/80 dark:border-slate-800 flex-1">
-                        <div class="mb-4">
-                            <h3 class="font-bold text-slate-800 dark:text-white text-base">ស្ថិតិទូទៅ / System Overview</h3>
-                            <p class="text-xs text-slate-400">សង្ខេបទិន្នន័យលើប្រព័ន្ធ KHAV SOFTWARE IPC</p>
-                        </div>
-
                         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
                             <div class="lg:col-span-7 grid grid-cols-2 gap-3.5">
-                                <div class="stat-teal rounded-2xl p-4 text-white flex items-center justify-between shadow-sm">
-                                    <div><div id="statTotalApps" class="text-2xl font-bold">3,000+</div><div class="text-[11px] text-white/85 mt-0.5">កម្មវិធីសរុប</div></div>
-                                    <div class="w-10 h-10 rounded-full bg-white text-teal-600 flex items-center justify-center"><i class="fa-solid fa-cubes"></i></div>
-                                </div>
-                                <div class="stat-orange rounded-2xl p-4 text-white flex items-center justify-between shadow-sm">
-                                    <div><div class="text-2xl font-bold">300</div><div class="text-[11px] text-white/85 mt-0.5">ទំព័រសរុប</div></div>
-                                    <div class="w-10 h-10 rounded-full bg-white text-orange-500 flex items-center justify-center"><i class="fa-solid fa-copy"></i></div>
-                                </div>
-                                <div class="stat-blue rounded-2xl p-4 text-white flex items-center justify-between shadow-sm">
-                                    <div><div id="statTodayDownloads" class="text-2xl font-bold">1,248</div><div class="text-[11px] text-white/85 mt-0.5">ទាញយកថ្ងៃនេះ</div></div>
-                                    <div class="w-10 h-10 rounded-full bg-white text-blue-500 flex items-center justify-center"><i class="fa-solid fa-download"></i></div>
-                                </div>
-                                <div class="stat-coral rounded-2xl p-4 text-white flex items-center justify-between shadow-sm">
-                                    <div><div class="text-2xl font-bold">1.8 TB</div><div class="text-[11px] text-white/85 mt-0.5">ទំហំផ្ទុក</div></div>
-                                    <div class="w-10 h-10 rounded-full bg-white text-rose-500 flex items-center justify-center"><i class="fa-solid fa-hard-drive"></i></div>
-                                </div>
+                                <div class="stat-teal rounded-2xl p-4 text-white flex items-center justify-between"><div><div id="statTotalApps" class="text-2xl font-bold">3,000+</div><div class="text-[11px] text-white/85 mt-0.5">កម្មវិធីសរុប</div></div><div class="w-10 h-10 rounded-full bg-white text-teal-600 flex items-center justify-center"><i class="fa-solid fa-cubes"></i></div></div>
+                                <div class="stat-orange rounded-2xl p-4 text-white flex items-center justify-between"><div><div class="text-2xl font-bold">300</div><div class="text-[11px] text-white/85 mt-0.5">ទំព័រសរុប</div></div><div class="w-10 h-10 rounded-full bg-white text-orange-500 flex items-center justify-center"><i class="fa-solid fa-copy"></i></div></div>
+                                <div class="stat-blue rounded-2xl p-4 text-white flex items-center justify-between"><div><div id="statTodayDownloads" class="text-2xl font-bold">1,248</div><div class="text-[11px] text-white/85 mt-0.5">ទាញយកថ្ងៃនេះ</div></div><div class="w-10 h-10 rounded-full bg-white text-blue-500 flex items-center justify-center"><i class="fa-solid fa-download"></i></div></div>
+                                <div class="stat-coral rounded-2xl p-4 text-white flex items-center justify-between"><div><div class="text-2xl font-bold">1.8 TB</div><div class="text-[11px] text-white/85 mt-0.5">ទំហំផ្ទុក</div></div><div class="w-10 h-10 rounded-full bg-white text-rose-500 flex items-center justify-center"><i class="fa-solid fa-hard-drive"></i></div></div>
                             </div>
-
                             <div class="lg:col-span-5 featured-gradient-card rounded-2xl p-5 text-white flex flex-col justify-between shadow-md">
-                                <div class="flex justify-between items-start">
-                                    <span class="px-2.5 py-1 rounded-full bg-white/25 backdrop-blur-sm text-[10px] font-semibold">Cloud Storage Ready</span>
-                                    <a href="https://t.me/Khav_Junior" target="_blank" rel="noopener" class="text-xs underline">@Khav_Junior</a>
-                                </div>
-                                <div class="my-3">
-                                    <p class="text-xs text-white/85">ចំនួនទាញយកសរុប (Total Downloads)</p>
-                                    <div id="bannerTotalDownloads" class="text-3xl font-bold tracking-tight mt-1">48,290+</div>
-                                </div>
-                                <button onclick="openUploadModal()" class="w-fit px-3.5 py-1.5 rounded-xl bg-white/25 hover:bg-white/35 backdrop-blur-sm border border-white/30 text-xs font-semibold transition flex items-center gap-2">
-                                    <i class="fa-solid fa-cloud-arrow-up"></i>
-                                    <span>អាប់ឡូតកម្មវិធីថ្មី</span>
-                                </button>
+                                <div class="flex justify-between items-start"><span class="px-2.5 py-1 rounded-full bg-white/25 text-[10px] font-semibold">Official Links Ready</span><a href="https://t.me/Khav_Junior" target="_blank" rel="noopener" class="text-xs underline">@Khav_Junior</a></div>
+                                <div class="my-3"><p class="text-xs text-white/85">ចំនួនទាញយកសរុប</p><div id="bannerTotalDownloads" class="text-3xl font-bold tracking-tight mt-1">48,290+</div></div>
+                                <button onclick="openUploadModal()" class="w-fit px-3.5 py-1.5 rounded-xl bg-white/25 hover:bg-white/35 border border-white/30 text-xs font-semibold transition flex items-center gap-2"><i class="fa-solid fa-cloud-arrow-up"></i><span>អាប់ឡូតកម្មវិធីថ្មី</span></button>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- MAIN SOFTWARE LIST (300 PAGES) -->
+            <!-- SOFTWARE LIST (300 PAGES) -->
             <section id="softwareListSection" class="bg-card dark:bg-darkCard rounded-2xl p-5 shadow-card border border-slate-100/80 dark:border-slate-800">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
                     <div>
@@ -412,26 +243,14 @@
                             <h3 class="font-bold text-slate-800 dark:text-white text-lg">បញ្ជីកម្មវិធីទាញយក / Software List</h3>
                             <span id="activeCategoryBadge" class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-blue-100 text-blue-600 cursor-pointer" onclick="filterByCategory('All')"></span>
                         </div>
-                        <p class="text-xs text-slate-400 mt-0.5">
-                            កំពុងបង្ហាញទំព័រទី <span id="currentPageLabel" class="font-bold text-blue-600 dark:text-blue-400">1</span> ក្នុងចំណោម <span class="font-bold text-slate-700 dark:text-slate-300">300</span> ទំព័រ (10 កម្មវិធី/ទំព័រ)
-                        </p>
+                        <p class="text-xs text-slate-400 mt-0.5">កំពុងបង្ហាញទំព័រទី <span id="currentPageLabel" class="font-bold text-blue-600 dark:text-blue-400">1</span> ក្នុងចំណោម <span class="font-bold">300</span> ទំព័រ</p>
                     </div>
-
                     <div class="flex flex-wrap items-center gap-2.5">
                         <select id="sortSelect" onchange="handleSort(this.value)" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium outline-none">
-                            <option value="newest">តម្រៀប៖ ថ្មីបំផុត (Newest)</option>
-                            <option value="downloads">តម្រៀប៖ ទាញយកច្រើន (Popular)</option>
+                            <option value="newest">តម្រៀប៖ ថ្មីបំផុត</option>
+                            <option value="downloads">តម្រៀប៖ ទាញយកច្រើន</option>
                         </select>
-
-                        <div class="flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
-                            <button id="listViewBtn" onclick="setViewMode('list')" class="w-8 h-7 rounded-lg bg-white dark:bg-slate-700 text-blue-600 shadow-sm flex items-center justify-center text-xs"><i class="fa-solid fa-list"></i></button>
-                            <button id="gridViewBtn" onclick="setViewMode('grid')" class="w-8 h-7 rounded-lg text-slate-500 flex items-center justify-center text-xs"><i class="fa-solid fa-grip"></i></button>
-                        </div>
-
-                        <button onclick="openUploadModal()" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm transition flex items-center gap-1.5">
-                            <i class="fa-solid fa-cloud-arrow-up"></i>
-                            <span>អាប់ឡូតថ្មី</span>
-                        </button>
+                        <button onclick="openUploadModal()" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition flex items-center gap-1.5"><i class="fa-solid fa-cloud-arrow-up"></i><span>អាប់ឡូតថ្មី</span></button>
                     </div>
                 </div>
 
@@ -439,18 +258,13 @@
 
                 <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800 flex flex-col lg:flex-row items-center justify-between gap-4">
                     <div class="flex flex-wrap items-center justify-center gap-1.5">
-                        <button id="prevPageBtn" onclick="goToPage(state.currentPage - 1)" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-medium disabled:opacity-40 flex items-center gap-1.5">
-                            <i class="fa-solid fa-arrow-left text-[10px]"></i><span>Previous</span>
-                        </button>
+                        <button id="prevPageBtn" onclick="goToPage(state.currentPage - 1)" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-medium disabled:opacity-40">Previous</button>
                         <div id="paginationNumbers" class="flex items-center gap-1"></div>
-                        <button id="nextPageBtn" onclick="goToPage(state.currentPage + 1)" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-medium disabled:opacity-40 flex items-center gap-1.5">
-                            <span>Next</span><i class="fa-solid fa-arrow-right text-[10px]"></i>
-                        </button>
+                        <button id="nextPageBtn" onclick="goToPage(state.currentPage + 1)" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-medium disabled:opacity-40">Next</button>
                     </div>
-
                     <form onsubmit="handleJumpPage(event)" class="flex items-center gap-2">
                         <span class="text-xs text-slate-400">ទៅកាន់ទំព័រ (1-300):</span>
-                        <input id="jumpPageInput" type="number" min="1" max="300" placeholder="1-300" class="w-20 px-2.5 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-center outline-none focus:border-blue-500">
+                        <input id="jumpPageInput" type="number" min="1" max="300" placeholder="1-300" class="w-20 px-2.5 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-center outline-none">
                         <button type="submit" class="px-3 py-1.5 rounded-xl bg-slate-800 dark:bg-blue-600 text-white text-xs font-semibold">Go</button>
                     </form>
                 </div>
@@ -463,45 +277,18 @@
         <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs" onclick="closeUploadModal()"></div>
         <div class="relative bg-white dark:bg-darkCard rounded-3xl shadow-2xl w-full max-w-lg p-6 z-10 animate-fade-in border border-slate-100 dark:border-slate-700">
             <div class="flex items-center justify-between mb-5">
-                <div>
-                    <h3 class="font-bold text-lg text-slate-800 dark:text-white">អាប់ឡូតកម្មវិធីថ្មី / Upload Software</h3>
-                    <p class="text-xs text-slate-400">បញ្ចូលព័ត៌មានកម្មវិធីដើម្បីបង្ហាញលើទំព័រ Index</p>
-                </div>
+                <h3 class="font-bold text-lg text-slate-800 dark:text-white">អាប់ឡូតកម្មវិធីថ្មី / Upload Software</h3>
                 <button onclick="closeUploadModal()" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <form id="uploadForm" onsubmit="handleUploadSubmit(event)" class="space-y-4">
-                <div>
-                    <label class="block text-xs font-semibold mb-1.5">ឈ្មោះកម្មវិធី *</label>
-                    <input id="upName" type="text" required placeholder="ឧ. Adobe Illustrator 2026" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none">
-                </div>
+                <div><label class="block text-xs font-semibold mb-1.5">ឈ្មោះកម្មវិធី *</label><input id="upName" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none"></div>
                 <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-semibold mb-1.5">កំណែ *</label>
-                        <input id="upVersion" type="text" required placeholder="v28.1.0" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold mb-1.5">ទំហំ *</label>
-                        <input id="upSize" type="text" required placeholder="1.4 GB" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none">
-                    </div>
+                    <div><label class="block text-xs font-semibold mb-1.5">កំណែ *</label><input id="upVersion" type="text" required placeholder="v28.1.0" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none"></div>
+                    <div><label class="block text-xs font-semibold mb-1.5">ទំហំ *</label><input id="upSize" type="text" required placeholder="1.4 GB" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none"></div>
                 </div>
-                <div>
-                    <label class="block text-xs font-semibold mb-1.5">ប្រភេទ *</label>
-                    <select id="upCategory" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none">
-                        <option value="Windows">Windows (PC Software)</option>
-                        <option value="macOS">macOS</option>
-                        <option value="Android">Android (APK)</option>
-                        <option value="IPC Drivers">IPC Drivers</option>
-                        <option value="Utilities">Utilities & Tools</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold mb-1.5">តំណទាញយក (URL)</label>
-                    <input id="upUrl" type="url" placeholder="https://example.com/download/app.zip" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none">
-                </div>
-                <div class="pt-2 flex items-center justify-end gap-2.5">
-                    <button type="button" onclick="closeUploadModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold">បោះបង់</button>
-                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-blue-600 text-white text-xs font-semibold shadow-glow">អាប់ឡូតឥឡូវនេះ</button>
-                </div>
+                <div><label class="block text-xs font-semibold mb-1.5">ប្រភេទ *</label><select id="upCategory" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none"><option value="Windows">Windows</option><option value="macOS">macOS</option><option value="Android">Android</option><option value="IPC Drivers">IPC Drivers</option><option value="Utilities">Utilities</option></select></div>
+                <div><label class="block text-xs font-semibold mb-1.5">តំណទាញយក (URL)</label><input id="upUrl" type="url" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm outline-none"></div>
+                <div class="pt-2 flex justify-end gap-2.5"><button type="button" onclick="closeUploadModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold">បោះបង់</button><button type="submit" class="px-5 py-2.5 rounded-xl bg-blue-600 text-white text-xs font-semibold shadow-glow">អាប់ឡូតឥឡូវនេះ</button></div>
             </form>
         </div>
     </div>
@@ -512,15 +299,8 @@
         <div class="relative bg-white dark:bg-darkCard rounded-3xl shadow-2xl w-full max-w-sm p-6 z-10 text-center animate-fade-in border border-slate-100 dark:border-slate-700">
             <h3 class="font-bold text-base text-slate-800 dark:text-white mb-1">☕ គាំទ្រទឹកតែ KHAV SOFTWARE IPC</h3>
             <p class="text-xs text-slate-400 mb-4">ស្កេន QR.jpg ឬទាក់ទង @Khav_Junior</p>
-            <div class="bg-slate-50 p-3 rounded-2xl border border-dashed border-slate-300 inline-block">
-                <img src="QR.jpg" onerror="this.src='https://placehold.co/240x240/FFFFFF/0D9488?text=QR.jpg'" alt="QR Code" class="w-52 h-52 object-cover rounded-xl mx-auto">
-            </div>
-            <div class="mt-4 flex items-center justify-center gap-2">
-                <a href="https://t.me/Khav_Junior" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-sky-500 text-white text-xs font-semibold flex items-center gap-1.5">
-                    <i class="fa-brands fa-telegram"></i> @Khav_Junior
-                </a>
-                <button onclick="closeQrModal()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold">បិទ</button>
-            </div>
+            <div class="bg-slate-50 p-3 rounded-2xl border border-dashed border-slate-300 inline-block"><img src="QR.jpg" onerror="this.src='https://placehold.co/240x240/FFFFFF/0D9488?text=QR.jpg'" alt="QR Code" class="w-52 h-52 object-cover rounded-xl mx-auto"></div>
+            <div class="mt-4 flex items-center justify-center gap-2"><a href="https://t.me/Khav_Junior" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-sky-500 text-white text-xs font-semibold flex items-center gap-1.5"><i class="fa-brands fa-telegram"></i> @Khav_Junior</a><button onclick="closeQrModal()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold">បិទ</button></div>
         </div>
     </div>
 
@@ -532,7 +312,6 @@
 
         const state = {
             currentPage: 1,
-            viewMode: 'list',
             searchQuery: '',
             categoryFilter: 'All',
             sortBy: 'newest',
@@ -541,17 +320,18 @@
             userUploads: JSON.parse(localStorage.getItem('khav_ipc_uploads') || '[]')
         };
 
+        // ភ្ជាប់ Link ហ្សីនស្រាប់ (លុប ឬប្តូរ url បានគ្រប់ពេល)
         const softwareTemplates = [
-            { base: "Adobe Photoshop CC", cat: "Windows", icon: "fa-brands fa-adobe", color: "bg-blue-100 text-blue-600 dark:bg-blue-900/40 dark:text-blue-400", size: "3.8 GB" },
-            { base: "Microsoft Office Pro Plus", cat: "Windows", icon: "fa-brands fa-microsoft", color: "bg-orange-100 text-orange-600 dark:bg-orange-900/40 dark:text-orange-400", size: "4.2 GB" },
-            { base: "KHAV IPC Driver Pack", cat: "IPC Drivers", icon: "fa-solid fa-microchip", color: "bg-teal-100 text-teal-600 dark:bg-teal-900/40 dark:text-teal-400", size: "850 MB" },
-            { base: "AutoCAD Architecture", cat: "Windows", icon: "fa-solid fa-compass-drafting", color: "bg-rose-100 text-rose-600 dark:bg-rose-900/40 dark:text-rose-400", size: "2.9 GB" },
-            { base: "WinRAR Archiver Pro", cat: "Utilities", icon: "fa-solid fa-file-zipper", color: "bg-purple-100 text-purple-600 dark:bg-purple-900/40 dark:text-purple-400", size: "4.5 MB" },
-            { base: "Final Cut Studio", cat: "macOS", icon: "fa-brands fa-apple", color: "bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200", size: "3.1 GB" },
-            { base: "CapCut Pro APK Mod", cat: "Android", icon: "fa-brands fa-android", color: "bg-emerald-100 text-emerald-600 dark:bg-emerald-900/40 dark:text-emerald-400", size: "145 MB" },
-            { base: "Internet Download Manager", cat: "Utilities", icon: "fa-solid fa-bolt", color: "bg-amber-100 text-amber-600 dark:bg-amber-900/40 dark:text-amber-400", size: "12.4 MB" },
-            { base: "Premiere Pro Video Suite", cat: "Windows", icon: "fa-solid fa-film", color: "bg-indigo-100 text-indigo-600 dark:bg-indigo-900/40 dark:text-indigo-400", size: "2.4 GB" },
-            { base: "Khmer Unicode Installer", cat: "Utilities", icon: "fa-solid fa-language", color: "bg-cyan-100 text-cyan-600 dark:bg-cyan-900/40 dark:text-cyan-400", size: "28 MB" }
+            { base: "Adobe Photoshop CC", cat: "Windows", icon: "fa-brands fa-adobe", color: "bg-blue-100 text-blue-600 dark:bg-blue-900/40 dark:text-blue-400", size: "3.8 GB", url: "https://www.adobe.com/products/photoshop.html" },
+            { base: "Microsoft Office Pro Plus", cat: "Windows", icon: "fa-brands fa-microsoft", color: "bg-orange-100 text-orange-600 dark:bg-orange-900/40 dark:text-orange-400", size: "4.2 GB", url: "https://www.microsoft.com/microsoft-365" },
+            { base: "KHAV IPC Driver Pack", cat: "IPC Drivers", icon: "fa-solid fa-microchip", color: "bg-teal-100 text-teal-600 dark:bg-teal-900/40 dark:text-teal-400", size: "850 MB", url: "https://www.intel.com/content/www/us/en/download-center/home.html" },
+            { base: "AutoCAD Architecture", cat: "Windows", icon: "fa-solid fa-compass-drafting", color: "bg-rose-100 text-rose-600 dark:bg-rose-900/40 dark:text-rose-400", size: "2.9 GB", url: "https://www.autodesk.com/products/autocad/overview" },
+            { base: "WinRAR Archiver Pro", cat: "Utilities", icon: "fa-solid fa-file-zipper", color: "bg-purple-100 text-purple-600 dark:bg-purple-900/40 dark:text-purple-400", size: "4.5 MB", url: "https://www.rarlab.com/" },
+            { base: "Final Cut Studio", cat: "macOS", icon: "fa-brands fa-apple", color: "bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200", size: "3.1 GB", url: "https://www.apple.com/final-cut-pro/" },
+            { base: "CapCut Pro APK Mod", cat: "Android", icon: "fa-brands fa-android", color: "bg-emerald-100 text-emerald-600 dark:bg-emerald-900/40 dark:text-emerald-400", size: "145 MB", url: "https://www.capcut.com/" },
+            { base: "Internet Download Manager", cat: "Utilities", icon: "fa-solid fa-bolt", color: "bg-amber-100 text-amber-600 dark:bg-amber-900/40 dark:text-amber-400", size: "12.4 MB", url: "https://www.internetdownloadmanager.com/" },
+            { base: "Premiere Pro Video Suite", cat: "Windows", icon: "fa-solid fa-film", color: "bg-indigo-100 text-indigo-600 dark:bg-indigo-900/40 dark:text-indigo-400", size: "2.4 GB", url: "https://www.adobe.com/products/premiere.html" },
+            { base: "Khmer Unicode Installer", cat: "Utilities", icon: "fa-solid fa-language", color: "bg-cyan-100 text-cyan-600 dark:bg-cyan-900/40 dark:text-cyan-400", size: "28 MB", url: "https://khmer-os.org/" }
         ];
 
         function getItemsForPage(page) {
@@ -574,6 +354,7 @@
                     version: `v${versionMajor}.${versionMinor}`,
                     category: tpl.cat,
                     size: tpl.size,
+                    url: tpl.url || '',
                     date: d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
                     downloads: dlCount,
                     icon: tpl.icon,
@@ -603,52 +384,33 @@
                 return;
             }
 
-            if (state.viewMode === 'list') {
-                const rows = items.map(item => `
-                    <tr class="border-b border-slate-100 dark:border-slate-800/70 hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
-                        <td class="py-3.5 pl-2 pr-4">
-                            <div class="flex items-center gap-3">
-                                <div class="w-10 h-10 rounded-xl ${item.color} flex items-center justify-center text-base shrink-0"><i class="${item.icon}"></i></div>
-                                <div>
-                                    <div class="flex items-center gap-2">
-                                        <span class="font-semibold text-sm text-slate-800 dark:text-white">${item.name}</span>
-                                        <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-700 font-medium">${item.version}</span>
-                                        ${item.isNew ? '<span class="text-[9px] px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold">NEW</span>' : ''}
-                                    </div>
-                                    <div class="text-[11px] text-slate-400 mt-0.5">${item.category} • ID #${item.id}</div>
+            const rows = items.map(item => `
+                <tr class="border-b border-slate-100 dark:border-slate-800/70 hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
+                    <td class="py-3.5 pl-2 pr-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl ${item.color} flex items-center justify-center text-base shrink-0"><i class="${item.icon}"></i></div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="font-semibold text-sm text-slate-800 dark:text-white">${item.name}</span>
+                                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-700 font-medium">${item.version}</span>
+                                    ${item.isNew ? '<span class="text-[9px] px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold">NEW</span>' : ''}
                                 </div>
+                                <div class="text-[11px] text-slate-400 mt-0.5">${item.category} • ID #${item.id}</div>
                             </div>
-                        </td>
-                        <td class="py-3.5 px-3 text-xs font-medium whitespace-nowrap">${item.size}</td>
-                        <td class="py-3.5 px-3 text-xs text-slate-400 whitespace-nowrap hidden sm:table-cell">${item.date}</td>
-                        <td class="py-3.5 px-3 text-xs text-slate-500 whitespace-nowrap hidden md:table-cell"><i class="fa-solid fa-download text-[10px] text-blue-500 mr-1"></i>${item.downloads.toLocaleString()}</td>
-                        <td class="py-3.5 pl-3 pr-2 text-right whitespace-nowrap">
-                            <button onclick="handleDownload('${item.name.replace(/'/g, "\\'")}', '${item.size}', '${item.url || ''}')" class="px-3.5 py-2 rounded-xl bg-blue-50 dark:bg-blue-900/30 hover:bg-blue-600 text-blue-600 dark:text-blue-400 hover:text-white text-xs font-semibold transition inline-flex items-center gap-1.5">
-                                <i class="fa-solid fa-cloud-arrow-down"></i><span>ទាញយក</span>
-                            </button>
-                        </td>
-                    </tr>
-                `).join('');
-                container.innerHTML = `<table class="w-full text-left border-collapse"><thead><tr class="text-[11px] uppercase text-slate-400 border-b border-slate-100 dark:border-slate-800"><th class="pb-3 pl-2">ឈ្មោះកម្មវិធី</th><th class="pb-3 px-3">ទំហំ</th><th class="pb-3 px-3 hidden sm:table-cell">កាលបរិច្ឆេទ</th><th class="pb-3 px-3 hidden md:table-cell">ទាញយក</th><th class="pb-3 pr-2 text-right">សកម្មភាព</th></tr></thead><tbody>${rows}</tbody></table>`;
-            } else {
-                const cards = items.map(item => `
-                    <div class="p-4 rounded-2xl bg-slate-50/70 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700/60 flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-start justify-between mb-3">
-                                <div class="w-11 h-11 rounded-xl ${item.color} flex items-center justify-center text-lg"><i class="${item.icon}"></i></div>
-                                <span class="text-[10px] px-2 py-0.5 rounded-full bg-white dark:bg-slate-700 font-semibold">${item.size}</span>
-                            </div>
-                            <h4 class="font-bold text-sm text-slate-800 dark:text-white line-clamp-1">${item.name}</h4>
-                            <p class="text-[11px] text-slate-400 mt-0.5">${item.category} • ${item.version}</p>
                         </div>
-                        <div class="mt-4 pt-3 border-t border-slate-200/60 dark:border-slate-700/60 flex items-center justify-between">
-                            <span class="text-[11px] text-slate-400">${item.downloads.toLocaleString()}</span>
-                            <button onclick="handleDownload('${item.name.replace(/'/g, "\\'")}', '${item.size}', '${item.url || ''}')" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-semibold">ទាញយក</button>
-                        </div>
-                    </div>
-                `).join('');
-                container.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">${cards}</div>`;
-            }
+                    </td>
+                    <td class="py-3.5 px-3 text-xs font-medium whitespace-nowrap">${item.size}</td>
+                    <td class="py-3.5 px-3 text-xs text-slate-400 whitespace-nowrap hidden sm:table-cell">${item.date}</td>
+                    <td class="py-3.5 px-3 text-xs text-slate-500 whitespace-nowrap hidden md:table-cell"><i class="fa-solid fa-download text-[10px] text-blue-500 mr-1"></i>${item.downloads.toLocaleString()}</td>
+                    <td class="py-3.5 pl-3 pr-2 text-right whitespace-nowrap">
+                        <button onclick="handleDownload('${item.name.replace(/'/g, "\\'")}', '${item.size}', '${encodeURIComponent(item.url || '')}')" class="px-3.5 py-2 rounded-xl bg-blue-50 dark:bg-blue-900/30 hover:bg-blue-600 text-blue-600 dark:text-blue-400 hover:text-white text-xs font-semibold transition inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i><span>ទាញយក</span>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+
+            container.innerHTML = `<table class="w-full text-left border-collapse"><thead><tr class="text-[11px] uppercase text-slate-400 border-b border-slate-100 dark:border-slate-800"><th class="pb-3 pl-2">ឈ្មោះកម្មវិធី</th><th class="pb-3 px-3">ទំហំ</th><th class="pb-3 px-3 hidden sm:table-cell">កាលបរិច្ឆេទ</th><th class="pb-3 px-3 hidden md:table-cell">ទាញយក</th><th class="pb-3 pr-2 text-right">សកម្មភាព</th></tr></thead><tbody>${rows}</tbody></table>`;
             renderPagination();
         }
 
@@ -682,29 +444,30 @@
         function handleJumpPage(e) {
             e.preventDefault();
             const val = parseInt(document.getElementById('jumpPageInput').value, 10);
-            if (!isNaN(val) && val >= 1 && val <= TOTAL_PAGES) {
-                goToPage(val);
-                document.getElementById('jumpPageInput').value = '';
-            } else {
-                showToast('សូមបញ្ចូលលេខទំព័រចន្លោះពី 1 ដល់ 300!', 'warning');
-            }
+            if (!isNaN(val) && val >= 1 && val <= TOTAL_PAGES) { goToPage(val); document.getElementById('jumpPageInput').value = ''; }
+            else showToast('សូមបញ្ចូលលេខទំព័រចន្លោះពី 1 ដល់ 300!', 'warning');
         }
 
         function scrollToSoftwareList() { document.getElementById('softwareListSection').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 
-        function handleDownload(name, size, url = '') {
+        function handleDownload(name, size, encodedUrl = '') {
+            const url = decodeURIComponent(encodedUrl || '');
             state.totalDownloads += 1;
             state.todayDownloads += 1;
             document.getElementById('statTodayDownloads').textContent = state.todayDownloads.toLocaleString();
             document.getElementById('bannerTotalDownloads').textContent = state.totalDownloads.toLocaleString() + '+';
             document.getElementById('sidebarDownloads').textContent = (state.totalDownloads / 1000).toFixed(1) + 'k';
-            showToast(`កំពុងចាប់ផ្ដើមទាញយក "${name}" (${size})...`, 'success');
-            if (url && url !== '#') window.open(url, '_blank', 'noopener');
+
+            if (url && url !== '#') {
+                showToast(`កំពុងបើកវេបសាយផ្លូវការសម្រាប់ "${name}"...`, 'success');
+                window.open(url, '_blank', 'noopener');
+            } else {
+                showToast(`មិនទាន់មាន Link សម្រាប់ "${name}" ទេ (អាចបន្ថែមក្នុង Upload)`, 'warning');
+            }
         }
 
         function handleSearch(val) { state.searchQuery = val; renderSoftware(); }
         function handleSort(val) { state.sortBy = val; renderSoftware(); }
-
         function filterByCategory(cat) {
             state.categoryFilter = cat;
             const badge = document.getElementById('activeCategoryBadge');
@@ -713,47 +476,13 @@
             renderSoftware();
             scrollToSoftwareList();
         }
-
-        function resetFilters() {
-            state.categoryFilter = 'All';
-            state.searchQuery = '';
-            document.getElementById('globalSearchInput').value = '';
-            document.getElementById('activeCategoryBadge').classList.add('hidden');
-            renderSoftware();
-        }
-
-        function setViewMode(mode) {
-            state.viewMode = mode;
-            renderSoftware();
-        }
-
-        function toggleQrPopover() {
-            document.getElementById('notifPopover').classList.add('hidden');
-            document.getElementById('qrPopover').classList.toggle('hidden');
-        }
-
-        function toggleNotifPopover() {
-            document.getElementById('qrPopover').classList.add('hidden');
-            document.getElementById('notifPopover').classList.toggle('hidden');
-        }
-
-        function openQrModal() {
-            const m = document.getElementById('qrModal');
-            m.classList.remove('hidden'); m.classList.add('flex');
-        }
-        function closeQrModal() {
-            const m = document.getElementById('qrModal');
-            m.classList.add('hidden'); m.classList.remove('flex');
-        }
-
-        function openUploadModal() {
-            const m = document.getElementById('uploadModal');
-            m.classList.remove('hidden'); m.classList.add('flex');
-        }
-        function closeUploadModal() {
-            const m = document.getElementById('uploadModal');
-            m.classList.add('hidden'); m.classList.remove('flex');
-        }
+        function resetFilters() { state.categoryFilter = 'All'; state.searchQuery = ''; document.getElementById('globalSearchInput').value = ''; document.getElementById('activeCategoryBadge').classList.add('hidden'); renderSoftware(); }
+        function toggleQrPopover() { document.getElementById('notifPopover').classList.add('hidden'); document.getElementById('qrPopover').classList.toggle('hidden'); }
+        function toggleNotifPopover() { document.getElementById('qrPopover').classList.add('hidden'); document.getElementById('notifPopover').classList.toggle('hidden'); }
+        function openQrModal() { const m = document.getElementById('qrModal'); m.classList.remove('hidden'); m.classList.add('flex'); }
+        function closeQrModal() { const m = document.getElementById('qrModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+        function openUploadModal() { const m = document.getElementById('uploadModal'); m.classList.remove('hidden'); m.classList.add('flex'); }
+        function closeUploadModal() { const m = document.getElementById('uploadModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
 
         function handleUploadSubmit(e) {
             e.preventDefault();
@@ -772,13 +501,9 @@
             };
             const style = iconMap[category] || iconMap['Utilities'];
 
-            state.userUploads.unshift({
-                id: `NEW-${state.userUploads.length + 1}`,
-                name, version, category, size, url,
-                date: 'Just now', downloads: 1, icon: style.icon, color: style.color, isNew: true
-            });
-
+            state.userUploads.unshift({ id: `NEW-${state.userUploads.length + 1}`, name, version, category, size, url, date: 'Just now', downloads: 1, icon: style.icon, color: style.color, isNew: true });
             localStorage.setItem('khav_ipc_uploads', JSON.stringify(state.userUploads));
+
             const newTotal = 3000 + state.userUploads.length;
             document.getElementById('sidebarTotalApps').textContent = newTotal.toLocaleString();
             document.getElementById('donutTotalLabel').textContent = newTotal.toLocaleString();
@@ -797,18 +522,8 @@
             document.getElementById('themeText').textContent = isDark ? 'Dark Mode' : 'Light Mode';
             document.getElementById('themeIcon').className = isDark ? 'fa-solid fa-sun w-4 text-center text-amber-400' : 'fa-solid fa-moon w-4 text-center';
         }
-
-        function toggleSidebar() {
-            document.getElementById('sidebar').classList.toggle('-translate-x-full');
-            document.getElementById('sidebarBackdrop').classList.toggle('hidden');
-        }
-
-        function switchNav(name, el) {
-            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
-            el.classList.add('active');
-            if (window.innerWidth < 1024) toggleSidebar();
-        }
-
+        function toggleSidebar() { document.getElementById('sidebar').classList.toggle('-translate-x-full'); document.getElementById('sidebarBackdrop').classList.toggle('hidden'); }
+        function switchNav(name, el) { document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active')); el.classList.add('active'); if (window.innerWidth < 1024) toggleSidebar(); }
         function showToast(message, type = 'success') {
             const container = document.getElementById('toastContainer');
             const colors = { success: 'bg-emerald-600 text-white', info: 'bg-slate-800 text-white', warning: 'bg-amber-500 text-white' };
@@ -818,7 +533,6 @@
             container.appendChild(toast);
             setTimeout(() => toast.remove(), 3000);
         }
-
         window.onload = () => renderSoftware();
     </script>
 </body>
