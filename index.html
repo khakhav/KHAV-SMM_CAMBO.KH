@@ -385,4 +385,290 @@
         };
 
         const softwareTemplates = [
-            { base: "Adobe Photoshop CC", cat: "Windows", icon: "fa-brands fa-adobe", color: "bg-blue-100 text-blue-600 dark:bg-blue-900/40 dark
+            { base: "Adobe Photoshop CC", cat: "Windows", icon: "fa-brands fa-adobe", color: "bg-blue-100 text-blue-600 dark:bg-blue-900/40 dark:text-blue-400", size: "3.8 GB", url: "https://www.adobe.com/products/photoshop.html" },
+            { base: "Microsoft Office Pro Plus", cat: "Windows", icon: "fa-brands fa-microsoft", color: "bg-orange-100 text-orange-600 dark:bg-orange-900/40 dark:text-orange-400", size: "4.2 GB", url: "https://www.microsoft.com/microsoft-365" },
+            { base: "KHAV IPC Driver Pack", cat: "IPC Drivers", icon: "fa-solid fa-microchip", color: "bg-teal-100 text-teal-600 dark:bg-teal-900/40 dark:text-teal-400", size: "850 MB", url: "https://www.intel.com/content/www/us/en/download-center/home.html" },
+            { base: "AutoCAD Architecture", cat: "Windows", icon: "fa-solid fa-compass-drafting", color: "bg-rose-100 text-rose-600 dark:bg-rose-900/40 dark:text-rose-400", size: "2.9 GB", url: "https://www.autodesk.com/products/autocad/overview" },
+            { base: "WinRAR Archiver Pro", cat: "Utilities", icon: "fa-solid fa-file-zipper", color: "bg-purple-100 text-purple-600 dark:bg-purple-900/40 dark:text-purple-400", size: "4.5 MB", url: "https://www.rarlab.com/" },
+            { base: "Final Cut Studio", cat: "macOS", icon: "fa-brands fa-apple", color: "bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200", size: "3.1 GB", url: "https://www.apple.com/final-cut-pro/" },
+            { base: "CapCut Pro APK Mod", cat: "Android", icon: "fa-brands fa-android", color: "bg-emerald-100 text-emerald-600 dark:bg-emerald-900/40 dark:text-emerald-400", size: "145 MB", url: "https://www.capcut.com/" },
+            { base: "Internet Download Manager", cat: "Utilities", icon: "fa-solid fa-bolt", color: "bg-amber-100 text-amber-600 dark:bg-amber-900/40 dark:text-amber-400", size: "12.4 MB", url: "https://www.internetdownloadmanager.com/" },
+            { base: "Premiere Pro Video Suite", cat: "Windows", icon: "fa-solid fa-film", color: "bg-indigo-100 text-indigo-600 dark:bg-indigo-900/40 dark:text-indigo-400", size: "2.4 GB", url: "https://www.adobe.com/products/premiere.html" },
+            { base: "Khmer Unicode Installer", cat: "Utilities", icon: "fa-solid fa-language", color: "bg-cyan-100 text-cyan-600 dark:bg-cyan-900/40 dark:text-cyan-400", size: "28 MB", url: "https://khmer-os.org/" }
+        ];
+
+        function formatCompact(num) {
+            if (num >= 1000000) return (num / 1000000).toFixed(2) + 'M';
+            if (num >= 1000) return (num / 1000).toFixed(1) + 'k';
+            return num.toLocaleString();
+        }
+
+        function getCommentsForItem(id) {
+            const custom = state.userComments[id] || [];
+            const seedIdx = Math.abs(id.split('').reduce((a, c) => a + c.charCodeAt(0), 0));
+            const base = [
+                { name: khmerNames[seedIdx % khmerNames.length], rating: 5, text: khmerComments[seedIdx % khmerComments.length], time: "2m ago" },
+                { name: khmerNames[(seedIdx + 5) % khmerNames.length], rating: 5, text: khmerComments[(seedIdx + 2) % khmerComments.length], time: "9m ago" }
+            ];
+            return [...custom, ...base];
+        }
+
+        function renderTicker() {
+            const entries = Array.from({ length: 16 }, (_, i) => {
+                const name = khmerNames[i % khmerNames.length];
+                const app = softwareTemplates[i % softwareTemplates.length].base;
+                return `<span class="whitespace-nowrap inline-flex items-center gap-1.5"><i class="fa-solid fa-bolt text-amber-500"></i><strong>${name}</strong> ទើបទាញយក <em>${app}</em> • ⭐ លឿន</span>`;
+            }).join('');
+            document.getElementById('liveTickerTrack').innerHTML = entries + entries;
+        }
+
+        function getItemsForPage(page) {
+            const items = [];
+            const startIndex = (page - 1) * ITEMS_PER_PAGE;
+            if (page === 1 && state.userUploads.length > 0) items.push(...state.userUploads);
+
+            const needed = ITEMS_PER_PAGE - items.length;
+            for (let i = 0; i < needed; i++) {
+                const globalIdx = startIndex + i;
+                const tpl = softwareTemplates[globalIdx % softwareTemplates.length];
+                const versionMajor = 2026 - Math.floor((page - 1) / 30);
+                const versionMinor = (globalIdx % 9) + 1;
+                const dlCount = 1000000 + ((globalIdx * 137) % 95000);
+                const d = new Date(2026, 11, 23);
+                d.setDate(d.getDate() - Math.floor(globalIdx / 4));
+                const id = `ipc-${globalIdx + 1}`;
+                items.push({
+                    id,
+                    name: `${tpl.base} ${versionMajor}`,
+                    version: `v${versionMajor}.${versionMinor}`,
+                    category: tpl.cat,
+                    size: tpl.size,
+                    url: tpl.url || '',
+                    date: d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+                    downloads: dlCount,
+                    commentsCount: getCommentsForItem(id).length + 120 + (globalIdx % 80),
+                    icon: tpl.icon,
+                    color: tpl.color,
+                    isNew: page === 1 && i < 2
+                });
+            }
+
+            let filtered = items;
+            if (state.categoryFilter !== 'All') filtered = filtered.filter(item => item.category === state.categoryFilter);
+            if (state.searchQuery.trim() !== '') {
+                const q = state.searchQuery.toLowerCase();
+                filtered = filtered.filter(item => item.name.toLowerCase().includes(q) || item.category.toLowerCase().includes(q) || item.version.toLowerCase().includes(q));
+            }
+            if (state.sortBy === 'downloads') filtered.sort((a, b) => b.downloads - a.downloads);
+            return filtered;
+        }
+
+        function renderSoftware() {
+            const container = document.getElementById('softwareContainer');
+            const items = getItemsForPage(state.currentPage);
+            document.getElementById('currentPageLabel').textContent = state.currentPage;
+
+            if (items.length === 0) {
+                container.innerHTML = `<div class="text-center py-12"><p class="font-semibold">រកមិនឃើញកម្មវិធីទេ</p><button onclick="resetFilters()" class="mt-4 px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-semibold">បង្ហាញទាំងអស់</button></div>`;
+                renderPagination();
+                return;
+            }
+
+            const rows = items.map(item => `
+                <tr class="border-b border-slate-100 dark:border-slate-800/70 hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
+                    <td class="py-3.5 pl-2 pr-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl ${item.color} flex items-center justify-center text-base shrink-0"><i class="${item.icon}"></i></div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="font-semibold text-sm text-slate-800 dark:text-white">${item.name}</span>
+                                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-700 font-medium">${item.version}</span>
+                                    ${item.isNew ? '<span class="text-[9px] px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold">NEW</span>' : ''}
+                                </div>
+                                <div class="text-[11px] text-slate-400 mt-0.5">${item.category} • ID #${item.id}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="py-3.5 px-3 text-xs font-medium whitespace-nowrap">${item.size}</td>
+                    <td class="py-3.5 px-3 text-xs text-slate-500 whitespace-nowrap hidden md:table-cell"><i class="fa-solid fa-download text-[10px] text-blue-500 mr-1"></i>${formatCompact(item.downloads)}</td>
+                    <td class="py-3.5 px-3 whitespace-nowrap">
+                        <button onclick="openCommentModal('${item.id}', '${item.name.replace(/'/g, "\\'")}')" class="px-2.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 text-xs font-semibold hover:bg-amber-100 transition inline-flex items-center gap-1">
+                            <i class="fa-regular fa-comment-dots"></i><span>មតិ (${item.commentsCount})</span>
+                        </button>
+                    </td>
+                    <td class="py-3.5 pl-3 pr-2 text-right whitespace-nowrap">
+                        <button onclick="handleDownload('${item.name.replace(/'/g, "\\'")}', '${item.size}', '${encodeURIComponent(item.url || '')}')" class="px-3.5 py-2 rounded-xl bg-blue-50 dark:bg-blue-900/30 hover:bg-blue-600 text-blue-600 dark:text-blue-400 hover:text-white text-xs font-semibold transition inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i><span>ទាញយក</span>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+
+            container.innerHTML = `<table class="w-full text-left border-collapse"><thead><tr class="text-[11px] uppercase text-slate-400 border-b border-slate-100 dark:border-slate-800"><th class="pb-3 pl-2">ឈ្មោះកម្មវិធី</th><th class="pb-3 px-3">ទំហំ</th><th class="pb-3 px-3 hidden md:table-cell">ទាញយក</th><th class="pb-3 px-3">មតិ</th><th class="pb-3 pr-2 text-right">សកម្មភាព</th></tr></thead><tbody>${rows}</tbody></table>`;
+            renderPagination();
+        }
+
+        function openCommentModal(id, name) {
+            state.activeCommentItemId = id;
+            document.getElementById('commentModalTitle').textContent = `💬 មតិសម្រាប់ ${name}`;
+            renderCommentList();
+            const m = document.getElementById('commentModal');
+            m.classList.remove('hidden'); m.classList.add('flex');
+        }
+        function closeCommentModal() {
+            const m = document.getElementById('commentModal');
+            m.classList.add('hidden'); m.classList.remove('flex');
+        }
+        function renderCommentList() {
+            const list = getCommentsForItem(state.activeCommentItemId);
+            document.getElementById('commentList').innerHTML = list.map(c => `
+                <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-700/60">
+                    <div class="flex items-center justify-between text-xs mb-1">
+                        <strong class="text-slate-800 dark:text-white">${c.name}</strong>
+                        <span class="text-amber-500">${'⭐'.repeat(c.rating)} <span class="text-[10px] text-slate-400 ml-1">${c.time}</span></span>
+                    </div>
+                    <p class="text-xs text-slate-600 dark:text-slate-300">${c.text}</p>
+                </div>
+            `).join('');
+        }
+        function handleCommentSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('cmtName').value.trim();
+            const rating = parseInt(document.getElementById('cmtRating').value, 10);
+            const text = document.getElementById('cmtText').value.trim();
+            if (!name || !text) return;
+
+            const id = state.activeCommentItemId;
+            state.userComments[id] = [{ name, rating, text, time: "Just now" }, ...(state.userComments[id] || [])];
+            localStorage.setItem('khav_ipc_comments', JSON.stringify(state.userComments));
+            document.getElementById('cmtText').value = '';
+            renderCommentList();
+            renderSoftware();
+            showToast(`អរគុណ ${name} សម្រាប់មតិ!`, 'success');
+        }
+
+        function renderPagination() {
+            const pContainer = document.getElementById('paginationNumbers');
+            const prevBtn = document.getElementById('prevPageBtn');
+            const nextBtn = document.getElementById('nextPageBtn');
+            const cur = state.currentPage;
+            prevBtn.disabled = cur <= 1;
+            nextBtn.disabled = cur >= TOTAL_PAGES;
+
+            const pages = [1];
+            if (cur > 3) pages.push('...');
+            for (let i = Math.max(2, cur - 1); i <= Math.min(TOTAL_PAGES - 1, cur + 1); i++) pages.push(i);
+            if (cur < TOTAL_PAGES - 2) pages.push('...');
+            if (TOTAL_PAGES > 1) pages.push(TOTAL_PAGES);
+
+            pContainer.innerHTML = pages.map(p => p === '...'
+                ? `<span class="px-2 text-xs text-slate-400">...</span>`
+                : `<button onclick="goToPage(${p})" class="min-w-[32px] h-8 px-2 rounded-xl border text-xs font-semibold ${p === cur ? 'bg-blue-600 text-white border-blue-600' : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700'}">${p}</button>`
+            ).join('');
+        }
+
+        function goToPage(page) {
+            if (page < 1 || page > TOTAL_PAGES) return;
+            state.currentPage = page;
+            renderSoftware();
+            scrollToSoftwareList();
+        }
+        function handleJumpPage(e) {
+            e.preventDefault();
+            const val = parseInt(document.getElementById('jumpPageInput').value, 10);
+            if (!isNaN(val) && val >= 1 && val <= TOTAL_PAGES) { goToPage(val); document.getElementById('jumpPageInput').value = ''; }
+            else showToast('សូមបញ្ចូលលេខទំព័រចន្លោះពី 1 ដល់ 300!', 'warning');
+        }
+        function scrollToSoftwareList() { document.getElementById('softwareListSection').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+
+        function handleDownload(name, size, encodedUrl = '') {
+            const url = decodeURIComponent(encodedUrl || '');
+            state.totalDownloads += 1;
+            state.todayDownloads += 1;
+            document.getElementById('statTodayDownloads').textContent = state.todayDownloads.toLocaleString();
+            document.getElementById('bannerTotalDownloads').textContent = state.totalDownloads.toLocaleString() + '+';
+            document.getElementById('sidebarDownloads').textContent = formatCompact(state.totalDownloads);
+
+            if (url && url !== '#') {
+                showToast(`កំពុងបើកវេបសាយផ្លូវការសម្រាប់ "${name}"...`, 'success');
+                window.open(url, '_blank', 'noopener');
+            } else {
+                showToast(`មិនទាន់មាន Link សម្រាប់ "${name}" ទេ`, 'warning');
+            }
+        }
+
+        function handleSearch(val) { state.searchQuery = val; renderSoftware(); }
+        function handleSort(val) { state.sortBy = val; renderSoftware(); }
+        function filterByCategory(cat) {
+            state.categoryFilter = cat;
+            const badge = document.getElementById('activeCategoryBadge');
+            if (cat === 'All') badge.classList.add('hidden');
+            else { badge.textContent = `${cat} ✕`; badge.classList.remove('hidden'); }
+            renderSoftware();
+            scrollToSoftwareList();
+        }
+        function resetFilters() { state.categoryFilter = 'All'; state.searchQuery = ''; document.getElementById('globalSearchInput').value = ''; document.getElementById('activeCategoryBadge').classList.add('hidden'); renderSoftware(); }
+        function toggleQrPopover() { document.getElementById('notifPopover').classList.add('hidden'); document.getElementById('qrPopover').classList.toggle('hidden'); }
+        function toggleNotifPopover() { document.getElementById('qrPopover').classList.add('hidden'); document.getElementById('notifPopover').classList.toggle('hidden'); }
+        function openQrModal() { const m = document.getElementById('qrModal'); m.classList.remove('hidden'); m.classList.add('flex'); }
+        function closeQrModal() { const m = document.getElementById('qrModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+        function openUploadModal() { const m = document.getElementById('uploadModal'); m.classList.remove('hidden'); m.classList.add('flex'); }
+        function closeUploadModal() { const m = document.getElementById('uploadModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+
+        function handleUploadSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('upName').value.trim();
+            const version = document.getElementById('upVersion').value.trim();
+            const size = document.getElementById('upSize').value.trim();
+            const category = document.getElementById('upCategory').value;
+            const url = document.getElementById('upUrl').value.trim();
+
+            const iconMap = {
+                'Windows': { icon: 'fa-brands fa-windows', color: 'bg-blue-100 text-blue-600' },
+                'macOS': { icon: 'fa-brands fa-apple', color: 'bg-slate-200 text-slate-700' },
+                'Android': { icon: 'fa-brands fa-android', color: 'bg-emerald-100 text-emerald-600' },
+                'IPC Drivers': { icon: 'fa-solid fa-microchip', color: 'bg-teal-100 text-teal-600' },
+                'Utilities': { icon: 'fa-solid fa-screwdriver-wrench', color: 'bg-purple-100 text-purple-600' }
+            };
+            const style = iconMap[category] || iconMap['Utilities'];
+
+            state.userUploads.unshift({ id: `NEW-${state.userUploads.length + 1}`, name, version, category, size, url, date: 'Just now', downloads: 1000000, commentsCount: 2, icon: style.icon, color: style.color, isNew: true });
+            localStorage.setItem('khav_ipc_uploads', JSON.stringify(state.userUploads));
+
+            const newTotal = 3000 + state.userUploads.length;
+            document.getElementById('sidebarTotalApps').textContent = newTotal.toLocaleString();
+            document.getElementById('donutTotalLabel').textContent = newTotal.toLocaleString();
+            document.getElementById('statTotalApps').textContent = newTotal.toLocaleString() + '+';
+
+            state.currentPage = 1;
+            renderSoftware();
+            closeUploadModal();
+            document.getElementById('uploadForm').reset();
+            showToast(`អាប់ឡូតកម្មវិធី "${name}" បានជោគជ័យ!`, 'success');
+        }
+
+        function toggleDarkMode() {
+            const isDark = document.getElementById('darkModeToggle').checked;
+            document.documentElement.classList.toggle('dark', isDark);
+            document.getElementById('themeText').textContent = isDark ? 'Dark Mode' : 'Light Mode';
+            document.getElementById('themeIcon').className = isDark ? 'fa-solid fa-sun w-4 text-center text-amber-400' : 'fa-solid fa-moon w-4 text-center';
+        }
+        function toggleSidebar() { document.getElementById('sidebar').classList.toggle('-translate-x-full'); document.getElementById('sidebarBackdrop').classList.toggle('hidden'); }
+        function switchNav(name, el) { document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active')); el.classList.add('active'); if (window.innerWidth < 1024) toggleSidebar(); }
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const colors = { success: 'bg-emerald-600 text-white', info: 'bg-slate-800 text-white', warning: 'bg-amber-500 text-white' };
+            const toast = document.createElement('div');
+            toast.className = `${colors[type]} px-4 py-3 rounded-2xl shadow-lg text-xs font-medium pointer-events-auto animate-fade-in`;
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        window.onload = () => {
+            renderTicker();
+            renderSoftware();
+        };
+    </script>
+</body>
+</html>
